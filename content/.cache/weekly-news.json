@@ -1,86 +1,108 @@
 {
   "version": 2,
-  "weekKey": "2026-11-22",
-  "generatedAt": "2026-11-22T20:56:17.883Z",
+  "weekKey": "2026-11-29",
+  "generatedAt": "2026-11-29T22:01:43.851Z",
   "latest": [
     {
-      "title": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
-      "originalTitle": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/fendt-to-showcase-latest-machinery-at-lamma-2027/",
-      "source": "Farmers Guide",
-      "date": "2026-11-22",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Fendt is set to showcase a range of machinery at LAMMA 2027, including the 680hp MT1167 tractor, as well as the latest MY27 Ideal 10T combine and the Rogator self-propelled sprayer.",
-      "topic": "収穫・飼料",
-      "score": 33
-    },
-    {
-      "title": "Kuhn adds new features to revamped Axis fert spreader range",
-      "originalTitle": "Kuhn adds new features to revamped Axis fert spreader range",
-      "href": "https://www.fwi.co.uk/machinery/spraying-and-fertilising/fertiliser-spreaders/kuhn-adds-new-features-to-revamped-axis-fert-spreader-range",
+      "title": "Lemken adds isobus control to Juwel 10 mounted plough",
+      "originalTitle": "Lemken adds isobus control to Juwel 10 mounted plough",
+      "href": "https://www.fwi.co.uk/machinery/cultivation-drilling/cultivators-drills-ploughs/lemken-adds-isobus-control-to-juwel-10-mounted-plough",
       "source": "Farmers Weekly",
-      "date": "2026-11-22",
+      "date": "2026-11-29",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Precision spreading technology from Kuhn's larger models has filtered down to smaller sizes in its revamped Axis range.",
+      "originalSummary": "Operators keen on some digital assistance to keep their furrows arrow-straight can get just that on Lemken’s latest plough.",
       "topic": "スマート農業",
-      "score": 11
+      "score": 34
     },
     {
-      "title": "Making every pass count with smarter cultivation - Farmers Guide",
-      "originalTitle": "Making every pass count with smarter cultivation - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/making-every-pass-count-with-smarter-cultivation/",
-      "source": "Farmers Guide",
-      "date": "2026-11-22",
+      "title": "Knight's Agroma venture adds simple, grass-spec sprayers",
+      "originalTitle": "Knight's Agroma venture adds simple, grass-spec sprayers",
+      "href": "https://www.fwi.co.uk/machinery/spraying-and-fertilising/sprayers/knights-agroma-venture-adds-simple-grass-spec-sprayers",
+      "source": "Farmers Weekly",
+      "date": "2026-11-28",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Bullock Tillage will showcase its range of cost-effective cultivation and seeding equipment at LAMMA, including front-mounted airseeders and small seed and slug pellet applicators. The equipment offers farmers practical options for reducing machinery costs and combining field operations.",
+      "originalSummary": "Basic and better-equipped tractor-mounted sprayers that should suit dairy, beef and sheep enterprises to help manage grassland are the latest additions to the UK line-up offered by Greek manufacturer Agroma.",
+      "topic": "作業機",
+      "score": 16
+    },
+    {
+      "title": "Pro version of Hardi AutoTerrain",
+      "originalTitle": "Pro version of Hardi AutoTerrain",
+      "href": "https://www.profi.co.uk/news/pro-version-of-hardi-autoterrain/",
+      "source": "profi",
+      "date": "2026-11-27",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Sensors on the new AutoTerrain Pro boom levelling system at Agromek provide a different way of controlling the boom geometrics. A dynamic chassis sensor measures the movement of the axle and wheels. This sensor detects when a wheel drops into a ride or rides over a stone and predicts the amount of boom movement; sending […]",
       "topic": "作業機",
       "score": 8
     },
     {
-      "title": "Bateman self-propelled sprayers: Joyous joystick?",
-      "originalTitle": "Bateman self-propelled sprayers: Joyous joystick?",
-      "href": "https://www.profi.co.uk/test-centre/bateman-self-propelled-sprayers-joyous-joystick/",
+      "title": "First Bogballe hydraulic fertiliser spreaders",
+      "originalTitle": "First Bogballe hydraulic fertiliser spreaders",
+      "href": "https://www.profi.co.uk/news/first-bogballe-hydraulic-fertiliser-spreaders/",
       "source": "profi",
-      "date": "2026-11-21",
+      "date": "2026-11-27",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "DRIVING IMPRESSION: Back in January at LAMMA 2026, Bateman launched its latest self-propelled sprayer models. A key development was the introduction of a new control and joystick layout but, under the skin, the latest models have numerous other developments which we look at here.",
-      "topic": "作業機",
-      "score": 13
+      "originalSummary": "The MH45 and MH60 are the first hydraulically powered fertilisers spreaders from Danish manufacturer Bogballe. First shown as a concept at Agritechnica 2025, and now in production, the load sensing system sees each disc powered by its own hydraulic motor. Being able to run them at two different rpms means that the speed of both […]",
+      "topic": "スマート農業",
+      "score": 8
     },
     {
-      "title": "4Disc Shift drill: For a spin",
-      "originalTitle": "4Disc Shift drill: For a spin",
-      "href": "https://www.profi.co.uk/test-centre/4disc-shift-drill-for-a-spin/",
-      "source": "profi",
-      "date": "2026-11-21",
+      "title": "Four closed transfer systems tested for safer sprayer filling",
+      "originalTitle": "Four closed transfer systems tested for safer sprayer filling",
+      "href": "https://www.futurefarming.com/crop-solutions/closed-transfer-systems-tested-for-safer-chemical-handling-when-filling-sprayers/",
+      "source": "Future Farming",
+      "date": "2026-11-26",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "DRIVING IMPRESSION: 4Disc has come up with a completely new way of drilling crops with its ‘hollow principle’, and we have been to the field to find out more.",
+      "originalSummary": "As Europe moves towards closed transfer for sprayer filling, Future Farming tested four systems for dosing accuracy, filling speed and ease of use.",
       "topic": "作業機",
-      "score": 13
+      "score": 15
     },
     {
-      "title": "Joskin unveils 6-12m turntable-type Galion flatbed trailers",
-      "originalTitle": "Joskin unveils 6-12m turntable-type Galion flatbed trailers",
-      "href": "https://www.fwi.co.uk/machinery/trailers/joskin-unveils-6-12m-turntable-type-galion-flatbed-trailers",
-      "source": "Farmers Weekly",
-      "date": "2026-11-21",
+      "title": "Four closed transfer systems for sprayers: a test report per model",
+      "originalTitle": "Four closed transfer systems for sprayers: a test report per model",
+      "href": "https://www.futurefarming.com/crop-solutions/four-closed-transfer-systems-for-sprayers-a-test-report-for-each-model/",
+      "source": "Future Farming",
+      "date": "2026-11-26",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Tractor drivers who reckon they can make a better fist of reversing a turntable trailer than McLaren F1 driver Oscar Piastri (fans of Clarkson’s Farm will know what we’re referring.",
-      "topic": "トラクター",
-      "score": 7
+      "originalSummary": "Part two of Future Farming’s closed transfer system test features four individual reports: Agrotop easyFlow M, Pentair Hypro Cleanload Nexus, Lechler XAMOUNT and Tefen AccuRite.",
+      "topic": "作業機",
+      "score": 15
     }
   ],
   "random": [
     {
-      "title": "Lemken ISObus plough for tractors up to 450hp",
-      "originalTitle": "Lemken ISObus plough for tractors up to 450hp",
-      "href": "https://www.profi.co.uk/news/lemken-isobus-plough-for-tractors-up-to-450hp/",
-      "source": "profi",
-      "date": "2026-11-20",
+      "title": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
+      "originalTitle": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/lamma-2027/fendt-to-showcase-latest-machinery-at-lamma-2027/",
+      "source": "Farmers Guide",
+      "date": "2026-11-22",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "The 10i, a new flagship model in the Juwel range, is claimed as the most powerful ISObus-compatible mounted plough on the market. Tailored for users seeking maximum output without sacrificing the advantages of a mounted plough, the new four to seven furrow model is designed for tractors up to 450hp. Combining the build quality of […]",
-      "topic": "スマート農業",
-      "score": 39
+      "originalSummary": "Fendt is set to showcase a range of machinery at LAMMA 2027, including the 680hp MT1167 tractor, as well as the latest MY27 Ideal 10T combine and the Rogator self-propelled sprayer.",
+      "topic": "収穫・飼料",
+      "score": 33
+    },
+    {
+      "title": "What’s been happening with telehandlers and loaders in 2026: A handle on changes",
+      "originalTitle": "What’s been happening with telehandlers and loaders in 2026: A handle on changes",
+      "href": "https://www.profi.co.uk/test-centre/whats-been-happening-with-telehandlers-and-loaders-in-2026-a-handle-on-changes/",
+      "source": "profi",
+      "date": "2026-11-24",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "REPORT: There've been plenty of new handlers, loaders and related kit introduced since the start of 2026. Here is our round-up of material handling news.",
+      "topic": "農業機械",
+      "score": 32
+    },
+    {
+      "title": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
+      "originalTitle": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
+      "href": "https://www.fwi.co.uk/machinery/tractors/101-200hp/sdf-engine-powers-new-six-cylinder-deutz-fahr-6k-tractors",
+      "source": "Farmers Weekly",
+      "date": "2026-11-25",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Deutz-Fahr has unveiled eight new six-cylinder tractors strung across three ranges. Arguably the most significant is the trio that forms the freshly minted 6K line-up.",
+      "topic": "トラクター",
+      "score": 30
     },
     {
       "title": "Field robot or autonomous tractor? Dutch grower puts both to the test",
@@ -94,40 +116,84 @@
       "score": 29
     },
     {
-      "title": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
-      "originalTitle": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
-      "href": "https://www.futurefarming.com/tech-in-focus/field-robots/fira-usa-van-autonome-smalspoortrekker-tot-15-meter-brede-spotsprayer/",
-      "source": "Future Farming",
-      "date": "2026-11-11",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "This year, the Fira USA trade event was held in the north-western United States for the first time. The fifth US edition of the event attracted 2,500 visitors from 20 countries to Washington State, including more than 600 growers. Among the technologies on display were autonomous tractors and precision sprayers.",
-      "topic": "スマート農業",
-      "score": 35
-    },
-    {
-      "title": "Ultimate Guide to buying a trailed combination drill 2027",
-      "originalTitle": "Ultimate Guide to buying a trailed combination drill 2027",
-      "href": "https://www.fwi.co.uk/machinery/cultivation-drilling/cereal-drills/ultimate-guide-to-buying-a-trailed-combination-drill-2027",
+      "title": "Retrofit PTx OutRun system makes tillage tractors driverless",
+      "originalTitle": "Retrofit PTx OutRun system makes tillage tractors driverless",
+      "href": "https://www.fwi.co.uk/machinery/technology/retrofit-ptx-outrun-system-makes-tillage-tractors-driverless",
       "source": "Farmers Weekly",
-      "date": "2026-11-13",
+      "date": "2026-11-26",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "New entries from Amazone, Maschio Gaspardo and Vaderstad lead the changes in this year’s Farmers Weekly cultivator-drill guide.",
+      "originalSummary": "Agco has developed a digital driver that can plan and execute a simple field task with little human input.",
       "topic": "作業機",
-      "score": 24
-    },
-    {
-      "title": "Amazone Avant 4502-2 combi drill: Swap and sow",
-      "originalTitle": "Amazone Avant 4502-2 combi drill: Swap and sow",
-      "href": "https://www.profi.co.uk/test-centre/amazone-avant-4502-2-combi-drill-swap-and-sow/",
-      "source": "profi",
-      "date": "2026-11-19",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "DRIVING IMPRESSION: With the Avant 4502-2, Amazone is plugging a gap in its range. The 4.50m front-rear combi may seem like a niche working width, but it can also be paired with the six-row Precea precision planter.",
-      "topic": "スマート農業",
-      "score": 20
+      "score": 28
     }
   ],
   "all": [
+    {
+      "title": "Lemken adds isobus control to Juwel 10 mounted plough",
+      "originalTitle": "Lemken adds isobus control to Juwel 10 mounted plough",
+      "href": "https://www.fwi.co.uk/machinery/cultivation-drilling/cultivators-drills-ploughs/lemken-adds-isobus-control-to-juwel-10-mounted-plough",
+      "source": "Farmers Weekly",
+      "date": "2026-11-29",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Operators keen on some digital assistance to keep their furrows arrow-straight can get just that on Lemken’s latest plough.",
+      "topic": "スマート農業",
+      "score": 34
+    },
+    {
+      "title": "Knight's Agroma venture adds simple, grass-spec sprayers",
+      "originalTitle": "Knight's Agroma venture adds simple, grass-spec sprayers",
+      "href": "https://www.fwi.co.uk/machinery/spraying-and-fertilising/sprayers/knights-agroma-venture-adds-simple-grass-spec-sprayers",
+      "source": "Farmers Weekly",
+      "date": "2026-11-28",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Basic and better-equipped tractor-mounted sprayers that should suit dairy, beef and sheep enterprises to help manage grassland are the latest additions to the UK line-up offered by Greek manufacturer Agroma.",
+      "topic": "作業機",
+      "score": 16
+    },
+    {
+      "title": "Pro version of Hardi AutoTerrain",
+      "originalTitle": "Pro version of Hardi AutoTerrain",
+      "href": "https://www.profi.co.uk/news/pro-version-of-hardi-autoterrain/",
+      "source": "profi",
+      "date": "2026-11-27",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Sensors on the new AutoTerrain Pro boom levelling system at Agromek provide a different way of controlling the boom geometrics. A dynamic chassis sensor measures the movement of the axle and wheels. This sensor detects when a wheel drops into a ride or rides over a stone and predicts the amount of boom movement; sending […]",
+      "topic": "作業機",
+      "score": 8
+    },
+    {
+      "title": "First Bogballe hydraulic fertiliser spreaders",
+      "originalTitle": "First Bogballe hydraulic fertiliser spreaders",
+      "href": "https://www.profi.co.uk/news/first-bogballe-hydraulic-fertiliser-spreaders/",
+      "source": "profi",
+      "date": "2026-11-27",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "The MH45 and MH60 are the first hydraulically powered fertilisers spreaders from Danish manufacturer Bogballe. First shown as a concept at Agritechnica 2025, and now in production, the load sensing system sees each disc powered by its own hydraulic motor. Being able to run them at two different rpms means that the speed of both […]",
+      "topic": "スマート農業",
+      "score": 8
+    },
+    {
+      "title": "Four closed transfer systems tested for safer sprayer filling",
+      "originalTitle": "Four closed transfer systems tested for safer sprayer filling",
+      "href": "https://www.futurefarming.com/crop-solutions/closed-transfer-systems-tested-for-safer-chemical-handling-when-filling-sprayers/",
+      "source": "Future Farming",
+      "date": "2026-11-26",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "As Europe moves towards closed transfer for sprayer filling, Future Farming tested four systems for dosing accuracy, filling speed and ease of use.",
+      "topic": "作業機",
+      "score": 15
+    },
+    {
+      "title": "Four closed transfer systems for sprayers: a test report per model",
+      "originalTitle": "Four closed transfer systems for sprayers: a test report per model",
+      "href": "https://www.futurefarming.com/crop-solutions/four-closed-transfer-systems-for-sprayers-a-test-report-for-each-model/",
+      "source": "Future Farming",
+      "date": "2026-11-26",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Part two of Future Farming’s closed transfer system test features four individual reports: Agrotop easyFlow M, Pentair Hypro Cleanload Nexus, Lechler XAMOUNT and Tefen AccuRite.",
+      "topic": "作業機",
+      "score": 15
+    },
     {
       "title": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
       "originalTitle": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
@@ -140,70 +206,26 @@
       "score": 33
     },
     {
-      "title": "Kuhn adds new features to revamped Axis fert spreader range",
-      "originalTitle": "Kuhn adds new features to revamped Axis fert spreader range",
-      "href": "https://www.fwi.co.uk/machinery/spraying-and-fertilising/fertiliser-spreaders/kuhn-adds-new-features-to-revamped-axis-fert-spreader-range",
-      "source": "Farmers Weekly",
-      "date": "2026-11-22",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Precision spreading technology from Kuhn's larger models has filtered down to smaller sizes in its revamped Axis range.",
-      "topic": "スマート農業",
-      "score": 11
-    },
-    {
-      "title": "Making every pass count with smarter cultivation - Farmers Guide",
-      "originalTitle": "Making every pass count with smarter cultivation - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/making-every-pass-count-with-smarter-cultivation/",
-      "source": "Farmers Guide",
-      "date": "2026-11-22",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Bullock Tillage will showcase its range of cost-effective cultivation and seeding equipment at LAMMA, including front-mounted airseeders and small seed and slug pellet applicators. The equipment offers farmers practical options for reducing machinery costs and combining field operations.",
-      "topic": "作業機",
-      "score": 8
-    },
-    {
-      "title": "Bateman self-propelled sprayers: Joyous joystick?",
-      "originalTitle": "Bateman self-propelled sprayers: Joyous joystick?",
-      "href": "https://www.profi.co.uk/test-centre/bateman-self-propelled-sprayers-joyous-joystick/",
+      "title": "What’s been happening with telehandlers and loaders in 2026: A handle on changes",
+      "originalTitle": "What’s been happening with telehandlers and loaders in 2026: A handle on changes",
+      "href": "https://www.profi.co.uk/test-centre/whats-been-happening-with-telehandlers-and-loaders-in-2026-a-handle-on-changes/",
       "source": "profi",
-      "date": "2026-11-21",
+      "date": "2026-11-24",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "DRIVING IMPRESSION: Back in January at LAMMA 2026, Bateman launched its latest self-propelled sprayer models. A key development was the introduction of a new control and joystick layout but, under the skin, the latest models have numerous other developments which we look at here.",
-      "topic": "作業機",
-      "score": 13
+      "originalSummary": "REPORT: There've been plenty of new handlers, loaders and related kit introduced since the start of 2026. Here is our round-up of material handling news.",
+      "topic": "農業機械",
+      "score": 32
     },
     {
-      "title": "4Disc Shift drill: For a spin",
-      "originalTitle": "4Disc Shift drill: For a spin",
-      "href": "https://www.profi.co.uk/test-centre/4disc-shift-drill-for-a-spin/",
-      "source": "profi",
-      "date": "2026-11-21",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "DRIVING IMPRESSION: 4Disc has come up with a completely new way of drilling crops with its ‘hollow principle’, and we have been to the field to find out more.",
-      "topic": "作業機",
-      "score": 13
-    },
-    {
-      "title": "Joskin unveils 6-12m turntable-type Galion flatbed trailers",
-      "originalTitle": "Joskin unveils 6-12m turntable-type Galion flatbed trailers",
-      "href": "https://www.fwi.co.uk/machinery/trailers/joskin-unveils-6-12m-turntable-type-galion-flatbed-trailers",
+      "title": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
+      "originalTitle": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
+      "href": "https://www.fwi.co.uk/machinery/tractors/101-200hp/sdf-engine-powers-new-six-cylinder-deutz-fahr-6k-tractors",
       "source": "Farmers Weekly",
-      "date": "2026-11-21",
+      "date": "2026-11-25",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Tractor drivers who reckon they can make a better fist of reversing a turntable trailer than McLaren F1 driver Oscar Piastri (fans of Clarkson’s Farm will know what we’re referring.",
+      "originalSummary": "Deutz-Fahr has unveiled eight new six-cylinder tractors strung across three ranges. Arguably the most significant is the trio that forms the freshly minted 6K line-up.",
       "topic": "トラクター",
-      "score": 7
-    },
-    {
-      "title": "Lemken ISObus plough for tractors up to 450hp",
-      "originalTitle": "Lemken ISObus plough for tractors up to 450hp",
-      "href": "https://www.profi.co.uk/news/lemken-isobus-plough-for-tractors-up-to-450hp/",
-      "source": "profi",
-      "date": "2026-11-20",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "The 10i, a new flagship model in the Juwel range, is claimed as the most powerful ISObus-compatible mounted plough on the market. Tailored for users seeking maximum output without sacrificing the advantages of a mounted plough, the new four to seven furrow model is designed for tractors up to 450hp. Combining the build quality of […]",
-      "topic": "スマート農業",
-      "score": 39
+      "score": 30
     },
     {
       "title": "Field robot or autonomous tractor? Dutch grower puts both to the test",
@@ -217,37 +239,15 @@
       "score": 29
     },
     {
-      "title": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
-      "originalTitle": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
-      "href": "https://www.futurefarming.com/tech-in-focus/field-robots/fira-usa-van-autonome-smalspoortrekker-tot-15-meter-brede-spotsprayer/",
-      "source": "Future Farming",
-      "date": "2026-11-11",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "This year, the Fira USA trade event was held in the north-western United States for the first time. The fifth US edition of the event attracted 2,500 visitors from 20 countries to Washington State, including more than 600 growers. Among the technologies on display were autonomous tractors and precision sprayers.",
-      "topic": "スマート農業",
-      "score": 35
-    },
-    {
-      "title": "Ultimate Guide to buying a trailed combination drill 2027",
-      "originalTitle": "Ultimate Guide to buying a trailed combination drill 2027",
-      "href": "https://www.fwi.co.uk/machinery/cultivation-drilling/cereal-drills/ultimate-guide-to-buying-a-trailed-combination-drill-2027",
+      "title": "Retrofit PTx OutRun system makes tillage tractors driverless",
+      "originalTitle": "Retrofit PTx OutRun system makes tillage tractors driverless",
+      "href": "https://www.fwi.co.uk/machinery/technology/retrofit-ptx-outrun-system-makes-tillage-tractors-driverless",
       "source": "Farmers Weekly",
-      "date": "2026-11-13",
+      "date": "2026-11-26",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "New entries from Amazone, Maschio Gaspardo and Vaderstad lead the changes in this year’s Farmers Weekly cultivator-drill guide.",
+      "originalSummary": "Agco has developed a digital driver that can plan and execute a simple field task with little human input.",
       "topic": "作業機",
-      "score": 24
-    },
-    {
-      "title": "Amazone Avant 4502-2 combi drill: Swap and sow",
-      "originalTitle": "Amazone Avant 4502-2 combi drill: Swap and sow",
-      "href": "https://www.profi.co.uk/test-centre/amazone-avant-4502-2-combi-drill-swap-and-sow/",
-      "source": "profi",
-      "date": "2026-11-19",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "DRIVING IMPRESSION: With the Avant 4502-2, Amazone is plugging a gap in its range. The 4.50m front-rear combi may seem like a niche working width, but it can also be paired with the six-row Precea precision planter.",
-      "topic": "スマート農業",
-      "score": 20
+      "score": 28
     }
   ]
 }
