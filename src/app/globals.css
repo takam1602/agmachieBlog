@@ -369,6 +369,22 @@
   padding: 0.6rem 0.9rem;
 }
 
+/* Images inside a table cell render as fixed-width thumbnails; click opens the lightbox. */
+.md-article .md-table-scroll td .md-image {
+  width: 160px;
+  max-width: none;
+  margin: 0;
+}
+
+.md-article .md-table-scroll td .md-image img {
+  margin: 0;
+  border: 0;
+}
+
+.md-article .md-table-scroll td .md-image-caption {
+  display: none;
+}
+
 .md-article pre {
   overflow-x: auto;
   border: 1px solid var(--c-line);

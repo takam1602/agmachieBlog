@@ -19,7 +19,7 @@ export default function MarkdownImage({ src, alt = '' }: { src: string; alt?: st
         )}
 
       <span
-        className="block relative w-full max-w-[1040px] mx-auto my-8 cursor-zoom-in bg-band border border-line hover:border-brand transition-colors group overflow-hidden"
+        className="md-image block relative w-full max-w-[1040px] mx-auto my-8 cursor-zoom-in bg-band border border-line hover:border-brand transition-colors group overflow-hidden"
         onClick={(e) => {
           e.preventDefault()
           e.stopPropagation()
@@ -44,7 +44,7 @@ export default function MarkdownImage({ src, alt = '' }: { src: string; alt?: st
           </span>
         )}
       </span>
-      {alt && <span className="block text-center text-sm text-ink-3 mt-2 mb-6">{alt}</span>}
+      {alt && <span className="md-image-caption block text-center text-sm text-ink-3 mt-2 mb-6">{alt}</span>}
     </>
   )
 }
