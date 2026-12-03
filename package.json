@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "prebuild": "git fetch --unshallow --quiet 2>/dev/null || true",
+    "prebuild": "sh scripts/fetch-git-history.sh",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

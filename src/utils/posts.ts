@@ -240,10 +240,18 @@ export async function getAllContentPosts() {
     .sort((a, b) => (a.date < b.date ? 1 : -1))
 }
 
+/**
+ * 新着で1件にまとめる単位。content/ag 配下はトピック（china, morooka など）ごと、それ以外は記事ごと。
+ */
+function updateGroupKey(href: string) {
+  return href.match(/^\/docs\/ag\/[^/]+\//)?.[0] ?? href
+}
+
 export async function getRecentlyUpdatedPosts(limit: number = 5): Promise<BlogPost[]> {
   const files = await walkMarkdown(CONTENT_DIR)
   const posts = await Promise.all(files.map(readPost))
   const fullGitHistory = await hasFullGitHistory()
+  const seenGroups = new Set<string>()
 
   return posts
     .filter((post): post is BlogPost => Boolean(post))
@@ -256,6 +264,13 @@ export async function getRecentlyUpdatedPosts(limit: number = 5): Promise<BlogPo
     // 日付が特定できない記事は「新着」に出さない
     .filter((post) => Boolean(post.updatedAt))
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt) || a.href.localeCompare(b.href))
+    // 同じトピックのページをまとめて更新しても新着が埋まらないよう、最新の1件だけ残す
+    .filter((post) => {
+      const key = updateGroupKey(post.href)
+      if (seenGroups.has(key)) return false
+      seenGroups.add(key)
+      return true
+    })
     .slice(0, limit)
     .map((post) => ({ ...post, updatedAt: post.updatedAt.slice(0, 10) }))
 }
