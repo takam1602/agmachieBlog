@@ -1,119 +1,86 @@
 {
   "version": 2,
-  "weekKey": "2026-11-29",
-  "generatedAt": "2026-11-29T22:01:43.851Z",
+  "weekKey": "2026-12-06",
+  "generatedAt": "2026-12-06T22:15:14.758Z",
   "latest": [
     {
-      "title": "Lemken adds isobus control to Juwel 10 mounted plough",
-      "originalTitle": "Lemken adds isobus control to Juwel 10 mounted plough",
-      "href": "https://www.fwi.co.uk/machinery/cultivation-drilling/cultivators-drills-ploughs/lemken-adds-isobus-control-to-juwel-10-mounted-plough",
-      "source": "Farmers Weekly",
-      "date": "2026-11-29",
+      "title": "Machines to suit all sizes from Cousins - Farmers Guide",
+      "originalTitle": "Machines to suit all sizes from Cousins - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/lamma-2027/machines-to-suit-all-sizes-from-cousins/",
+      "source": "Farmers Guide",
+      "date": "2026-12-06",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Operators keen on some digital assistance to keep their furrows arrow-straight can get just that on Lemken’s latest plough.",
-      "topic": "スマート農業",
-      "score": 34
-    },
-    {
-      "title": "Knight's Agroma venture adds simple, grass-spec sprayers",
-      "originalTitle": "Knight's Agroma venture adds simple, grass-spec sprayers",
-      "href": "https://www.fwi.co.uk/machinery/spraying-and-fertilising/sprayers/knights-agroma-venture-adds-simple-grass-spec-sprayers",
-      "source": "Farmers Weekly",
-      "date": "2026-11-28",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Basic and better-equipped tractor-mounted sprayers that should suit dairy, beef and sheep enterprises to help manage grassland are the latest additions to the UK line-up offered by Greek manufacturer Agroma.",
-      "topic": "作業機",
-      "score": 16
-    },
-    {
-      "title": "Pro version of Hardi AutoTerrain",
-      "originalTitle": "Pro version of Hardi AutoTerrain",
-      "href": "https://www.profi.co.uk/news/pro-version-of-hardi-autoterrain/",
-      "source": "profi",
-      "date": "2026-11-27",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Sensors on the new AutoTerrain Pro boom levelling system at Agromek provide a different way of controlling the boom geometrics. A dynamic chassis sensor measures the movement of the axle and wheels. This sensor detects when a wheel drops into a ride or rides over a stone and predicts the amount of boom movement; sending […]",
-      "topic": "作業機",
+      "originalSummary": "UK agricultural machinery manufacturer Cousins of Emneth Ltd offers a range of cultivation equipment for tractors of all sizes. From the smallest compact to the high-horsepower machines that work across extensive arable farms.",
+      "topic": "トラクター",
       "score": 8
     },
     {
-      "title": "First Bogballe hydraulic fertiliser spreaders",
-      "originalTitle": "First Bogballe hydraulic fertiliser spreaders",
-      "href": "https://www.profi.co.uk/news/first-bogballe-hydraulic-fertiliser-spreaders/",
+      "title": "The biggest farm machinery launches of 2026",
+      "originalTitle": "The biggest farm machinery launches of 2026",
+      "href": "https://www.fwi.co.uk/machinery/the-biggest-farm-machinery-launches-of-2026",
+      "source": "Farmers Weekly",
+      "date": "2026-12-05",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Many of the machines unveiled this year will make their UK debut at the Lamma show in January.",
+      "topic": "農業機械",
+      "score": 12
+    },
+    {
+      "title": "Curtain up for the new ARION 4 CMATIC",
+      "originalTitle": "Curtain up for the new ARION 4 CMATIC",
+      "href": "https://www.profi.co.uk/news/sponsored/curtain-up-for-the-new-arion-4-cmatic/",
       "source": "profi",
-      "date": "2026-11-27",
+      "date": "2026-12-04",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "The MH45 and MH60 are the first hydraulically powered fertilisers spreaders from Danish manufacturer Bogballe. First shown as a concept at Agritechnica 2025, and now in production, the load sensing system sees each disc powered by its own hydraulic motor. Being able to run them at two different rpms means that the speed of both […]",
+      "originalSummary": "The new ARION 4 CMATIC was unveiled 10th November 2026 at EIMA in Bologna. This compact tractor, in the 120–160 HP class, is a completely new development that benefits from the latest technology from the AXION series. Built for versatile farms, this compact all-rounder handles day-to-day tasks with ease – whether it’s front-loader work, field […]",
+      "topic": "トラクター",
+      "score": 14
+    },
+    {
+      "title": "Four more widths of the Pöttinger Tinecare",
+      "originalTitle": "Four more widths of the Pöttinger Tinecare",
+      "href": "https://www.profi.co.uk/news/four-more-widths-of-the-pottinger-tinecare/",
+      "source": "profi",
+      "date": "2026-12-04",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Pöttinger’s Tinecare V precision tine harrow is now available in working widths of 6m, 7.5m, 9m and 10.5m. With the same equipment options as the existing 12m model, the narrower widths are aimed at small and medium-sized (conventional and organic) farms, and mulch drill users keen to reduce the chemical bill. All the new widths […]",
       "topic": "スマート農業",
-      "score": 8
+      "score": 12
     },
     {
-      "title": "Four closed transfer systems tested for safer sprayer filling",
-      "originalTitle": "Four closed transfer systems tested for safer sprayer filling",
-      "href": "https://www.futurefarming.com/crop-solutions/closed-transfer-systems-tested-for-safer-chemical-handling-when-filling-sprayers/",
-      "source": "Future Farming",
-      "date": "2026-11-26",
+      "title": "First impressions: Steel mudguards return to Merlo's TF42.7",
+      "originalTitle": "First impressions: Steel mudguards return to Merlo's TF42.7",
+      "href": "https://www.fwi.co.uk/machinery/telehandlers/first-impressions-steel-mudguards-return-to-merlos-tf42-7",
+      "source": "Farmers Weekly",
+      "date": "2026-12-04",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "As Europe moves towards closed transfer for sprayer filling, Future Farming tested four systems for dosing accuracy, filling speed and ease of use.",
-      "topic": "作業機",
-      "score": 15
+      "originalSummary": "Merlo has refined the middling models in its TurboFarmer range, adding enough new features to constitute a “new generation”.",
+      "topic": "農業機械",
+      "score": 9
     },
     {
-      "title": "Four closed transfer systems for sprayers: a test report per model",
-      "originalTitle": "Four closed transfer systems for sprayers: a test report per model",
-      "href": "https://www.futurefarming.com/crop-solutions/four-closed-transfer-systems-for-sprayers-a-test-report-for-each-model/",
+      "title": "Could smaller autonomous machines reduce soil compaction?",
+      "originalTitle": "Could smaller autonomous machines reduce soil compaction?",
+      "href": "https://www.futurefarming.com/tech-in-focus/autonomous-semiauto-steering/autonomous-vehicles/could-smaller-autonomous-machines-save-our-soils/",
       "source": "Future Farming",
-      "date": "2026-11-26",
+      "date": "2026-12-03",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Part two of Future Farming’s closed transfer system test features four individual reports: Agrotop easyFlow M, Pentair Hypro Cleanload Nexus, Lechler XAMOUNT and Tefen AccuRite.",
-      "topic": "作業機",
-      "score": 15
+      "originalSummary": "Tractors, harvesters and trailers keep getting bigger, heavier and more powerful. All to cover more hectares with fewer people. Economically, that makes sense. But meanwhile, we are driving increasingly heavy machines over the very soil our crop yields depend on.",
+      "topic": "スマート農業",
+      "score": 19
     }
   ],
   "random": [
     {
-      "title": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
-      "originalTitle": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/fendt-to-showcase-latest-machinery-at-lamma-2027/",
-      "source": "Farmers Guide",
-      "date": "2026-11-22",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Fendt is set to showcase a range of machinery at LAMMA 2027, including the 680hp MT1167 tractor, as well as the latest MY27 Ideal 10T combine and the Rogator self-propelled sprayer.",
-      "topic": "収穫・飼料",
-      "score": 33
-    },
-    {
-      "title": "What’s been happening with telehandlers and loaders in 2026: A handle on changes",
-      "originalTitle": "What’s been happening with telehandlers and loaders in 2026: A handle on changes",
-      "href": "https://www.profi.co.uk/test-centre/whats-been-happening-with-telehandlers-and-loaders-in-2026-a-handle-on-changes/",
-      "source": "profi",
-      "date": "2026-11-24",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "REPORT: There've been plenty of new handlers, loaders and related kit introduced since the start of 2026. Here is our round-up of material handling news.",
-      "topic": "農業機械",
-      "score": 32
-    },
-    {
-      "title": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
-      "originalTitle": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
-      "href": "https://www.fwi.co.uk/machinery/tractors/101-200hp/sdf-engine-powers-new-six-cylinder-deutz-fahr-6k-tractors",
+      "title": "Lemken adds isobus control to Juwel 10 mounted plough",
+      "originalTitle": "Lemken adds isobus control to Juwel 10 mounted plough",
+      "href": "https://www.fwi.co.uk/machinery/cultivation-drilling/cultivators-drills-ploughs/lemken-adds-isobus-control-to-juwel-10-mounted-plough",
       "source": "Farmers Weekly",
-      "date": "2026-11-25",
+      "date": "2026-11-29",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Deutz-Fahr has unveiled eight new six-cylinder tractors strung across three ranges. Arguably the most significant is the trio that forms the freshly minted 6K line-up.",
-      "topic": "トラクター",
-      "score": 30
-    },
-    {
-      "title": "Field robot or autonomous tractor? Dutch grower puts both to the test",
-      "originalTitle": "Field robot or autonomous tractor? Dutch grower puts both to the test",
-      "href": "https://www.futurefarming.com/tech-in-focus/field-robots/26futweb-agbot-equus/",
-      "source": "Future Farming",
-      "date": "2026-11-02",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Which makes more sense on an arable farm: a purpose-built field robot or a conventional tractor equipped with an autonomy retrofit kit?",
+      "originalSummary": "Operators keen on some digital assistance to keep their furrows arrow-straight can get just that on Lemken’s latest plough.",
       "topic": "スマート農業",
-      "score": 29
+      "score": 34
     },
     {
       "title": "Retrofit PTx OutRun system makes tillage tractors driverless",
@@ -125,9 +92,108 @@
       "originalSummary": "Agco has developed a digital driver that can plan and execute a simple field task with little human input.",
       "topic": "作業機",
       "score": 28
+    },
+    {
+      "title": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
+      "originalTitle": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
+      "href": "https://www.futurefarming.com/tech-in-focus/field-robots/fira-usa-van-autonome-smalspoortrekker-tot-15-meter-brede-spotsprayer/",
+      "source": "Future Farming",
+      "date": "2026-11-11",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "This year, the Fira USA trade event was held in the north-western United States for the first time. The fifth US edition of the event attracted 2,500 visitors from 20 countries to Washington State, including more than 600 growers. Among the technologies on display were autonomous tractors and precision sprayers.",
+      "topic": "スマート農業",
+      "score": 35
+    },
+    {
+      "title": "Serious money paid for John Deere 8530",
+      "originalTitle": "Serious money paid for John Deere 8530",
+      "href": "https://www.profi.co.uk/news/serious-money-paid-for-john-deere-8530/",
+      "source": "profi",
+      "date": "2026-12-01",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "A 2009 John Deere 8530 with 2,367 hours on its clock sold for an eye-watering £153,174 at a Cheffins’ sale. One of 152 lots of agricultural and plant machinery auctioned on behalf of Gollins agricultural contractors in Aylesbury, Buckinghamshire, the tractor was originally purchased new for £90,000. Bought by a farmer in Kent, it will […]",
+      "topic": "収穫・飼料",
+      "score": 22
+    },
+    {
+      "title": "TNS invests £500,000 in specialist sprayer workshop - Farmers Guide",
+      "originalTitle": "TNS invests £500,000 in specialist sprayer workshop - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/machinery/sprayers/tns-invests-500000-in-specialist-sprayer-workshop/",
+      "source": "Farmers Guide",
+      "date": "2026-12-01",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Thurlow Nunn Standen has invested £500,000 in a purpose-built sprayer workshop at its Littleport branch, expanding its aftersales capacity following the addition of the Amazone franchise in December 2025.",
+      "topic": "作業機",
+      "score": 17
     }
   ],
   "all": [
+    {
+      "title": "Machines to suit all sizes from Cousins - Farmers Guide",
+      "originalTitle": "Machines to suit all sizes from Cousins - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/lamma-2027/machines-to-suit-all-sizes-from-cousins/",
+      "source": "Farmers Guide",
+      "date": "2026-12-06",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "UK agricultural machinery manufacturer Cousins of Emneth Ltd offers a range of cultivation equipment for tractors of all sizes. From the smallest compact to the high-horsepower machines that work across extensive arable farms.",
+      "topic": "トラクター",
+      "score": 8
+    },
+    {
+      "title": "The biggest farm machinery launches of 2026",
+      "originalTitle": "The biggest farm machinery launches of 2026",
+      "href": "https://www.fwi.co.uk/machinery/the-biggest-farm-machinery-launches-of-2026",
+      "source": "Farmers Weekly",
+      "date": "2026-12-05",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Many of the machines unveiled this year will make their UK debut at the Lamma show in January.",
+      "topic": "農業機械",
+      "score": 12
+    },
+    {
+      "title": "Curtain up for the new ARION 4 CMATIC",
+      "originalTitle": "Curtain up for the new ARION 4 CMATIC",
+      "href": "https://www.profi.co.uk/news/sponsored/curtain-up-for-the-new-arion-4-cmatic/",
+      "source": "profi",
+      "date": "2026-12-04",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "The new ARION 4 CMATIC was unveiled 10th November 2026 at EIMA in Bologna. This compact tractor, in the 120–160 HP class, is a completely new development that benefits from the latest technology from the AXION series. Built for versatile farms, this compact all-rounder handles day-to-day tasks with ease – whether it’s front-loader work, field […]",
+      "topic": "トラクター",
+      "score": 14
+    },
+    {
+      "title": "Four more widths of the Pöttinger Tinecare",
+      "originalTitle": "Four more widths of the Pöttinger Tinecare",
+      "href": "https://www.profi.co.uk/news/four-more-widths-of-the-pottinger-tinecare/",
+      "source": "profi",
+      "date": "2026-12-04",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Pöttinger’s Tinecare V precision tine harrow is now available in working widths of 6m, 7.5m, 9m and 10.5m. With the same equipment options as the existing 12m model, the narrower widths are aimed at small and medium-sized (conventional and organic) farms, and mulch drill users keen to reduce the chemical bill. All the new widths […]",
+      "topic": "スマート農業",
+      "score": 12
+    },
+    {
+      "title": "First impressions: Steel mudguards return to Merlo's TF42.7",
+      "originalTitle": "First impressions: Steel mudguards return to Merlo's TF42.7",
+      "href": "https://www.fwi.co.uk/machinery/telehandlers/first-impressions-steel-mudguards-return-to-merlos-tf42-7",
+      "source": "Farmers Weekly",
+      "date": "2026-12-04",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Merlo has refined the middling models in its TurboFarmer range, adding enough new features to constitute a “new generation”.",
+      "topic": "農業機械",
+      "score": 9
+    },
+    {
+      "title": "Could smaller autonomous machines reduce soil compaction?",
+      "originalTitle": "Could smaller autonomous machines reduce soil compaction?",
+      "href": "https://www.futurefarming.com/tech-in-focus/autonomous-semiauto-steering/autonomous-vehicles/could-smaller-autonomous-machines-save-our-soils/",
+      "source": "Future Farming",
+      "date": "2026-12-03",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Tractors, harvesters and trailers keep getting bigger, heavier and more powerful. All to cover more hectares with fewer people. Economically, that makes sense. But meanwhile, we are driving increasingly heavy machines over the very soil our crop yields depend on.",
+      "topic": "スマート農業",
+      "score": 19
+    },
     {
       "title": "Lemken adds isobus control to Juwel 10 mounted plough",
       "originalTitle": "Lemken adds isobus control to Juwel 10 mounted plough",
@@ -140,105 +206,6 @@
       "score": 34
     },
     {
-      "title": "Knight's Agroma venture adds simple, grass-spec sprayers",
-      "originalTitle": "Knight's Agroma venture adds simple, grass-spec sprayers",
-      "href": "https://www.fwi.co.uk/machinery/spraying-and-fertilising/sprayers/knights-agroma-venture-adds-simple-grass-spec-sprayers",
-      "source": "Farmers Weekly",
-      "date": "2026-11-28",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Basic and better-equipped tractor-mounted sprayers that should suit dairy, beef and sheep enterprises to help manage grassland are the latest additions to the UK line-up offered by Greek manufacturer Agroma.",
-      "topic": "作業機",
-      "score": 16
-    },
-    {
-      "title": "Pro version of Hardi AutoTerrain",
-      "originalTitle": "Pro version of Hardi AutoTerrain",
-      "href": "https://www.profi.co.uk/news/pro-version-of-hardi-autoterrain/",
-      "source": "profi",
-      "date": "2026-11-27",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Sensors on the new AutoTerrain Pro boom levelling system at Agromek provide a different way of controlling the boom geometrics. A dynamic chassis sensor measures the movement of the axle and wheels. This sensor detects when a wheel drops into a ride or rides over a stone and predicts the amount of boom movement; sending […]",
-      "topic": "作業機",
-      "score": 8
-    },
-    {
-      "title": "First Bogballe hydraulic fertiliser spreaders",
-      "originalTitle": "First Bogballe hydraulic fertiliser spreaders",
-      "href": "https://www.profi.co.uk/news/first-bogballe-hydraulic-fertiliser-spreaders/",
-      "source": "profi",
-      "date": "2026-11-27",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "The MH45 and MH60 are the first hydraulically powered fertilisers spreaders from Danish manufacturer Bogballe. First shown as a concept at Agritechnica 2025, and now in production, the load sensing system sees each disc powered by its own hydraulic motor. Being able to run them at two different rpms means that the speed of both […]",
-      "topic": "スマート農業",
-      "score": 8
-    },
-    {
-      "title": "Four closed transfer systems tested for safer sprayer filling",
-      "originalTitle": "Four closed transfer systems tested for safer sprayer filling",
-      "href": "https://www.futurefarming.com/crop-solutions/closed-transfer-systems-tested-for-safer-chemical-handling-when-filling-sprayers/",
-      "source": "Future Farming",
-      "date": "2026-11-26",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "As Europe moves towards closed transfer for sprayer filling, Future Farming tested four systems for dosing accuracy, filling speed and ease of use.",
-      "topic": "作業機",
-      "score": 15
-    },
-    {
-      "title": "Four closed transfer systems for sprayers: a test report per model",
-      "originalTitle": "Four closed transfer systems for sprayers: a test report per model",
-      "href": "https://www.futurefarming.com/crop-solutions/four-closed-transfer-systems-for-sprayers-a-test-report-for-each-model/",
-      "source": "Future Farming",
-      "date": "2026-11-26",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Part two of Future Farming’s closed transfer system test features four individual reports: Agrotop easyFlow M, Pentair Hypro Cleanload Nexus, Lechler XAMOUNT and Tefen AccuRite.",
-      "topic": "作業機",
-      "score": 15
-    },
-    {
-      "title": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
-      "originalTitle": "Fendt to showcase new tractor and combine models at LAMMA 2027 - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/fendt-to-showcase-latest-machinery-at-lamma-2027/",
-      "source": "Farmers Guide",
-      "date": "2026-11-22",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Fendt is set to showcase a range of machinery at LAMMA 2027, including the 680hp MT1167 tractor, as well as the latest MY27 Ideal 10T combine and the Rogator self-propelled sprayer.",
-      "topic": "収穫・飼料",
-      "score": 33
-    },
-    {
-      "title": "What’s been happening with telehandlers and loaders in 2026: A handle on changes",
-      "originalTitle": "What’s been happening with telehandlers and loaders in 2026: A handle on changes",
-      "href": "https://www.profi.co.uk/test-centre/whats-been-happening-with-telehandlers-and-loaders-in-2026-a-handle-on-changes/",
-      "source": "profi",
-      "date": "2026-11-24",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "REPORT: There've been plenty of new handlers, loaders and related kit introduced since the start of 2026. Here is our round-up of material handling news.",
-      "topic": "農業機械",
-      "score": 32
-    },
-    {
-      "title": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
-      "originalTitle": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
-      "href": "https://www.fwi.co.uk/machinery/tractors/101-200hp/sdf-engine-powers-new-six-cylinder-deutz-fahr-6k-tractors",
-      "source": "Farmers Weekly",
-      "date": "2026-11-25",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Deutz-Fahr has unveiled eight new six-cylinder tractors strung across three ranges. Arguably the most significant is the trio that forms the freshly minted 6K line-up.",
-      "topic": "トラクター",
-      "score": 30
-    },
-    {
-      "title": "Field robot or autonomous tractor? Dutch grower puts both to the test",
-      "originalTitle": "Field robot or autonomous tractor? Dutch grower puts both to the test",
-      "href": "https://www.futurefarming.com/tech-in-focus/field-robots/26futweb-agbot-equus/",
-      "source": "Future Farming",
-      "date": "2026-11-02",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Which makes more sense on an arable farm: a purpose-built field robot or a conventional tractor equipped with an autonomy retrofit kit?",
-      "topic": "スマート農業",
-      "score": 29
-    },
-    {
       "title": "Retrofit PTx OutRun system makes tillage tractors driverless",
       "originalTitle": "Retrofit PTx OutRun system makes tillage tractors driverless",
       "href": "https://www.fwi.co.uk/machinery/technology/retrofit-ptx-outrun-system-makes-tillage-tractors-driverless",
@@ -248,6 +215,39 @@
       "originalSummary": "Agco has developed a digital driver that can plan and execute a simple field task with little human input.",
       "topic": "作業機",
       "score": 28
+    },
+    {
+      "title": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
+      "originalTitle": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
+      "href": "https://www.futurefarming.com/tech-in-focus/field-robots/fira-usa-van-autonome-smalspoortrekker-tot-15-meter-brede-spotsprayer/",
+      "source": "Future Farming",
+      "date": "2026-11-11",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "This year, the Fira USA trade event was held in the north-western United States for the first time. The fifth US edition of the event attracted 2,500 visitors from 20 countries to Washington State, including more than 600 growers. Among the technologies on display were autonomous tractors and precision sprayers.",
+      "topic": "スマート農業",
+      "score": 35
+    },
+    {
+      "title": "Serious money paid for John Deere 8530",
+      "originalTitle": "Serious money paid for John Deere 8530",
+      "href": "https://www.profi.co.uk/news/serious-money-paid-for-john-deere-8530/",
+      "source": "profi",
+      "date": "2026-12-01",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "A 2009 John Deere 8530 with 2,367 hours on its clock sold for an eye-watering £153,174 at a Cheffins’ sale. One of 152 lots of agricultural and plant machinery auctioned on behalf of Gollins agricultural contractors in Aylesbury, Buckinghamshire, the tractor was originally purchased new for £90,000. Bought by a farmer in Kent, it will […]",
+      "topic": "収穫・飼料",
+      "score": 22
+    },
+    {
+      "title": "TNS invests £500,000 in specialist sprayer workshop - Farmers Guide",
+      "originalTitle": "TNS invests £500,000 in specialist sprayer workshop - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/machinery/sprayers/tns-invests-500000-in-specialist-sprayer-workshop/",
+      "source": "Farmers Guide",
+      "date": "2026-12-01",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Thurlow Nunn Standen has invested £500,000 in a purpose-built sprayer workshop at its Littleport branch, expanding its aftersales capacity following the addition of the Amazone franchise in December 2025.",
+      "topic": "作業機",
+      "score": 17
     }
   ]
 }
