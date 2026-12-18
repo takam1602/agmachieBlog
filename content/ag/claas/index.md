@@ -67,4 +67,4 @@ claas にも、テレハンドラーを出していた時期があった。
 2026年現在でこそ、Liebherr のOEMではあるが、昔は色々な種類のテレハンドラーをだしていたのだ。
 [Classic tractor](https://www.instagram.com/p/DgQrbTmol-R/?utm_source=ig_web_copy_link&jplx=NTc4MTIwNjQ2YQ==)の記事をきっかけに、これまでの変遷をまとめてみた。
 
-[別ページ](./teletele.md)
+[別ページ](./tele.md)
