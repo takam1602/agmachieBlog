@@ -61,3 +61,10 @@ Gaomi, 山東省高密市の工場では、H80, DOMINATOR 370, and DOMINATOR 260
 H80は、[春雨コンバイン](https://www.claas.com/zh-cn/agricultural-machinery/combines/mc-h80-plus)のこと。
 軸流だったのね。
 
+
+## テレハンドラー
+claas にも、テレハンドラーを出していた時期があった。
+2026年現在でこそ、Liebherr のOEMではあるが、昔は色々な種類のテレハンドラーをだしていたのだ。
+[Classic tractor](https://www.instagram.com/p/DgQrbTmol-R/?utm_source=ig_web_copy_link&jplx=NTc4MTIwNjQ2YQ==)の記事をきっかけに、これまでの変遷をまとめてみた。
+
+[別ページ](./teletele.md)
