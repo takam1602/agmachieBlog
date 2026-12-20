@@ -1,73 +1,73 @@
 {
   "version": 2,
-  "weekKey": "2026-12-13",
-  "generatedAt": "2026-12-14T05:26:28.886Z",
+  "weekKey": "2026-12-20",
+  "generatedAt": "2026-12-20T19:03:06.452Z",
   "latest": [
     {
-      "title": "Look for the green booms at LAMMA 2027 - Farmers Guide",
-      "originalTitle": "Look for the green booms at LAMMA 2027 - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/look-for-the-green-booms-at-lamma-2027/",
-      "source": "Farmers Guide",
-      "date": "2026-12-13",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "The Merlo team will be attending LAMMA 2027, giving visitors a glimpse into the manufacturer's latest developments and how it continues to evolve its range to meet the changing needs of agricultural customers.",
-      "topic": "トラクター",
-      "score": 9
-    },
-    {
-      "title": "How smart technology and autonomous machines are changing field irrigation",
-      "originalTitle": "How smart technology and autonomous machines are changing field irrigation",
-      "href": "https://www.futurefarming.com/crop-solutions/irigation/irrigation-gets-smarter-and-increasingly-autonomous/",
-      "source": "Future Farming",
-      "date": "2026-12-13",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "From GPS-controlled hose reels and variable-rate irrigation to self-driving irrigation robots, watering crops is becoming more precise and less labour-intensive.",
-      "topic": "スマート農業",
-      "score": 15
-    },
-    {
-      "title": "Win a share of £2,550 in Farmers Weekly Farm Inventions Competition",
-      "originalTitle": "Win a share of £2,550 in Farmers Weekly Farm Inventions Competition",
-      "href": "https://www.fwi.co.uk/machinery/farm-maintenance/workshop-skills/win-a-share-of-2550-in-farmers-weekly-farm-inventions-competition",
+      "title": "Sure Point auto-coupling system speeds up sprayer filling",
+      "originalTitle": "Sure Point auto-coupling system speeds up sprayer filling",
+      "href": "https://www.fwi.co.uk/machinery/spraying-and-fertilising/sprayers/sure-point-auto-coupling-system-speeds-up-sprayer-filling",
       "source": "Farmers Weekly",
-      "date": "2026-12-13",
+      "date": "2026-12-20",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "If you’ve been burning the midnight oil building a new machine, modifying an existing implement to transform its performance, or developing a neat gadget that saves time, money or hassle,.",
-      "topic": "農業機械",
-      "score": 5
-    },
-    {
-      "title": "A new generation of baler technology - Farmers Guide",
-      "originalTitle": "A new generation of baler technology - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/a-new-generation-of-baler-technology/",
-      "source": "Farmers Guide",
-      "date": "2026-12-12",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Agri Tellus Ltd. is launching Harvest Pro, a new generation of automatic preservative applicators and moisture monitoring systems.",
-      "topic": "収穫・飼料",
-      "score": 20
-    },
-    {
-      "title": "Weaving Machinery Sabre Drill 12.60: Tine for more output",
-      "originalTitle": "Weaving Machinery Sabre Drill 12.60: Tine for more output",
-      "href": "https://www.profi.co.uk/test-centre/weaving-machinery-sabre-drill-12-60-tine-for-more-output/",
-      "source": "profi",
-      "date": "2026-12-11",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "KEEPING IT BRIEF The 12m drill is becoming the tool of choice for large establishment workloads, given the requisite acreage and field size to take advantage of the potential output. Weaving Machinery entered the fray with its tine coulter Sabre Drill at Cereals 2026. Drilling at 12m requires some clever engineering to ensure that the […]",
+      "originalSummary": "Sprayer operators who begrudge the faff involved in filling the tank could eliminate the inconvenience with a Sure Point Ag Systems spray tender.",
       "topic": "作業機",
+      "score": 17
+    },
+    {
+      "title": "Trueline Rock Dam catches stones before combine eats them",
+      "originalTitle": "Trueline Rock Dam catches stones before combine eats them",
+      "href": "https://www.fwi.co.uk/machinery/harvest-equipment/combines/trueline-rock-dam-catches-stones-before-combine-eats-them",
+      "source": "Farmers Weekly",
+      "date": "2026-12-19",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Albertan farmers Albert and Walter Hofer have developed a simple way of catching stones before they do major damage to a combine.",
+      "topic": "収穫・飼料",
+      "score": 16
+    },
+    {
+      "title": "Weidemann 3090T wheeled loader: Stepping into the 90s",
+      "originalTitle": "Weidemann 3090T wheeled loader: Stepping into the 90s",
+      "href": "https://www.profi.co.uk/test-centre/weidemann-3090t-wheeled-loader-stepping-into-the-90s/",
+      "source": "profi",
+      "date": "2026-12-19",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Sitting on top of the new 90-series is a fresh-off-the-drawing-board cab. Is that it? Not at all. There’s also been a raft of changes below the skin of Weidemann’s latest 2090 and 3090 fixed boom and telescopic handlers, as we discover. KEEPING IT BRIEF Fixed and telescopic boom versions of Weidemann’s 2080 and 3080 are […]",
+      "topic": "農業機械",
       "score": 13
     },
     {
-      "title": "Smallridge takes on Kverneland franchise",
-      "originalTitle": "Smallridge takes on Kverneland franchise",
-      "href": "https://www.profi.co.uk/news/smallridge-takes-on-kverneland-franchise/",
+      "title": "Record haul for JCB Christmas Toy Appeal",
+      "originalTitle": "Record haul for JCB Christmas Toy Appeal",
+      "href": "https://www.profi.co.uk/news/record-haul-for-jcb-christmas-toy-appeal/",
       "source": "profi",
-      "date": "2026-12-11",
+      "date": "2026-12-19",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Smallridge Bros is joining the Kverneland Group UK dealer network to sell, service and support the full product range in south west England.",
-      "topic": "トラクター",
-      "score": 12
+      "originalSummary": "JCB's fifth annual Christmas Toy Appeal has written itself into company history books – with a record-breaking haul of 2,533 gift donations.",
+      "topic": "農業機械",
+      "score": 9
+    },
+    {
+      "title": "Different farms, same sprayer - Farmers Guide",
+      "originalTitle": "Different farms, same sprayer - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/machinery/sprayers/different-farms-same-sprayer/",
+      "source": "Farmers Guide",
+      "date": "2026-12-17",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Two farming businesses have taken delivery of John Deere’s new 550R self-propelled sprayer, but their reasons for investing are rather different. Machinery reporter Daniel Hodge visited both to find out what attracted them to the new model and how it is performing so far.",
+      "topic": "作業機",
+      "score": 17
+    },
+    {
+      "title": "Premium tyres without a premium price tag - Farmers Guide",
+      "originalTitle": "Premium tyres without a premium price tag - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/lamma-2027/premium-tyres-without-a-premium-price-tag/",
+      "source": "Farmers Guide",
+      "date": "2026-12-17",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Ascenso Tyres designs, manufactures and engineers tyres for hard working machinery that must perform over several challenging terrains and environments.",
+      "topic": "農業機械",
+      "score": 13
     }
   ],
   "random": [
@@ -83,85 +83,6 @@
       "score": 34
     },
     {
-      "title": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
-      "originalTitle": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
-      "href": "https://www.fwi.co.uk/machinery/tractors/101-200hp/sdf-engine-powers-new-six-cylinder-deutz-fahr-6k-tractors",
-      "source": "Farmers Weekly",
-      "date": "2026-11-25",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Deutz-Fahr has unveiled eight new six-cylinder tractors strung across three ranges. Arguably the most significant is the trio that forms the freshly minted 6K line-up.",
-      "topic": "トラクター",
-      "score": 30
-    },
-    {
-      "title": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
-      "originalTitle": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
-      "href": "https://www.futurefarming.com/tech-in-focus/field-robots/fira-usa-van-autonome-smalspoortrekker-tot-15-meter-brede-spotsprayer/",
-      "source": "Future Farming",
-      "date": "2026-11-11",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "This year, the Fira USA trade event was held in the north-western United States for the first time. The fifth US edition of the event attracted 2,500 visitors from 20 countries to Washington State, including more than 600 growers. Among the technologies on display were autonomous tractors and precision sprayers.",
-      "topic": "スマート農業",
-      "score": 35
-    },
-    {
-      "title": "Basic version of the Giant wheel loader",
-      "originalTitle": "Basic version of the Giant wheel loader",
-      "href": "https://www.profi.co.uk/news/basic-version-of-the-giant-wheel-loader/",
-      "source": "profi",
-      "date": "2026-12-08",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "The latest compact wheel loader from Tobroco-Giant is aimed at users seeking a simple an attractively priced machine.",
-      "topic": "農業機械",
-      "score": 23
-    },
-    {
-      "title": "Maybe the combine isn't the problem? - Farmers Guide",
-      "originalTitle": "Maybe the combine isn't the problem? - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/maybe-the-combine-isnt-the-problem/",
-      "source": "Farmers Guide",
-      "date": "2026-12-10",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Getting more from a combine doesn't always mean investing in a new machine. Performance improvements often come from the components inside it.",
-      "topic": "収穫・飼料",
-      "score": 19
-    }
-  ],
-  "all": [
-    {
-      "title": "Look for the green booms at LAMMA 2027 - Farmers Guide",
-      "originalTitle": "Look for the green booms at LAMMA 2027 - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/look-for-the-green-booms-at-lamma-2027/",
-      "source": "Farmers Guide",
-      "date": "2026-12-13",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "The Merlo team will be attending LAMMA 2027, giving visitors a glimpse into the manufacturer's latest developments and how it continues to evolve its range to meet the changing needs of agricultural customers.",
-      "topic": "トラクター",
-      "score": 9
-    },
-    {
-      "title": "How smart technology and autonomous machines are changing field irrigation",
-      "originalTitle": "How smart technology and autonomous machines are changing field irrigation",
-      "href": "https://www.futurefarming.com/crop-solutions/irigation/irrigation-gets-smarter-and-increasingly-autonomous/",
-      "source": "Future Farming",
-      "date": "2026-12-13",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "From GPS-controlled hose reels and variable-rate irrigation to self-driving irrigation robots, watering crops is becoming more precise and less labour-intensive.",
-      "topic": "スマート農業",
-      "score": 15
-    },
-    {
-      "title": "Win a share of £2,550 in Farmers Weekly Farm Inventions Competition",
-      "originalTitle": "Win a share of £2,550 in Farmers Weekly Farm Inventions Competition",
-      "href": "https://www.fwi.co.uk/machinery/farm-maintenance/workshop-skills/win-a-share-of-2550-in-farmers-weekly-farm-inventions-competition",
-      "source": "Farmers Weekly",
-      "date": "2026-12-13",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "If you’ve been burning the midnight oil building a new machine, modifying an existing implement to transform its performance, or developing a neat gadget that saves time, money or hassle,.",
-      "topic": "農業機械",
-      "score": 5
-    },
-    {
       "title": "A new generation of baler technology - Farmers Guide",
       "originalTitle": "A new generation of baler technology - Farmers Guide",
       "href": "https://www.farmersguide.co.uk/lamma-2027/a-new-generation-of-baler-technology/",
@@ -173,26 +94,105 @@
       "score": 20
     },
     {
-      "title": "Weaving Machinery Sabre Drill 12.60: Tine for more output",
-      "originalTitle": "Weaving Machinery Sabre Drill 12.60: Tine for more output",
-      "href": "https://www.profi.co.uk/test-centre/weaving-machinery-sabre-drill-12-60-tine-for-more-output/",
-      "source": "profi",
-      "date": "2026-12-11",
+      "title": "Could smaller autonomous machines reduce soil compaction?",
+      "originalTitle": "Could smaller autonomous machines reduce soil compaction?",
+      "href": "https://www.futurefarming.com/tech-in-focus/autonomous-semiauto-steering/autonomous-vehicles/could-smaller-autonomous-machines-save-our-soils/",
+      "source": "Future Farming",
+      "date": "2026-12-03",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "KEEPING IT BRIEF The 12m drill is becoming the tool of choice for large establishment workloads, given the requisite acreage and field size to take advantage of the potential output. Weaving Machinery entered the fray with its tine coulter Sabre Drill at Cereals 2026. Drilling at 12m requires some clever engineering to ensure that the […]",
+      "originalSummary": "Tractors, harvesters and trailers keep getting bigger, heavier and more powerful. All to cover more hectares with fewer people. Economically, that makes sense. But meanwhile, we are driving increasingly heavy machines over the very soil our crop yields depend on.",
+      "topic": "スマート農業",
+      "score": 19
+    },
+    {
+      "title": "Weight cut for Horsch’s Versa 3 EX power harrow combi drill",
+      "originalTitle": "Weight cut for Horsch’s Versa 3 EX power harrow combi drill",
+      "href": "https://www.fwi.co.uk/machinery/cultivation-drilling/cereal-drills/weight-cut-for-horschs-versa-3-ex-power-harrow-combi-drill",
+      "source": "Farmers Weekly",
+      "date": "2026-12-01",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "An extensive redesign of Horsch’s Express 3 KR combination drill has resulted in a new model that is 0.5t lighter.",
       "topic": "作業機",
+      "score": 17
+    },
+    {
+      "title": "C&O Tractors machinery dealership enters administration - Farmers Guide",
+      "originalTitle": "C&O Tractors machinery dealership enters administration - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/machinery/machinery-dealers/co-tractors-machinery-dealership-enters-administration/",
+      "source": "Farmers Guide",
+      "date": "2026-12-16",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Agricultural machinery dealership C&O Tractors announced it will enter administration after over 26 years in business.",
+      "topic": "トラクター",
+      "score": 16
+    }
+  ],
+  "all": [
+    {
+      "title": "Sure Point auto-coupling system speeds up sprayer filling",
+      "originalTitle": "Sure Point auto-coupling system speeds up sprayer filling",
+      "href": "https://www.fwi.co.uk/machinery/spraying-and-fertilising/sprayers/sure-point-auto-coupling-system-speeds-up-sprayer-filling",
+      "source": "Farmers Weekly",
+      "date": "2026-12-20",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Sprayer operators who begrudge the faff involved in filling the tank could eliminate the inconvenience with a Sure Point Ag Systems spray tender.",
+      "topic": "作業機",
+      "score": 17
+    },
+    {
+      "title": "Trueline Rock Dam catches stones before combine eats them",
+      "originalTitle": "Trueline Rock Dam catches stones before combine eats them",
+      "href": "https://www.fwi.co.uk/machinery/harvest-equipment/combines/trueline-rock-dam-catches-stones-before-combine-eats-them",
+      "source": "Farmers Weekly",
+      "date": "2026-12-19",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Albertan farmers Albert and Walter Hofer have developed a simple way of catching stones before they do major damage to a combine.",
+      "topic": "収穫・飼料",
+      "score": 16
+    },
+    {
+      "title": "Weidemann 3090T wheeled loader: Stepping into the 90s",
+      "originalTitle": "Weidemann 3090T wheeled loader: Stepping into the 90s",
+      "href": "https://www.profi.co.uk/test-centre/weidemann-3090t-wheeled-loader-stepping-into-the-90s/",
+      "source": "profi",
+      "date": "2026-12-19",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Sitting on top of the new 90-series is a fresh-off-the-drawing-board cab. Is that it? Not at all. There’s also been a raft of changes below the skin of Weidemann’s latest 2090 and 3090 fixed boom and telescopic handlers, as we discover. KEEPING IT BRIEF Fixed and telescopic boom versions of Weidemann’s 2080 and 3080 are […]",
+      "topic": "農業機械",
       "score": 13
     },
     {
-      "title": "Smallridge takes on Kverneland franchise",
-      "originalTitle": "Smallridge takes on Kverneland franchise",
-      "href": "https://www.profi.co.uk/news/smallridge-takes-on-kverneland-franchise/",
+      "title": "Record haul for JCB Christmas Toy Appeal",
+      "originalTitle": "Record haul for JCB Christmas Toy Appeal",
+      "href": "https://www.profi.co.uk/news/record-haul-for-jcb-christmas-toy-appeal/",
       "source": "profi",
-      "date": "2026-12-11",
+      "date": "2026-12-19",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Smallridge Bros is joining the Kverneland Group UK dealer network to sell, service and support the full product range in south west England.",
-      "topic": "トラクター",
-      "score": 12
+      "originalSummary": "JCB's fifth annual Christmas Toy Appeal has written itself into company history books – with a record-breaking haul of 2,533 gift donations.",
+      "topic": "農業機械",
+      "score": 9
+    },
+    {
+      "title": "Different farms, same sprayer - Farmers Guide",
+      "originalTitle": "Different farms, same sprayer - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/machinery/sprayers/different-farms-same-sprayer/",
+      "source": "Farmers Guide",
+      "date": "2026-12-17",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Two farming businesses have taken delivery of John Deere’s new 550R self-propelled sprayer, but their reasons for investing are rather different. Machinery reporter Daniel Hodge visited both to find out what attracted them to the new model and how it is performing so far.",
+      "topic": "作業機",
+      "score": 17
+    },
+    {
+      "title": "Premium tyres without a premium price tag - Farmers Guide",
+      "originalTitle": "Premium tyres without a premium price tag - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/lamma-2027/premium-tyres-without-a-premium-price-tag/",
+      "source": "Farmers Guide",
+      "date": "2026-12-17",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Ascenso Tyres designs, manufactures and engineers tyres for hard working machinery that must perform over several challenging terrains and environments.",
+      "topic": "農業機械",
+      "score": 13
     },
     {
       "title": "Lemken adds isobus control to Juwel 10 mounted plough",
@@ -206,48 +206,48 @@
       "score": 34
     },
     {
-      "title": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
-      "originalTitle": "SDF engine powers new six-cylinder Deutz-Fahr 6K tractors",
-      "href": "https://www.fwi.co.uk/machinery/tractors/101-200hp/sdf-engine-powers-new-six-cylinder-deutz-fahr-6k-tractors",
-      "source": "Farmers Weekly",
-      "date": "2026-11-25",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Deutz-Fahr has unveiled eight new six-cylinder tractors strung across three ranges. Arguably the most significant is the trio that forms the freshly minted 6K line-up.",
-      "topic": "トラクター",
-      "score": 30
-    },
-    {
-      "title": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
-      "originalTitle": "Fira USA debuts: Autonomous tractors for fruit & claimed 15.2m spot sprayer",
-      "href": "https://www.futurefarming.com/tech-in-focus/field-robots/fira-usa-van-autonome-smalspoortrekker-tot-15-meter-brede-spotsprayer/",
-      "source": "Future Farming",
-      "date": "2026-11-11",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "This year, the Fira USA trade event was held in the north-western United States for the first time. The fifth US edition of the event attracted 2,500 visitors from 20 countries to Washington State, including more than 600 growers. Among the technologies on display were autonomous tractors and precision sprayers.",
-      "topic": "スマート農業",
-      "score": 35
-    },
-    {
-      "title": "Basic version of the Giant wheel loader",
-      "originalTitle": "Basic version of the Giant wheel loader",
-      "href": "https://www.profi.co.uk/news/basic-version-of-the-giant-wheel-loader/",
-      "source": "profi",
-      "date": "2026-12-08",
-      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "The latest compact wheel loader from Tobroco-Giant is aimed at users seeking a simple an attractively priced machine.",
-      "topic": "農業機械",
-      "score": 23
-    },
-    {
-      "title": "Maybe the combine isn't the problem? - Farmers Guide",
-      "originalTitle": "Maybe the combine isn't the problem? - Farmers Guide",
-      "href": "https://www.farmersguide.co.uk/lamma-2027/maybe-the-combine-isnt-the-problem/",
+      "title": "A new generation of baler technology - Farmers Guide",
+      "originalTitle": "A new generation of baler technology - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/lamma-2027/a-new-generation-of-baler-technology/",
       "source": "Farmers Guide",
-      "date": "2026-12-10",
+      "date": "2026-12-12",
       "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
-      "originalSummary": "Getting more from a combine doesn't always mean investing in a new machine. Performance improvements often come from the components inside it.",
+      "originalSummary": "Agri Tellus Ltd. is launching Harvest Pro, a new generation of automatic preservative applicators and moisture monitoring systems.",
       "topic": "収穫・飼料",
+      "score": 20
+    },
+    {
+      "title": "Could smaller autonomous machines reduce soil compaction?",
+      "originalTitle": "Could smaller autonomous machines reduce soil compaction?",
+      "href": "https://www.futurefarming.com/tech-in-focus/autonomous-semiauto-steering/autonomous-vehicles/could-smaller-autonomous-machines-save-our-soils/",
+      "source": "Future Farming",
+      "date": "2026-12-03",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Tractors, harvesters and trailers keep getting bigger, heavier and more powerful. All to cover more hectares with fewer people. Economically, that makes sense. But meanwhile, we are driving increasingly heavy machines over the very soil our crop yields depend on.",
+      "topic": "スマート農業",
       "score": 19
+    },
+    {
+      "title": "Weight cut for Horsch’s Versa 3 EX power harrow combi drill",
+      "originalTitle": "Weight cut for Horsch’s Versa 3 EX power harrow combi drill",
+      "href": "https://www.fwi.co.uk/machinery/cultivation-drilling/cereal-drills/weight-cut-for-horschs-versa-3-ex-power-harrow-combi-drill",
+      "source": "Farmers Weekly",
+      "date": "2026-12-01",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "An extensive redesign of Horsch’s Express 3 KR combination drill has resulted in a new model that is 0.5t lighter.",
+      "topic": "作業機",
+      "score": 17
+    },
+    {
+      "title": "C&O Tractors machinery dealership enters administration - Farmers Guide",
+      "originalTitle": "C&O Tractors machinery dealership enters administration - Farmers Guide",
+      "href": "https://www.farmersguide.co.uk/machinery/machinery-dealers/co-tractors-machinery-dealership-enters-administration/",
+      "source": "Farmers Guide",
+      "date": "2026-12-16",
+      "summary": "農業機械の新製品・技術・現場動向を紹介する海外記事です。",
+      "originalSummary": "Agricultural machinery dealership C&O Tractors announced it will enter administration after over 26 years in business.",
+      "topic": "トラクター",
+      "score": 16
     }
   ]
 }
