@@ -168,46 +168,65 @@ Deere社のself-propelled コンバインの製造は1944年くらいからで�
 もともとはカナダの会社で作っていたが、それがなくなったので日本のタカキタに図面を渡して作ってもらっていたらしい。
 情報のソースがほとんどない。
 
-gpt 6.2 ultra high で調べてみた。
+gpt 6.2 ultra high で調べてもらった。
 
 # 日本におけるJohn Deere農業機械・トラクターの導入史
 
-## 戦前の三井物産、大倉商事、清里KEEP、三國商工、日立製作所、ヤンマー農機の系譜（1920年代～1970年代初頭）
+## 戦前の三井物産に関する仮説と、戦後の清里KEEP・大倉商事・三國商工・日立製作所・ヤンマー農機の導入史（1920年代～1970年代初頭）
 
-調査日：2026年12月23日  
+初版調査日：2026年12月23日  
+改訂日：2026年12月24日  
 対象：日本国内へのJohn Deere製トラクター、農機具の導入経路、輸入販売企業、確認可能な輸入・導入台数。特に三國商工によるドイツ製John Deere-Lanzの取り扱いに先立つ、米国製トラクターの導入に重点を置いた。
+
+> **改訂注記：** 初版にあった「1926年に三井物産がJohn DeereおよびAllis-Chalmersと直接代理店契約を締結していた」とする記述は、岡部（2003）の原文と注の再確認により誤りと判明したため撤回する。同論文で明示された契約相手はCaterpillarほか4社で、DeereとAllis-Chalmersは含まれない。Berg社を介したDeere製品の間接的取り扱いは、あくまで未検証の可能性として扱う。関連箇所、年表、関係図、問い合わせ案、参考文献も訂正した。
 
 ---
 
 ## 1. 概要と主要な発見
 
-現在確認できる資料から、日本におけるJohn Deereの導入史は、以下のような複数の経路に分けて考える必要がある。
+日本におけるJohn Deereの導入史は、確認された導入形態と、今後検証すべき輸入経路とを区別して整理する必要がある。
 
-1. **戦前の商社による代理店関係：三井物産（1926年時点）**
-2. **戦後の復興・農村開発活動に伴う寄贈：ポール・ラッシュ、清里教育実験計画（KEEP、1951年以降）**
-3. **米国製農業機械の商業取り扱い：大倉商事（遅くとも1957年に420トラクターと同社名が掲載）**
-4. **Lanzの輸入経路を継承したドイツ製機械の販売：三國商工（1950年代末～1960年代初頭）**
-5. **技術提携を伴った農業・産業用トラクター事業：日立製作所（1963～1970年）**
-6. **中・大型農業機械の本格的な品ぞろえ拡大を目指した輸入販売：ヤンマー農機（1972年～）**
+1. **戦前の潜在的な間接取り扱い：三井物産とChas. Berg Implement Co.（1926年時点）**。三井物産とBerg社の代理店契約は論文に明記されているが、Deere製品の取り扱いは未確認の仮説。
+2. **戦後の復興・農村開発活動に伴う寄贈：ポール・ラッシュ、清里教育実験計画（KEEP、1951年以降）**。
+3. **米国製農業機械の商業取り扱い候補：大倉商事（1957年の420関連資料）**。同社名とDeere製品のOCR上の共起は有力な手がかりだが、広告原本の確認が必要。
+4. **Lanzを通じたドイツ製機械の販売：三國商工（1950年代末～1960年代初頭）**。
+5. **技術提携を伴った農業・産業用トラクター事業：日立製作所（1963～1970年）**。
+6. **中・大型農業機械の品ぞろえ拡大を目指した輸入販売：ヤンマー農機（1972年～）**。
 
-最大の発見は、1926年4月の三井物産の社内資料に基づき、当時すでにJohn Deereとの代理店関係が存在したことを明らかにした経営史の研究である。さらに、大倉商事については、1957年7月の『農林弘報』に **John Deere 420トラクター** と同社名、代理店を示唆する文言が同一ページに現れることが判明した。これは、三國商工や日立製作所よりも前に、米国製のJohn Deereトラクターが日本で商業的に取り扱われていたことを示す有力な資料である。
+戦前については、岡部（2003）が三井物産の米国5社との代理店契約を報告している。このうち農業機械事業者であったBerg社の経営者とみられる人物に、John Deere Plow Co.での勤務歴を示す名鑑記録が見つかった。これにより、三井物産が何らかの形でDeere社製品を扱っていた可能性が調査対象となるが、Berg社とDeereの販売契約、三井物産による製品購入・輸入は確認されていない。
 
-ただし、**代理店契約、広告掲載、実際の輸入、販売・導入台数は、それぞれ別の事項**である。本調査では、一次資料の本文・原本画像を確認できた内容と、国立国会図書館の全文検索（OCR）による抜粋から確認した手がかりを区別する。後者については、原ページの閲覧による追加検証が必要である。
+実際に国内へ導入されたDeere製トラクターについては、今回確認した資料の範囲では1951年の清里KEEPへのModel B寄贈が早い時期の具体的な記録である（日本への最初の輸入と断定するものではない）。また大倉商事については、1957年7月の『農林弘報』のOCR検索において **John Deere 420トラクター** と同社名、代理店を示唆する語句が同一ページに現れる。三國商工・日立製作所より前の商業的取り扱いを探る重要な手がかりであるが、同一広告であることや代理店の種類を原本で確認する必要がある。
+
+**代理店契約、広告掲載、実際の輸入、販売・導入台数は、それぞれ別の事項である。** 特にOCRは企業名の誤認、縦書きの列の混在、同一ページの別広告の混同が起こり得る。検索結果だけから契約や販売を確定しない。
 
 ### 証拠の区分
 
 | 表示 | 意味 |
 |---|---|
-| A：直接資料 | 同時代の公開資料・公式文書・議事録等の本文で確認した事実 |
+| A：直接資料 | 同時代の公開資料・公式文書・議事録等の本文で確認した事実（ただし調達計画の記録は実納入の証明ではない） |
 | B：記録・研究 | 企業史、研究論文、施設の公式沿革、展示説明等による確認。引用元の原史料未確認の場合を含む |
-| C：有力な手がかり | 国立国会図書館のOCR抜粋・検索結果で確認したが、紙面全体の原本画像を未確認 |
-| D：仮説 | 既知の資料から考えられる経路・推定であり、確定事実ではない |
+| C：手がかり | NDL・米国名鑑等のOCR抜粋、検索結果、目録から得た情報。該当原本画像・本文の未確認部分は確定としない |
+| D：仮説 | 資料から考えられる未検証の経路・推定。確定事実ではない |
+
+| 主体 | 確認・推定の内容 | Deere導入史上の位置づけ |
+|---|---|---|
+| 三井物産 | 1926年に米国5社と代理店契約（B）。Deereはその5社に含まれない | Berg社を介した間接取り扱いの可能性のみ（D） |
+| KEEP | 1951年のModel B寄贈（B） | 国内導入の具体例 |
+| 大倉商事 | 1957年の420等と社名のOCR共起（C） | 商業的取り扱いの候補。広告原本要確認 |
+| 三國商工 | Lanz輸入とJohn Deere-Lanz関連資料（B/C） | ドイツ製品の販売経路 |
+| 日立製作所 | 1963年の提携と1964年販売開始（A/B） | 農業用・産業用の公式事業 |
+| ヤンマー農機 | 1972年5月の輸入販売契約（B） | 中・大型機の継続的な輸入販売の起点 |
 
 ## 2. 暫定年表
 
 | 年月 | 主体 | 確認・推定される出来事 | 証拠・参照先 |
 |---|---|---|---|
-| 1926年4月時点 | 三井物産 | Caterpillar、Allis-Chalmers、John Deereとの代理店関係 | B [1] |
+| 1912年・1914年 | Charles F. Berg | John Deere Plow Co.の営業職として米国の名鑑に掲載。同名人物の同定には原本調査が必要 | C [31] |
+| 1922年 | Chas. Berg Implement Co. | 同名のBerg氏が同社に関係していたとみられる | C [32] |
+| 1925年9月 | 三井物産、Caterpillar | Caterpillarとのトラクター・部品に関する一手販売契約を締結 | B [27] |
+| 1926年 | Chas. Berg Implement Co. | C. F. Bergの農業機械事業が同年の名鑑に記載される | C [32] |
+| 1926年4月時点 | 三井物産 | Caterpillar、Baker Raulang、Chas-Berg Implement、Fitzpatrick Products、Troy Trailer & Wagonの5社との代理店契約が報告される。Deere・Allis-Chalmersは含まれない | B [1][2] |
+| 1926年頃 | 三井物産、Berg社 | 過去のDeere勤務歴を持つ人物とのつながりを手掛かりに、間接的なDeere製品の取り扱い可能性を検討。ただし実際の取引は未確認 | D [1][31–33] |
 | 1920年代後半～戦前 | 三井物産 | 農用小型トラクター市場の限界を見越し、建設・土木用大型トラクターへ営業上の重点を移したとされる | B [1] |
 | 1941年 | 大倉商事 | Caterpillar製品の北海道、樺太、台湾、朝鮮向け販売を行っていたとの回顧 | B [3] |
 | 1948年 | 大倉商事、三井物産・三菱商事関係者等 | 日本機械輸入協会を設立したとの回顧。米英軍の払下げ機械等を取り扱う | B [3] |
@@ -216,7 +235,7 @@ gpt 6.2 ultra high で調べてみた。
 | 1951年以降 | KEEP、Deere & Company | ヒューイット社長夫妻からもトラクターの提供を受ける | B [5] |
 | 1956年4月 | 農地開発機械公団 | 米国製John Deereのプラウ・ハローを購入・輸入する計画が国会で明らかにされる | A [6] |
 | 1956年 | Deere & Company | ドイツHeinrich Lanz AGの経営権を取得する方向で事業拡大 | B [7] |
-| **1957年7月** | **大倉商事** | **『農林弘報』にJohn Deere 420、同社名等が掲載。モアーなどの農機具にも関連する広告が存在する可能性** | **C [8–10]** |
+| **1957年7月** | **大倉商事** | **『農林弘報』のOCR検索でJohn Deere 420と同社名等が共起。モアーなどの作業機の取り扱いを示唆する別の記録もあるが、広告主・製品の対応は原本未確認** | **C [8–10]** |
 | 1957年頃 | 八ヶ岳山麓、石川島芝浦機械 | 米国製John Deere小型クローラを借用し、国産クローラの研究に使用したとされる | B（社史の引用を掲載した二次資料）[11] |
 | 1958年6月 | 日本機械輸入協会 | 建設機械部会の取扱機械・会員一覧にJohn Deereと大倉商事等が現れる | C [12] |
 | 1950年代末～1960年代初頭 | 三國商工 | 従来のLanz輸入に続き、John Deere-Lanzの輸入販売を行う | B/C [11][13–16] |
@@ -230,49 +249,116 @@ gpt 6.2 ultra high で調べてみた。
 | 1972年5月 | ヤンマー農機 | Deereの輸出部門との輸入販売契約を締結。47～86馬力の5機種および牧草収穫機械を取り扱う | B [20] |
 | 1973年頃 | ヤンマー農機 | John Deere 1020等の販売が社史にも掲載 | B [20][21] |
 
-この年表は「同一代理店権が継承された連続した系譜」を意味するものではない。実際には、寄贈・商社取引・ドイツ製品の販売・企業間技術提携などが並行して存在した可能性が高い。
+この年表は「同一代理店権が継承された連続した系譜」を意味するものではない。また、1926年の三井物産・Berg社の代理店契約はDeere製品の国内導入を証明するものではない。寄贈・商社取引・ドイツ製品の販売・企業間技術提携など、性質の異なる経路を区別して検討する。
 
-## 3. 三井物産とJohn Deere：1926年に確認できる戦前の代理店関係
+## 3. 三井物産：1926年の米国5社との代理店契約とDeere製品の間接取り扱いの可能性
 
-### 3.1 情報源
+### 3.1 論文原文の再確認
 
 岡部桂史（2003）「戦間期日本農業機械工業の展開」『経営史学』38巻1号、24–49頁。DOI: [10.5029/bhsj.38.24](https://doi.org/10.5029/bhsj.38.24)。
 
 - [J-STAGE書誌・抄録](https://www.jstage.jst.go.jp/article/bhsj1966/38/1/38_1_24/_article/-char/ja)
 - [論文原本PDF・34ページ（PDFの11ページ目）](https://www.jstage.jst.go.jp/article/bhsj1966/38/1/38_1_24/_pdf#page=11)
-- [注82・47ページ（PDFの24ページ目）](https://www.jstage.jst.go.jp/article/bhsj1966/38/1/38_1_24/_pdf#page=24)
+- [注81・47ページ（PDFの24ページ目）](https://www.jstage.jst.go.jp/article/bhsj1966/38/1/38_1_24/_pdf#page=24)
 
-原本画像で、本文34ページおよび末尾の注82を確認した。本文は農業機械の流通・販売機構について論じており、1926年の三井物産が米国の以下3社との代理店契約を有していた旨を述べている。
+本文34ページと注81の原文を再確認した。論文は1926年に三井物産がトラクターメーカーを中心とする米国5社と代理店契約を締結していたことを記している。契約相手は、本文に記されたCaterpillarと注81の残り4社である。
 
-- Caterpillar Tractor Company
-- Allis-Chalmers
-- Deere & Company（John Deere）
+| No. | 論文記載の契約相手 | 事業・製品に関する調査結果 |
+|---:|---|---|
+| 1 | Caterpillar Tractor Co. | トラクター・建設農業用機械。別の研究でも契約書による裏付けあり [27] |
+| 2 | Baker Raulang Co. | 米国クリーブランドの電動運搬車、産業用トラクター、荷役機械メーカー [28] |
+| 3 | Chas-Berg Implement Co. | サンフランシスコの農業機械事業者。Chas. Berg Implement Co.とみられる [31–33] |
+| 4 | Fitzpatrick Products Co. | 同一企業とみられるFitzpatrick Products Corp.が手動伐根機K Stump Pullerを販売 [29] |
+| 5 | Troy Trailer & Wagon Co. | Troy Wagon Works関連のトレーラー・運搬車事業者とみられる [30] |
 
-また、三井物産は日本の小型農用トラクター市場の拡大には制約があるとみて、建設・土木用の大型トラクターの輸入に重点を移していったと説明されている。
+論文の注81は4社を米国メーカーと記している。ただし、各社が必ずしも農用トラクター本体の製造専業であったという意味ではない。Berg社は農機販売・取り扱い事業者であった可能性が高い。また、5社の代理店となったのは三井物産であり、これら米国4社がCaterpillarやDeereの代理店だったという記述ではない。
 
-### 3.2 論文が引用する一次史料
+**本文にも注81にもJohn Deere（Deere & Company）およびAllis-Chalmersを契約相手として挙げる記述は存在しない。** 初版の直接契約という解釈はOCRの誤読であり、撤回する。
+
+論文には三井物産が農用小型トラクター市場の制約を見極め、建設・土木用大型トラクターの輸入へ営業上の重点を移したことも記されている。これは同社の機械事業の説明であり、Deere製品を具体的に扱った証拠とはならない。
+
+### 3.2 引用された一次史料の所在
 
 | 項目 | 内容 |
 |---|---|
 | 史料名 | 代理店関係製造家名一覧 |
-| 作成年月 | 1926年4月 |
+| 作成年月 | 1926年4月（大正15年） |
+| 作成者 | 三井物産機械部 |
 | 所蔵先 | 公益財団法人 三井文庫 |
-| 史料番号 | 物産270 |
-| 根拠 | 岡部（2003）注82 |
+| 史料番号 | **物産370（現行目録：物産00370）** |
+| 注記 | 第9回支店長会議資料 |
+| 論文の引用箇所 | 岡部（2003）注81（47頁） |
+| 閲覧状況 | 公式所蔵目録と論文注を確認。史料現物は未閲覧 |
 
-ここで確認できたのは、論文本文と注に示された一次史料の書誌情報である。三井文庫所蔵の契約原本・一覧そのものは未閲覧である。なお、1926年4月は史料の作成年月であり、契約締結日そのものとは限らない。
+出典：[三井文庫所蔵資料目録](https://www2.i-repository.net/il/meta_pub/G0000114mokuroku)（資料名「代理店関係製造家名一覧」で検索）[2]。
 
-### 3.3 何が分かり、何が分からないのか
+注81の原文画像には「物産三七〇」とあり、目録の資料番号と一致する。注82ではなく注81である点も訂正する。1926年4月は史料の作成年月であり、個別契約の締結日とは限らない。各社の対象製品、販売地域、契約条件、取引実績は原史料で確認する必要がある。
 
-| 確認・判断事項 | 状況 |
+### 3.3 Berg社とJohn Deereの人的関係
+
+Berg社に関しては、米国の同時代の企業・住民名鑑『Crocker-Langley San Francisco Directory』に手がかりが見つかった。[31][32]
+
+| 名鑑の年 | 記載から読み取れる内容 |
 |---|---|
-| 三井物産が1926年時点にJohn Deereとの代理店関係を有していた | 研究論文とその一次史料引用で確認できる |
-| 農用小型トラクターより建設・土木用大型トラクターに注力した | 研究論文の記述で確認できる |
-| John Deere Model D、GP、Waterloo Boyなどの完成車を日本に輸入した | **未確認** |
-| 何台輸入したか、どこで使用したか | **未確認** |
-| 代理店契約がトラクターと農具の双方を含んでいたか | 原史料で確認が必要 |
+| 1912年 | Chas. F. Berg（Charles F. Berg）がJohn Deere Plow Co.の営業職として記載される |
+| 1914年 | 同じ氏名・勤務先が記載される。Internet Archiveの全文テキストでも確認 |
+| 1922年 | Chas. F. BergがChas. Berg Implement Co.に関係していたと読み取れる |
+| 1926年 | C. F. Bergの農業機械事業が346 Washington Streetで記載される |
+| 1936年 | C. F. Bergの事業が農業機械販売業者の項目に掲載される |
 
-この発見は、John Deereの日本との商業的関係を1950年代の農村復興活動よりも大幅にさかのぼらせるものである。一方、戦前の具体的なトラクター輸入を証明するものではない。
+1912・1914年の名鑑と1922・1926年の名鑑に登場するBerg氏は、氏名・都市・業種の一致から同一人物である可能性がある。ただし、名鑑については文字認識されたテキストに依拠しており、すべての該当箇所の原本画像を確認したわけではない。同一人物であること、退職・独立の経緯、Deereとの後年の契約関係は未確定である。
+
+仮に同一人物であり、独立後もBerg社がDeere製品を取り扱っていたならば、三井物産が同社を通じてDeere製品を間接的に取り扱った可能性は考えられる。しかし、人物の勤務歴と後年の代理店契約は、製品の流通・輸入を直接結び付ける証拠ではない。
+
+また、1912～1914年の勤務歴は1926年の代理店契約より前の記録であり、その勤務歴だけで1920年代のDeere製トラクターを扱ったとは推定できない。農具を含めた具体的な商品名の確認が必要である。
+
+### 3.4 Berg社の農業機械カタログ
+
+カリフォルニア大学デービス校の特別資料室にBerg社の農業機械カタログが所蔵されている。[33]
+
+| 項目 | 内容 |
+|---|---|
+| 資料名 | Chas. Berg Implement Co.: Farm Machinery Catalogue |
+| コレクション | Higgins (Floyd Halleck) Collection |
+| 資料番号 | D-056 |
+| 収蔵単位 | Box 16, Folder 1 |
+| 目録上の製品分類 | 耕起機械、播種機、収穫機、ガソリン発動機、噴霧器、ポンプ |
+| 発行年 | 不明 |
+| 閲覧状況 | 目録を確認。カタログ現物は未閲覧 |
+
+[カリフォルニア大学所蔵資料目録](https://oac.cdlib.org/findaid/ark%3A%2F13030%2Fkt8t1nd615_aspace_c480d0a3e9e036d0a048c6d0cfb3229d)。
+
+カタログにDeere製品が掲載されているか、掲載されている場合は発行年と三井物産との契約対象製品が一致するかを確認するのが次の課題である。カタログでDeere製品が確認されても、それだけで日本への実輸入が確定するわけではない。
+
+### 3.5 Caterpillarとの関係についての追加研究
+
+同じ著者の岡部桂史（2023）「戦前期三井物産とキャタピラー社」[27]は、三井文庫の機械部契約関係書類を用い、Caterpillarとの取引を詳細に検証している。
+
+| 年月 | Caterpillarとの関係 |
+|---|---|
+| 1925年9月 | トラクター・部品に関する一手販売契約を締結（日本内地・朝鮮・台湾） |
+| 1928年9月 | 契約地域に南満州を追加 |
+| 1929年3月 | Holt製コンバイン、Russell製道路用機械および関連部品を契約対象に追加 |
+| 1929年11月 | 南満州の代理店契約を解除 |
+| 1931年5月 | 一手販売契約を解除 |
+
+この研究では機械部契約書（物産2367-1、物産2367-4等）や往復書簡により、実際の契約条件と販売活動が検証されている。北海道では実演を通じて20～30台が販売されたという記録も紹介されるが、これはCaterpillar製品についての記録である。Deere製品の販売台数として読み替えてはならない。
+
+この研究からDeereとの直接契約や輸入実績は確認できない。ただし同様の機械部契約関係書類にBerg社との契約やその製品明細が含まれる可能性があり、調査の方法として参考となる。[27][34]
+
+### 3.6 確認できたこと・未確認のこと
+
+| 確認・判断事項 | 判定 |
+|---|---|
+| 1926年の三井物産とCaterpillarほか4社との代理店関係 | B：論文原文に記述あり |
+| 三井物産とDeereまたはAllis-Chalmersとの1926年の直接契約 | 根拠なし：同論文の5社に含まれていない |
+| Berg氏のJohn Deere Plow Co.勤務歴 | C：1912・1914年の名鑑テキストに記録 |
+| Berg氏とBerg社経営者の同一性 | C/D：氏名・業種等は整合するが追加確認が必要 |
+| Berg社によるDeere製品の販売・代理店契約 | 未確認 |
+| 三井物産がBerg社を通じてDeere製品を扱った可能性 | D：調査仮説 |
+| 三井物産がDeere製品を日本へ輸入・販売したか、何台か | 未確認 |
+
+現段階の適切な結論は、**三井物産が戦前にDeere社製品を間接的に取り扱っていた可能性があるものの、Deere製品の取り扱い自体、契約・輸入・販売実績はいずれも未確認である**、というものである。戦後の具体的なDeere導入記録とは証拠の水準が異なる。
 
 ## 4. 戦後の清里：ポール・ラッシュとJohn Deere本社の寄贈ルート
 
@@ -288,7 +374,7 @@ NPO法人清里観光振興会の公式沿革によると、ラッシュが米�
 
 これは少なくとも1957年頃、同地域でJohn Deereのクローラ式トラクターが利用されていたことを示す手がかりである。ただし、当該個体の型式、正確な輸入年、KEEPの寄贈品であったかどうかは、社史原本・KEEPの車両履歴等で確認する必要がある。Model MCであるという可能性はあるが、40C、420Cなども含め、機種を断定しない。
 
-## 5. 大倉商事：米国製John Deereの商業取り扱いを示す1957年の資料
+## 5. 大倉商事：米国製John Deereの商業取り扱いを示唆する1957年の資料
 
 ### 5.1 大倉商事のCaterpillar事業
 
@@ -302,7 +388,7 @@ NPO法人清里観光振興会の公式沿革によると、ラッシュが米�
 
 大倉商事は戦後の一時期に「内外通商株式会社」を名乗り、1952年に大倉商事の名称へ戻った。[4] したがって、1951年前後の資料を探す場合には、内外通商、旧大倉商事、大倉産業という名称も検索対象とする必要がある。
 
-### 5.2 重要な発見：1957年7月のJohn Deere 420トラクター
+### 5.2 重要な手がかり：1957年7月のJohn Deere 420トラクター
 
 国立国会図書館デジタルコレクションの全文検索（検索語：「ジョンディア 大倉商事 トラクタ」、出版年1945～1965年）により、次の記録が見つかった。
 
@@ -325,7 +411,7 @@ NPO法人清里観光振興会の公式沿革によると、ラッシュが米�
 - 同一ページに別会社の広告が並んでいる可能性を完全には排除できない。
 - 社名と420の対応、代理店の種類（総代理店・販売代理店等）、掲載された仕様・価格・輸入実績は原ページを確認する必要がある。
 
-それでも、当時の業界史における大倉商事の機械輸入実績、1957年の複数資料でのJohn Deereとの共起を考え合わせると、同社は1950年代の米国製John Deereトラクター取り扱い企業の**最有力候補**である。
+それでも、当時の業界史における大倉商事の機械輸入実績、1957年の複数資料のOCR検索でのJohn Deereとの共起を考え合わせると、同社は1950年代の米国製John Deereトラクター取り扱い企業の**有力な調査候補**である。
 
 ### 5.3 その他のJohn Deereと大倉商事の関連記録
 
@@ -377,7 +463,7 @@ Deere & Companyは1950年代半ばに海外展開を進め、1956年にはHeinri
 
 1962年頃の価格表、カタログについての調査資料[11]では、John Deere-Lanz 300、500等およびJohn Deere 45コンバインの情報が確認されている。1961～1963年頃の『農機具年鑑』『農業機械年鑑』の製品情報[15–17]も、当時の取り扱い機種を調べるための有力な史料である。
 
-大倉商事の420は米国製、三國商工が従前から扱ったLanzとその後継John Deere-Lanzはドイツ製で、**製造地・販売経路を区別する必要がある**。なお、45コンバイン等の米国製品の個別取り扱いについては、各カタログ表紙・価格表・輸入元表記で検証するのが望ましい。
+大倉商事の関連資料に現れる420は米国製、三國商工が従前から扱ったLanzとその後継John Deere-Lanzはドイツ製で、**製造地・販売経路を区別する必要がある**。大倉商事の420の実際の取り扱いは広告原本の確認を待つ。なお、45コンバイン等の米国製品の個別取り扱いについては、各カタログ表紙・価格表・輸入元表記で検証するのが望ましい。
 
 ### 7.2 三國商工の法人変遷
 
@@ -393,7 +479,7 @@ John Deereの社内歴史情報誌『The Plowshare』第28号（2012年）3ペ�
 
 対象は日本、当時別の市場として扱われていた沖縄、韓国であり、John Deereの農業機械と産業機械の事業展開を計画していた。しかし、業績の立ち上がりは遅く、1970年に両社は提携を解消したという。
 
-Deere側が1963年をアジア市場参入の起点としているのは、自社の本格的な事業展開という文脈である。1926年の三井物産との代理店関係や1950年代の商社取引・寄贈とは性格が異なるため、必ずしも矛盾するものではない。
+Deere側が1963年をアジア市場参入の起点としているのは、自社の本格的な事業展開という文脈である。1950年代の寄贈や商社経由の輸入の可能性とは性格が異なるため、必ずしも矛盾するものではない。なお、1926年の三井物産とのDeere直接代理店契約を裏付けるものではない。
 
 ### 8.2 日立側の同時代資料と販売開始時期
 
@@ -473,38 +559,56 @@ Deereの歴史資料によれば、提携は1970年に終了した。[7] 日立�
 
 3010についての2台という数字は、展示説明板に基づく情報であり、公的輸入統計で照合できていない。1962年は製造年であって輸入年ではない。また、2010RUの展示板は製造国をドイツと記すが、機種の一般的な製造履歴との整合確認が必要なため、製造国はここでは確定しない。
 
-## 11. 各経路の関係図（現在の理解）
+## 11. 各経路の関係図（改訂後の理解）
+
+### 11.1 戦前：確定した契約と、未検証のDeere取り扱い仮説
+
+```text
+米国 John Deere Plow Co.
+   │
+   └── 1912・1914年の勤務記録（C）
+           Charles F. Berg
+               │ 同一人物と推定（C/D）
+               ▼
+        Chas. Berg Implement Co.
+               │
+               └── 1926年の代理店契約（B）── 三井物産
+
+別途、Caterpillarほか3社との代理店契約（B）
+
+※ Deere製品の Berg社 → 三井物産 → 日本 という流通は未確認（D）。
+※ 上図は人的関係と契約関係であり、製品の流通経路を示さない。
+```
+
+### 11.2 戦後：導入記録・販売事業・調査中の経路
 
 ```text
 米国 Deere & Company
   │
-  ├── 戦前の代理店関係 ───── 三井物産（1926年時点）
-  │                           └── 完成車輸入の有無・数量は未確認
-  │
-  ├── 寄贈 ──────────── 米国篤志家・Deere社長夫妻
+  ├── 寄贈（B） ───────── 米国篤志家・Deere社長夫妻
   │                           └── KEEP・清里（1951年～）
   │
-  ├── 米国製品の商業取り扱い ── 大倉商事（1957年の420関連資料）
-  │                           └── 型式別販売・輸入台数は未確認
+  ├··· 商業取り扱い候補（C） ···· 大倉商事（1957年の420関連OCR）
+  │                           └── 原広告・型式別販売・輸入台数は未確認
   │
-  ├── ドイツのHeinrich Lanz AG ─ 三國商工
+  ├── ドイツ Heinrich Lanz AG ─ 三國商工（B/C）
   │                           └── John Deere-Lanz（1960年代初頭）
   │
-  ├── 技術・販売提携 ─────── 日立製作所（1963～1970年）
+  ├── 技術・販売提携（A/B） ─── 日立製作所（1963～1970年）
   │                           ├── 農業用1010・2010
   │                           └── 産業用ホイール・クローラ
   │
-  └── 輸出部門との販売契約 ─── ヤンマー農機（1972年～）
+  └── 輸出部門との販売契約（B） ─ ヤンマー農機（1972年～）
                               └── 中・大型トラクター・牧草収穫機械
 ```
 
-上図は確認された企業・団体と導入形態を整理した概念図であり、直接譲渡・独占販売権、各契約期間の重複の有無を確定したものではない。
+実線は資料により確認された関係の概略、点線は原広告確認を待つ取り扱い候補を示す。直接譲渡・独占販売権、各契約期間の重複、商社別の実輸入台数を確定する図ではない。
 
 ## 12. 今後の研究で優先すべき史料と調査先
 
 ### 12.1 大倉商事の1957年広告原本（最優先）
 
-国立国会図書館デジタルコレクションで、以下の3ページを原本画像で確認する。
+国立国会図書館デジタルコレクションで、以下の4ページを原本画像で確認する。
 
 1. [農林弘報 第217号 13コマ](https://dl.ndl.go.jp/pid/1773478/1/13)
 2. [農林弘報 第218号 12コマ](https://dl.ndl.go.jp/pid/1773479/1/12)
@@ -525,9 +629,22 @@ Deereの歴史資料によれば、提携は1970年に終了した。[7] 日立�
 - [問い合わせ先](https://mitsui-bunko.or.jp/archives/contact/)
 - メール：reference@mitsui-bunko.or.jp
 
-請求対象：**物産270「代理店関係製造家名一覧」（1926年4月）**。
+請求対象：**物産370（現行目録：物産00370）「代理店関係製造家名一覧」（1926年4月）**。第9回支店長会議資料、機械部の契約書類・往復書簡も照会する。
 
-さらに1920年代～1930年代の機械・車両部門の事業報告書、契約書、取引帳簿、米国支店との通信を調べ、Deere製品の型式・台数・輸入港・代理店契約期間・販売先を確認する。表記は「John Deere」「Deere & Company」「Deere」「ジョン・ディア」「ジョンデア」「ジョンディヤ」等を併用する。
+まず、Berg社の代理店契約に含まれる製品・メーカー・対象地域と、三井物産の実際の注文・船積み・納入記録を調査する。1920年代～1930年代の機械部の事業報告、契約書、取引帳簿、米国支店との通信について、次の表記を併用して検索する。
+
+- Chas-Berg Implement Co. / Chas. Berg Implement Co. / Chas Berg Implement / C. F. Berg / Charles F. Berg
+- John Deere / John Deere Plow Co. / Deere & Company / Deere
+- ジョン・ディア / ジョンデア / ジョンディヤ
+- Mitsui Bussan / Mitsui & Co.
+
+Deere製品の取り扱いが確認された場合、その製品区分、型式、台数、輸入港、販売先を追加調査する。原史料でDeereへの直接契約が見つからない限り、現時点の研究上の仮説から直接契約を推定しない。
+
+#### 関連史料：Berg社の米国側のカタログ・名鑑
+
+[UC Davis Special Collections：Berg社農機カタログ](https://oac.cdlib.org/findaid/ark%3A%2F13030%2Fkt8t1nd615_aspace_c480d0a3e9e036d0a048c6d0cfb3229d)（D-056, Box 16, Folder 1）を照会し、カタログの発行年、ブランド・型式、営業地域、Deere製品の掲載の有無を確認する。問い合わせ先は所蔵目録の記載を参照する。
+
+また、1912・1914・1922・1926年のサンフランシスコ名鑑の原本画像を照合し、Berg氏の経歴、事業住所、企業の実態を検証する（名鑑・カタログの出典は[31–33]）。
 
 ### 12.3 農機業界年鑑と官公庁資料
 
@@ -549,7 +666,8 @@ Deereの歴史資料によれば、提携は1970年に終了した。[7] 日立�
 
 Deereの船積み・海外営業部門の記録は、日本側の資料で不足する代理店契約・台数を補える可能性がある。次の会社について、日本向け輸出・当時の商権の記録を調査することを提案する。
 
-- Mitsui Bussan / Mitsui & Co.
+- Mitsui Bussan / Mitsui & Co.（直接契約未確認。Berg社を介した取引の可能性を調査）
+- Chas. Berg Implement Co. / Charles F. Berg
 - Okura & Co. / Okura Shoji / Naigai Tsusho
 - Mikuni Shoko / Mikuni Trading
 - Hitachi, Ltd.
@@ -557,7 +675,7 @@ Deereの船積み・海外営業部門の記録は、日本側の資料で不足
 
 問い合わせ英文例：
 
-> I am researching the historical importation of John Deere agricultural equipment and tractors into Japan, particularly before the 1963 licensing agreement with Hitachi. Japanese archival references indicate an agency relationship with Mitsui Bussan as early as April 1926, and a July 1957 Japanese agricultural periodical appears to associate Okura Shoji with the John Deere Model 420 tractor. Could the John Deere Archives assist in identifying any surviving distributor agreements, export correspondence, shipment registers, or records of tractor models and quantities exported to Japan between 1920 and 1963? I would also be interested in records of tractors donated to Paul Rusch and the KEEP project in Kiyosato from 1951 onward.
+> I am researching the historical importation of John Deere agricultural equipment and tractors into Japan, particularly before the 1963 licensing agreement with Hitachi. A Japanese business-history study identifies Chas. Berg Implement Co. as one of five U.S. firms with which Mitsui Bussan had agency agreements in 1926; it does not identify John Deere as a direct contracting party. San Francisco city-directory transcriptions suggest that a Charles F. Berg previously worked for John Deere Plow Co. in 1912 and 1914. Whether the Berg firm subsequently distributed John Deere products, and whether any reached Japan through Mitsui, remains unverified. A July 1957 Japanese agricultural periodical also appears, on the basis of OCR search results, to associate Okura Shoji with the John Deere Model 420 tractor; the advertisement itself has not yet been examined. Could the John Deere Archives assist in identifying distributor agreements, export correspondence, shipment registers, or records of tractor models and quantities exported to Japan between 1920 and 1963, particularly relating to these companies? I would also be interested in records of tractors donated to Paul Rusch and the KEEP project in Kiyosato from 1951 onward.
 
 ### 12.5 旧型トラクター個体の製造番号と履歴
 
@@ -569,26 +687,27 @@ Waterloo製機種では出荷先情報が残る場合があるが、Dubuque製�
 
 ## 13. 結論
 
-今回の調査から、日本におけるJohn Deereの歴史をヤンマーの1972年、日立の1963年、あるいは三國商工の1960年代初頭から説明するだけでは不十分であることが分かった。
+日本におけるJohn Deereの歴史はヤンマーの1972年、日立の1963年、あるいは三國商工の1960年代初頭だけでは説明できない。戦後の寄贈、国による作業機調達、商社の取り扱いを含めて検討する必要がある。
 
-- 戦前の1926年に**三井物産の代理店関係**が確認できる。ただし完成車輸入は未確認。
-- 1951年以降の清里に**寄贈による導入ルート**があった。
-- 1957年の『農林弘報』から、**大倉商事と米国製John Deere 420トラクターの関係**を示す重要な資料が発見された。原広告の確認が次の課題である。
-- 三國商工は**ドイツのLanz経由**の重要な販売主体であった。
-- 日立は1963年に技術提携を始め、1964年に農業用・産業用を販売し、1970年に提携を解消した。
-- ヤンマーは1972年5月に新たな輸入販売契約を結んだ。
+- **三井物産（戦前）：** 1926年にCaterpillarほか4社との代理店契約を結んでいたという研究報告がある。Deere・Allis-Chalmersは明示された契約相手に含まれない。Berg社の経営者とみられる人物のDeere勤務歴により、間接取り扱いの可能性は調査に値するが、実際のDeere製品の取引・輸入・販売は未確認である。
+- **清里KEEP（1951年～）：** Model B等の寄贈による導入記録がある。今回確認した範囲では早期の具体例だが、日本最初のDeereと断定はしない。
+- **農地開発機械公団（1956年）：** 国会会議録にDeere製のプラウ・ハローの輸入調達計画がある。トラクター本体のメーカーはCaterpillarであった。
+- **大倉商事（1957年）：** 『農林弘報』のOCR検索から、Deere 420トラクターや作業機と同社の取り扱い関係を示唆する記録が見つかっている。実際の広告主・製品・商権については原本の確認が必要である。
+- **三國商工：** Lanzの輸入経路を通じたドイツ製機械の販売が確認・報告されている。John Deere-Lanzや米国製品個別の取り扱い条件は当時の広告・価格表で検証する。
+- **日立製作所：** 1963年に技術提携を開始し、1964年に農業用・産業用を販売、1970年に提携を解消した。
+- **ヤンマー農機：** 1972年5月に新たな輸入販売契約を結んだ。日立からの直接的な販売権移譲の有無は未確認である。
 
-今後の核心は、大倉商事が420だけでなくModel M、40、50、60等の米国製2気筒トラクターをいつから何台取り扱ったのか、三井物産が戦前に実際にDeere製トラクターを輸入していたのか、そしてそれらの機械がどの地域で使用されたのかを明らかにすることである。
+今後の核心は、①大倉商事が420やその前後の米国製2気筒トラクター（M、40、50、60等）を実際にいつから何台取り扱ったか、②Berg社との契約を含む三井物産の戦前取引資料にDeere製品が記録されているか、③それらの機械がどこで使われたか、の確認である。戦前のDeere導入は可能性として残すが、確認済みの導入年表の起点として扱わない。
 
-現時点では企業別・モデル別の実輸入台数を確定できる帳簿は確認できていない。特定の年鑑統計や展示説明板の数値を全国累計や企業別台数に読み替えないことが重要である。
+現時点では企業別・モデル別の実輸入台数を確定できる帳簿は確認できていない。特定の年鑑統計や展示説明板の数値を全国累計や企業別台数に読み替えないこと、またOCR共起を直接契約・実輸入の証明としないことが重要である。
 
 ---
 
 ## 参考文献・資料リンク
 
-[1] 岡部桂史（2003）「戦間期日本農業機械工業の展開」『経営史学』38(1), 24–49。特に34頁、注82（47頁）。[J-STAGE](https://www.jstage.jst.go.jp/article/bhsj1966/38/1/38_1_24/_article/-char/ja)・[PDF](https://www.jstage.jst.go.jp/article/bhsj1966/38/1/38_1_24/_pdf)・[DOI](https://doi.org/10.5029/bhsj.38.24)。論文が引用する「代理店関係製造家名一覧」（1926年4月、三井文庫、物産270）は未閲覧。
+[1] 岡部桂史（2003）「戦間期日本農業機械工業の展開」『経営史学』38(1), 24–49。特に34頁、注81（47頁）。[J-STAGE](https://www.jstage.jst.go.jp/article/bhsj1966/38/1/38_1_24/_article/-char/ja)・[PDF](https://www.jstage.jst.go.jp/article/bhsj1966/38/1/38_1_24/_pdf)・[DOI](https://doi.org/10.5029/bhsj.38.24)。論文が引用する「代理店関係製造家名一覧」（1926年4月、三井文庫、物産370）は未閲覧。本文と注81は米国5社を明記しているが、DeereおよびAllis-Chalmersは含まれない。
 
-[2] 公益財団法人三井文庫「所蔵資料・概要」。[三井物産関係史料](https://mitsui-bunko.or.jp/archives/collection/outline/)・[問い合わせ](https://mitsui-bunko.or.jp/archives/contact/)。
+[2] 公益財団法人三井文庫「所蔵資料・概要」。[三井物産関係史料](https://mitsui-bunko.or.jp/archives/collection/outline/)・[公式目録検索](https://www2.i-repository.net/il/meta_pub/G0000114mokuroku)（物産00370「代理店関係製造家名一覧」、1926年、三井物産機械部、第9回支店長会議資料）・[閲覧案内](https://mitsui-bunko.or.jp/archives/archives/view/)・[問い合わせ](https://mitsui-bunko.or.jp/archives/contact/)。
 
 [3] 大石一郎（1973）「寸感」『建設の機械化』1973年6月号、32–33頁。[原本PDF](https://jcmanet.or.jp/bunken/wp-content/uploads/1973/jcma-1973_06.pdf#page=36)。大倉商事のCaterpillar事業を述べる元社員の回顧。
 
@@ -638,3 +757,18 @@ Waterloo製機種では出荷先情報が残る場合があるが、Dubuque製�
 
 [26] TractorData, [John Deere 40](https://www.tractordata.com/farm-tractors/000/0/3/38-john-deere-40.html)；[John Deere 420](https://www.tractordata.com/farm-tractors/000/0/4/46-john-deere-420.html)；[John Deere 420C](https://www.tractordata.com/farm-tractors/005/1/4/5143-john-deere-420c.html)。
 
+[27] 岡部桂史（2023）「戦前期三井物産とキャタピラー社」『立教経済学研究』76(3), 173–190。[論文PDF](https://economics.rikkyo.ac.jp/research/paper/pudcar00000002ed-att/p173-190_76-3.pdf)。三井物産とCaterpillarの契約書・往復書簡に基づく研究。Deereとの直接契約を示す資料ではない。
+
+[28] Case Western Reserve University, Encyclopedia of Cleveland History, [Baker Materials Handling Co.](https://case.edu/ech/articles/b/baker-materials-handllng-co)；Baker Raulang Co.の1926年出願特許 [US1837486A, Industrial truck](https://patents.google.com/patent/US1837486A/en)。産業車両・荷役機械の事業を示す。
+
+[29] The Oregon Daily Journal, 1920年2月14日、p.9。[当時のFitzpatrick Products Corp.「K Stump Puller」の広告](https://oregonnews.uoregon.edu/lccn/sn85042444/1920-02-14/ed-1/seq-9.pdf#page=1)；[1921年版サンフランシスコ名鑑](https://ldsgenealogy.com/CA/books/San-Francisco-San-Francisco-County-Calif-city-directory-1921-part-457.htm)。論文のFitzpatrick Products Co.との同一性については照合が必要。
+
+[30] Smithsonian Institution, National Museum of American History, [Troy Trailer, ca. 1915](https://americanhistory.si.edu/ar/collections/object/nmah_1339591)；[Troy Wagon Works関連所蔵資料・カタログ目録](https://collections.si.edu/search/results.htm?q=%22Troy+Wagon+Works%22)；Otago Witness, 1920年8月10日、[Troy Wagon Worksの広告](https://paperspast.natlib.govt.nz/newspapers/OW19200810.2.39.3)。論文記載の会社との正確な法人関係は要確認。
+
+[31] H. S. Crocker Co., *Crocker-Langley San Francisco Directory*, [1912年版・Part 46のテキスト](https://ldsgenealogy.com/CA/books/Crocker-Langley-San-Francisco-directory-for-the-year-commencing-1912-part-46.htm)、[1914年版・Part 48のテキスト](https://ldsgenealogy.com/CA/books/Crocker-Langley-San-Francisco-directory-for-the-year-commencing-1914-part-48.htm)、[1914年版原本・Internet Archive](https://archive.org/details/crockerlangleysa1914sanfrich)、[1914年版全文検索テキスト](https://archive.org/stream/crockerlangleysa1914sanfrich/crockerlangleysa1914sanfrich_djvu.txt)。Chas. F. Bergの勤務先John Deere Plow Co.が明記された文字認識テキストを確認。原本画像の照合は未完了。
+
+[32] H. S. Crocker Co., *Crocker-Langley San Francisco Directory*, [1922年版・Part 49のテキスト](https://ldsgenealogy.com/CA/books/Crocker-Langley-San-Francisco-directory-for-the-year-commencing-1922-part-49.htm)、[1926年版・Part 56のテキスト](https://ldsgenealogy.com/CA/books/Crocker-Langley-San-Francisco-directory-for-the-year-commencing-1926-part-56.htm)、[1936年版・Part 555の農機販売業者一覧](https://ldsgenealogy.com/CA/books/Polks-Crocker-Langley-San-Francisco-city-directory-1936-part-555.htm)。Berg氏と農機事業の関係を示す手がかり。Deere製品の取り扱いについては記載を確認できていない。
+
+[33] University of California, Davis, Special Collections, Higgins (Floyd Halleck) Collection, D-056, Box 16, Folder 1, [Chas. Berg Implement Co.: Farm Machinery Catalogue, undated](https://oac.cdlib.org/findaid/ark%3A%2F13030%2Fkt8t1nd615_aspace_c480d0a3e9e036d0a048c6d0cfb3229d)。資料目録のみ確認、カタログ現物と製品のメーカー名は未確認。
+
+[34] 岡部桂史「機械部契約書から海外調査へ」。[三井文庫公式サイト](https://mitsui-bunko.or.jp/archives/recommend26/)。三井物産機械部契約関係書類と往復書簡の史料的価値についての著者自身の解説。
