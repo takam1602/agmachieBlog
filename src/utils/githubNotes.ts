@@ -2,7 +2,7 @@ import path from 'node:path'
 
 import matter from 'gray-matter'
 
-import { createExcerpt, createPlainText } from '@/utils/posts'
+import { createExcerpt, createPlainText } from './posts'
 
 export interface GithubNote {
   slug: string
@@ -25,7 +25,7 @@ export interface GithubNotePromotion {
 const DEFAULT_NOTES_PATH = 'content/notes'
 const BLOG_PATH = 'content/blog'
 
-function githubHeaders() {
+export function githubHeaders() {
   return {
     Accept: 'application/vnd.github+json',
     Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
@@ -44,7 +44,7 @@ function getRepoConfig() {
   return { owner, repo }
 }
 
-function repoApiUrl(resource: string) {
+export function repoApiUrl(resource: string) {
   const { owner, repo } = getRepoConfig()
   return new URL(
     `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${resource.replace(/^\/+/, '')}`,

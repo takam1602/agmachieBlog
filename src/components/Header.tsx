@@ -11,6 +11,7 @@ const navItems = [
   { label: 'ニュース', href: '/#news' },
   { label: '記事', href: '/#repository' },
   { label: 'ブログ', href: '/#blog' },
+  { label: 'カタログ', href: '/catalogs' },
   { label: 'ノート', href: '/notes' },
 ]
 
@@ -56,7 +57,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <div className="hidden h-full items-center gap-2 md:flex">
+        <div className="hidden h-full items-center gap-2 lg:flex">
           <nav className="mr-2 flex h-full items-stretch" aria-label="メインナビゲーション">
             {navItems.map((item) => (
               <Link
@@ -86,7 +87,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center text-ink transition-colors hover:text-brand-text md:hidden"
+          className="grid h-11 w-11 place-items-center text-ink transition-colors hover:text-brand-text lg:hidden"
           onClick={() => setIsOpen((current) => !current)}
           aria-expanded={isOpen}
           aria-controls="mobile-nav"
@@ -97,7 +98,7 @@ export default function Header() {
       </div>
 
       {isOpen && (
-        <div id="mobile-nav" className="border-t border-line bg-page md:hidden">
+        <div id="mobile-nav" className="border-t border-line bg-page lg:hidden">
           <nav className="mx-auto grid max-w-7xl px-4 py-2" aria-label="モバイルナビゲーション">
             <Link href="/" className="border-b border-line px-1 py-3.5 text-base font-bold text-ink hover:text-brand-text">
               ホーム
