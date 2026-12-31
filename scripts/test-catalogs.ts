@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
-import initial from '../data/catalogs.json'
+const initial = [{
+  id: '1'.repeat(32), maker: 'Test', model: 'JD', version: '', comment: '',
+  url: 'https://assets.example.org/scan.jpg', thumb: 'https://assets.example.org/thumb.jpg'
+}]
 import { parseBatch, mergeCatalogs, saveCatalogs } from '../src/utils/catalogs'
 
 async function check() {
@@ -12,6 +15,14 @@ async function check() {
   assert.deepEqual(mergeCatalogs(items, [update]), [update, ...items.slice(1)])
   const fresh = { ...update, id: 'f'.repeat(32) }
   const other = { ...update, id: 'a'.repeat(32) }
+  const back = { ...fresh, frontId: update.id }
+  assert.deepEqual(parseBatch([back], new URL(base)), [back])
+  assert.equal(parseBatch([{ ...back, frontId: back.id }], new URL(base)), null)
+  assert.equal(parseBatch([{ ...back, frontId: 'bad' }], new URL(base)), null)
+  assert.deepEqual(mergeCatalogs([update], [back]), [update, back])
+  assert.throws(() => mergeCatalogs([], [back]))
+  assert.throws(() => mergeCatalogs([update, back], [{ ...other, frontId: back.id }]))
+  assert.throws(() => mergeCatalogs([update, back], [{ ...other, frontId: update.id }]))
   let current = items
   let writes = 0
   process.env.GITHUB_REPO_OWNER = 'example'

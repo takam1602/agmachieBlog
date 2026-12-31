@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { parseBatch, saveCatalogs } from '@/utils/catalogs'
+import { InvalidPair, parseBatch, saveCatalogs } from '@/utils/catalogs'
 import { getGithubNotesUser, getGithubWriteConfigError, isAllowedGithubLogin } from '@/utils/githubNotesAuth'
 
 export const runtime = 'nodejs'
@@ -22,6 +22,7 @@ export async function POST(req: Request) {
     await saveCatalogs(updates)
     return NextResponse.json({ saved: updates.map(item => item.id) })
   } catch (error) {
+    if (error instanceof InvalidPair) return NextResponse.json({ error: 'Invalid catalog pairing' }, { status: 400 })
     console.error('Catalog synchronization failed', error instanceof Error ? error.message : '')
     return NextResponse.json({ error: 'Catalog save failed' }, { status: 502 })
   }

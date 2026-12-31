@@ -2,7 +2,18 @@ import initial from '../../data/catalogs.json'
 import { githubHeaders, repoApiUrl } from './githubNotes'
 import { getGithubWriteConfigError } from './githubNotesAuth'
 
-export type Catalog = typeof initial[number]
+export type Catalog = {
+  id: string
+  maker: string
+  model: string
+  version: string
+  comment: string
+  url: string
+  thumb: string
+  frontId?: string
+}
+
+export class InvalidPair extends Error {}
 
 const file = 'data/catalogs.json'
 const limits = { maker: 200, model: 300, version: 200, comment: 4000 }
@@ -31,8 +42,13 @@ export function parseBatch(value: unknown, base: URL): Catalog[] | null {
       if (typeof row[field] !== 'string' || row[field].length > limit) return null
     }
     const { id, maker, model, version, comment, url, thumb } = row
+    const item: Catalog = { id, maker, model, version, comment, url, thumb }
+    if (row.frontId !== undefined) {
+      if (typeof row.frontId !== 'string' || !/^[0-9a-f]{32}$/.test(row.frontId) || row.frontId === id) return null
+      item.frontId = row.frontId
+    }
     ids.add(id)
-    result.push({ id, maker, model, version, comment, url, thumb })
+    result.push(item)
   }
   return result
 }
@@ -41,6 +57,14 @@ export function parseBatch(value: unknown, base: URL): Catalog[] | null {
 export function mergeCatalogs(current: Catalog[], updates: Catalog[]) {
   const entries = new Map(current.map(item => [item.id, item]))
   for (const item of updates) entries.set(item.id, item)
+  // A front may already exist from an earlier upload or a previous batch.
+  const paired = new Set<string>()
+  for (const { frontId } of entries.values()) {
+    if (!frontId) continue
+    const front = entries.get(frontId)
+    if (!front || front.frontId || paired.has(frontId)) throw new InvalidPair('Invalid catalog pairing')
+    paired.add(frontId)
+  }
   return Array.from(entries.values())
 }
 

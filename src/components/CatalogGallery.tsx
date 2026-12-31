@@ -9,7 +9,9 @@ const compare = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' }).
 const normalize = (text: string) => text.normalize('NFKC').toLowerCase().trim()
 const title = (item: Catalog) => [item.maker, item.model].filter(Boolean).join(' ') || 'カタログ'
 
-function Viewer({ items, start, onClose }: { items: Catalog[], start: number, onClose: () => void }) {
+type Page = Catalog & { side?: '表' | '裏' }
+
+function Viewer({ items, start, onClose }: { items: Page[], start: number, onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(start)
   const [loaded, setLoaded] = useState('')
@@ -38,8 +40,10 @@ function Viewer({ items, start, onClose }: { items: Catalog[], start: number, on
         <div className="flex items-center justify-between border-b border-line px-3 py-2">
           <div className="flex items-center gap-3">
             <button type="button" aria-label="前の画像" className="cursor-pointer p-2 hover:bg-band" onClick={() => step(-1)}><ChevronLeft /></button>
-            <span className="text-sm font-bold tabular-nums" aria-live="polite">{index+1} / {items.length}</span>
-            <button type="button" aria-label="次の画像" className="cursor-pointer p-2 hover:bg-band" onClick={() => step(1)}><ChevronRight /></button>
+            <span className="text-sm font-bold tabular-nums" aria-live="polite">{item.side && <span className="mr-2 bg-band px-2 py-1 text-brand-text">{item.side}面</span>}{index+1} / {items.length}</span>
+            <button type="button" aria-label="次の画像" className="flex cursor-pointer items-center gap-1 p-2 text-sm font-bold hover:bg-band" onClick={() => step(1)}>
+              {item.side === '表' ? '裏面へ' : '次へ'}<ChevronRight />
+            </button>
           </div>
           <button type="button" aria-label="閉じる" className="cursor-pointer p-2 hover:bg-band" onClick={onClose}><X /></button>
         </div>
@@ -77,10 +81,12 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
   const [maker, setMaker] = useState('')
   const [sort, setSort] = useState('old')
   const [active, setActive] = useState<number | null>(null)
-  const makers = useMemo(() => [...new Set(items.map(item => item.maker).filter(Boolean))].sort(compare), [items])
+  const covers = useMemo(() => items.filter(item => !item.frontId), [items])
+  const backs = useMemo(() => new Map(items.filter(item => item.frontId).map(item => [item.frontId, item])), [items])
+  const makers = useMemo(() => [...new Set(covers.map(item => item.maker).filter(Boolean))].sort(compare), [covers])
   const visible = useMemo(() => {
     const words = normalize(query).split(/\s+/)
-    const list = items.filter(item => {
+    const list = covers.filter(item => {
       if (maker && item.maker !== maker) return false
       const text = normalize([item.maker, item.model, item.version, item.comment].join(' '))
       return words.every(word => text.includes(word))
@@ -93,7 +99,15 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
       })
     }
     return list
-  }, [items, maker, query, sort])
+  }, [covers, maker, query, sort])
+  // Expand only after filtering and sorting, so a back always follows its cover.
+  const pages = useMemo(() => visible.flatMap<Page>(cover => {
+    const back = backs.get(cover.id)
+    return back ? [
+      { ...cover, side: '表' },
+      { ...cover, side: '裏', id: back.id, url: back.url, thumb: back.thumb },
+    ] : [cover]
+  }), [visible, backs])
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12">
@@ -105,7 +119,7 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
           <h1 className="mt-2 text-[clamp(1.3rem,4vw,2.25rem)]">カタログライブラリー</h1>
         </div>
         <p aria-live="polite" className="shrink-0 text-sm tabular-nums text-ink-2">
-          <strong className="text-lg text-ink">{visible.length}</strong> / {items.length} 枚
+          <strong className="text-lg text-ink">{visible.length}</strong> / {covers.length} 件
         </p>
       </div>
       <div className="mt-6 grid grid-cols-2 gap-3 border-y border-line py-4 md:grid-cols-[1fr_15rem_13rem]">
@@ -132,8 +146,8 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
       </div>
       <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
         {visible.map((item, index) => (
-          <button key={item.id} type="button" onClick={() => setActive(index)}
-            aria-label={title(item) + ' を拡大（' + (index + 1) + '枚目）'}
+          <button key={item.id} type="button" onClick={() => setActive(pages.findIndex(page => page.id === item.id))}
+            aria-label={title(item) + ' を拡大（' + (index + 1) + '件目）'}
             className="relative aspect-[.728] cursor-zoom-in bg-band shadow-sm ring-1 ring-line transition hover:shadow-lg hover:ring-2 hover:ring-brand motion-safe:hover:-translate-y-1">
             <Image unoptimized src={item.thumb} alt={title(item)} fill className="object-contain" />
           </button>
@@ -143,7 +157,7 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
         <p>{items.length ? '条件に一致するカタログはありません。' : '現在、カタログはありません。'}</p>
         {items.length > 0 && <button type="button" className="btn-primary mt-5" onClick={() => {setQuery(''); setMaker('')}}>条件をクリア</button>}
       </div>}
-      {active !== null && <Viewer items={visible} start={active} onClose={() => setActive(null)} />}
+      {active !== null && <Viewer items={pages} start={active} onClose={() => setActive(null)} />}
     </section>
   )
 }
