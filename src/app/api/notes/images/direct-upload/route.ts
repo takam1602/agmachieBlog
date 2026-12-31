@@ -2,7 +2,7 @@ import crypto from 'node:crypto'
 
 import { NextResponse } from 'next/server'
 
-import { getGithubNotesUser, isAllowedGithubLogin } from '@/utils/githubNotesAuth'
+import { getGithubNotesUser } from '@/utils/githubNotesAuth'
 
 export const runtime = 'nodejs'
 
@@ -49,7 +49,7 @@ function publicUrl(key: string) {
   return baseUrl + '/' + key.split('/').map(encodePathPart).join('/')
 }
 
-async function requestR2(method: "PUT" | "DELETE", input: {
+async function putR2Object(input: {
   key: string
   body: Buffer
   contentType: string
@@ -76,7 +76,7 @@ async function requestR2(method: "PUT" | "DELETE", input: {
     '',
   ].join('\n')
   const canonicalRequest = [
-    method,
+    'PUT',
     canonicalUri,
     '',
     canonicalHeaders,
@@ -101,7 +101,7 @@ async function requestR2(method: "PUT" | "DELETE", input: {
   ].join(', ')
 
   return fetch(url, {
-    method,
+    method: 'PUT',
     headers: {
       Authorization: authorization,
       'Content-Type': input.contentType,
@@ -109,7 +109,7 @@ async function requestR2(method: "PUT" | "DELETE", input: {
       'x-amz-content-sha256': payloadHash,
       'x-amz-date': amzDate,
     },
-    body: method === "PUT" ? input.body : undefined,
+    body: input.body,
   })
 }
 
@@ -136,7 +136,7 @@ export async function POST(req: Request) {
 
   const key = createObjectKey(file.name)
   const buffer = Buffer.from(await file.arrayBuffer())
-  const response = await requestR2("PUT", {
+  const response = await putR2Object({
     key,
     body: buffer,
     contentType: file.type || 'application/octet-stream',
@@ -154,30 +154,4 @@ export async function POST(req: Request) {
     key,
     imageUrl: publicUrl(key),
   })
-}
-
-// One-time reset. Only the exact 38 scans and 38 thumbnails in revision 195ba4b.
-export async function DELETE(req: Request) {
-  const user = await getGithubNotesUser()
-  if (!user || user.login.toLowerCase() !== 'takam1602' || !isAllowedGithubLogin(user.login)) {
-    return NextResponse.json({}, { status: 403 })
-  }
-  if (getConfigError() || req.headers.get('x-catalog-reset') !== '195ba4b') {
-    return NextResponse.json({}, { status: 400 })
-  }
-  const keys = await req.json().catch(() => null)
-  if (!Array.isArray(keys) || keys.length !== 76 ||
-      !keys.every(k => typeof k === 'string' && /^notes\/2026\/12\/[0-9a-f-]{36}-(catalog|thumb)-[0-9a-f]{32}\.jpg$/.test(k)) ||
-      hash(keys.join('\n')) !== '4015e79da600aea96df79fd20276f7c5e2cabb8b4a119406aa78f3f727811d80') {
-    return NextResponse.json({}, { status: 400 })
-  }
-  const results: number[] = []
-  for (let i = 0; i < keys.length; i += 6) {
-    results.push(...await Promise.all(keys.slice(i, i + 6).map(async key => {
-      const response = await requestR2("DELETE", { key, body: Buffer.alloc(0), contentType: 'image/jpeg' })
-      await response.body?.cancel()
-      return response.status
-    })))
-  }
-  return NextResponse.json({ results })
 }
