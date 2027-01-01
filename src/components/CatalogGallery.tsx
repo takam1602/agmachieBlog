@@ -27,6 +27,8 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const info = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
+  const swipe = useRef<{ x: number, y: number, atTop: boolean } | null>(null)
   const close = () => {
     if (!saving && (!editing || window.confirm('編集を破棄して閉じますか？'))) onClose()
   }
@@ -38,6 +40,7 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
     if (editing) return
     setSaved(false)
     setIndex(i => (i + items.length + delta) % items.length)
+    content.current?.scrollTo(0, 0)
     info.current?.scrollTo(0, 0)
   }
   useEffect(() => {
@@ -54,11 +57,33 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
   return (
     <dialog ref={dialog} aria-labelledby="catalog-title" onCancel={e => { e.preventDefault(); close() }}
       onClick={e => { if (e.target === e.currentTarget) close() }}
+      onTouchStart={e => {
+        swipe.current = null
+        if (editing || e.touches.length !== 1 || e.target === e.currentTarget) return
+        const { clientX: x, clientY: y } = e.touches[0]
+        const atTop = content.current!.scrollTop <= 0 && info.current!.scrollTop <= 0
+        swipe.current = { x, y, atTop }
+      }}
+      onTouchCancel={() => { swipe.current = null }}
+      onTouchEnd={e => {
+        const start = swipe.current
+        swipe.current = null
+        if (!start || editing || e.touches.length) return
+        const dx = e.changedTouches[0].clientX - start.x
+        const dy = e.changedTouches[0].clientY - start.y
+        if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          e.preventDefault()
+          step(dx > 0 ? 1 : -1)
+        } else if (start.atTop && dy >= 80 && dy > Math.abs(dx) * 1.5) {
+          e.preventDefault()
+          close()
+        }
+      }}
       onKeyDown={e => {
         if (e.key === 'ArrowLeft') step(-1)
         if (e.key === 'ArrowRight') step(1)
       }}
-      className="m-auto w-[96vw] max-w-6xl max-h-[94dvh] bg-surface text-ink backdrop:bg-black/80">
+      className="m-auto w-[96vw] max-w-6xl max-h-[94dvh] overscroll-contain bg-surface text-ink backdrop:bg-black/80">
       <div className="flex max-h-[94dvh] flex-col">
         <div className="flex items-center justify-between border-b border-line px-3 py-2">
           <div className="flex items-center gap-3">
@@ -70,7 +95,7 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
           </div>
           <button type="button" aria-label="閉じる" className="cursor-pointer p-2 hover:bg-band disabled:opacity-40" disabled={saving} onClick={close}><X /></button>
         </div>
-        <div className="grid overflow-auto md:grid-cols-[minmax(0,1fr)_320px]">
+        <div ref={content} className="grid overflow-auto overscroll-contain md:grid-cols-[minmax(0,1fr)_320px]">
           <a className="relative block h-[54dvh] cursor-zoom-in bg-band md:h-[78dvh]" href={item.url}
             target="_blank" rel="noopener noreferrer" aria-label="原寸画像を新しいタブで開く">
             <Image unoptimized fill src={item.thumb} className="object-contain" alt="" />
