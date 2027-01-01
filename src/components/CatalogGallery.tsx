@@ -152,6 +152,7 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
     setSelectedCategories([])
   }
   const [sort, setSort] = useState('old')
+  const [columns, setColumns] = useState(0)
   // Keep the viewer stable when saving an edit changes the order or the active filter.
   const [active, setActive] = useState<{ pages: Page[], start: number } | null>(null)
   function save(id: string, values: Details) {
@@ -210,7 +211,7 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
         {canEdit ? '画像を開くと「情報を編集」から種類やコメントを変更できます。' :
           <a href="/api/auth/github/login?from=catalogs" className="underline underline-offset-4 hover:text-brand-text">編集者ログイン（GitHub）</a>}
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 border-y border-line py-4 lg:grid-cols-[minmax(0,1fr)_14rem_15rem_12rem]">
+      <div className="mt-4 grid grid-cols-2 gap-3 border-y border-line py-4 lg:grid-cols-[minmax(0,1fr)_11rem_11rem_12rem_8rem]">
         <label className="col-span-2 flex items-center gap-2 border border-line-strong px-3 lg:col-span-1">
           <Search size={18} className="text-ink-3" />
           <input type="search" aria-label="カタログ検索" value={query} onChange={e => setQuery(e.target.value)}
@@ -218,7 +219,7 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
         </label>
         <CatalogFilter label="メーカー" options={makers} selected={selectedMakers} onChange={setSelectedMakers} />
         <CatalogFilter label="種類" options={categories} selected={selectedCategories} onChange={setSelectedCategories} alignRight />
-        <label className="col-span-2 flex items-center gap-1 border border-line-strong px-2 lg:col-span-1">
+        <label className="flex items-center gap-1 border border-line-strong px-2">
           <ArrowUpDown size={16} className="text-brand-text" />
           <select aria-label="並び順" className="min-w-0 flex-1 bg-surface py-2.5 text-sm" value={sort} onChange={e => setSort(e.target.value)}>
             <option value="new">追加が新しい順</option>
@@ -227,6 +228,16 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
             <option value="model">型式順</option>
             <option value="category">種類順</option>
             <option value="version">バージョン順</option>
+          </select>
+        </label>
+        <label className="flex items-center gap-2 border border-line-strong px-2 text-sm">
+          <span className="shrink-0 text-ink-2">横並び</span>
+          <select aria-label="横並びの枚数" className="min-w-0 flex-1 bg-surface py-2.5"
+            value={columns} onChange={e => setColumns(Number(e.target.value))}>
+            <option value={0}>自動</option>
+            {[1, 2, 3, 4, 5, 6, 7, 8].map(count => (
+              <option key={count} value={count}>{count}枚</option>
+            ))}
           </select>
         </label>
       </div>
@@ -245,7 +256,8 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
           <button type="button" className="cursor-pointer px-2 py-1.5 underline underline-offset-4" onClick={clearFilters}>条件をクリア</button>
         </div>
       )}
-      <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
+      <div className={`mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 ${columns >= 5 ? 'gap-1 sm:gap-3' : 'gap-4 sm:gap-6'}`}
+        style={columns ? { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` } : undefined}>
         {visible.map((item, index) => (
           <button key={item.id} type="button" onClick={() => setActive({ pages, start: pages.findIndex(page => page.id === item.id) })}
             aria-label={title(item) + ' を拡大（' + (index + 1) + '件目）'}
