@@ -13,6 +13,12 @@ async function check() {
   assert.equal(parseBatch([{ ...update, url: 'https://example.org/test.jpg' }], new URL(base)), null)
   assert.equal(parseBatch([update, update], new URL(base)), null)
   assert.deepEqual(mergeCatalogs(items, [update]), [update, ...items.slice(1)])
+  const typed = { ...update, category: 'コンバイン' }
+  assert.deepEqual(parseBatch([typed], new URL(base)), [typed])
+  assert.equal(parseBatch([{ ...typed, category: 123 }], new URL(base)), null)
+  assert.equal(parseBatch([{ ...typed, category: 'x'.repeat(201) }], new URL(base)), null)
+  assert.deepEqual(mergeCatalogs([typed], [update]), [typed])
+  assert.equal(mergeCatalogs([typed], [{ ...update, category: '' }])[0].category, '')
   const fresh = { ...update, id: 'f'.repeat(32) }
   const other = { ...update, id: 'a'.repeat(32) }
   const back = { ...fresh, frontId: update.id }

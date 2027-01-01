@@ -6,6 +6,7 @@ export type Catalog = {
   id: string
   maker: string
   model: string
+  category?: string
   version: string
   comment: string
   url: string
@@ -43,6 +44,10 @@ export function parseBatch(value: unknown, base: URL): Catalog[] | null {
     }
     const { id, maker, model, version, comment, url, thumb } = row
     const item: Catalog = { id, maker, model, version, comment, url, thumb }
+    if (row.category !== undefined) {
+      if (typeof row.category !== 'string' || row.category.length > 200) return null
+      item.category = row.category.trim()
+    }
     if (row.frontId !== undefined) {
       if (typeof row.frontId !== 'string' || !/^[0-9a-f]{32}$/.test(row.frontId) || row.frontId === id) return null
       item.frontId = row.frontId
@@ -56,7 +61,11 @@ export function parseBatch(value: unknown, base: URL): Catalog[] | null {
 // Preserve scan order and other libraries' entries. Retrying an identical batch is a no-op.
 export function mergeCatalogs(current: Catalog[], updates: Catalog[]) {
   const entries = new Map(current.map(item => [item.id, item]))
-  for (const item of updates) entries.set(item.id, item)
+  for (const item of updates) {
+    // Older scanners omit category. An explicit empty string clears it.
+    const category = item.category ?? entries.get(item.id)?.category
+    entries.set(item.id, category === undefined ? item : { ...item, category })
+  }
   // A front may already exist from an earlier upload or a previous batch.
   const paired = new Set<string>()
   for (const { frontId } of entries.values()) {

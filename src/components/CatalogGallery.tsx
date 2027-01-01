@@ -59,7 +59,7 @@ function Viewer({ items, start, onClose }: { items: Page[], start: number, onClo
             <p className="text-xs font-bold tracking-widest text-brand-text">CATALOG</p>
             <h2 id="catalog-title" className="mt-2 text-2xl">{title(item)}</h2>
             <dl className="my-5 divide-y divide-line border-y border-line">
-              {[['メーカー', item.maker], ['型式', item.model], ['カタログバージョン', item.version], ['コメント', item.comment]].map(([key, value]) => (
+              {[['メーカー', item.maker], ['型式', item.model], ['種類', item.category], ['カタログバージョン', item.version], ['コメント', item.comment]].map(([key, value]) => (
                 <div className="py-3" key={key}>
                   <dt className="text-xs font-bold text-ink-3">{key}</dt>
                   <dd className="mt-1 whitespace-pre-wrap">{value || '—'}</dd>
@@ -79,27 +79,30 @@ function Viewer({ items, start, onClose }: { items: Page[], start: number, onClo
 export default function CatalogGallery({ items }: { items: Catalog[] }) {
   const [query, setQuery] = useState('')
   const [maker, setMaker] = useState('')
+  const [category, setCategory] = useState('')
   const [sort, setSort] = useState('old')
   const [active, setActive] = useState<number | null>(null)
   const covers = useMemo(() => items.filter(item => !item.frontId), [items])
   const backs = useMemo(() => new Map(items.filter(item => item.frontId).map(item => [item.frontId, item])), [items])
   const makers = useMemo(() => [...new Set(covers.map(item => item.maker).filter(Boolean))].sort(compare), [covers])
+  const categories = useMemo(() => [...new Set(covers.map(item => item.category || '').filter(Boolean))].sort(compare), [covers])
   const visible = useMemo(() => {
     const words = normalize(query).split(/\s+/)
     const list = covers.filter(item => {
       if (maker && item.maker !== maker) return false
-      const text = normalize([item.maker, item.model, item.version, item.comment].join(' '))
+      if (category && item.category !== category) return false
+      const text = normalize([item.maker, item.model, item.category, item.version, item.comment].join(' '))
       return words.every(word => text.includes(word))
     })
     if (sort === 'new') return list.reverse()
-    if (sort === 'maker' || sort === 'model' || sort === 'version') {
+    if (sort === 'maker' || sort === 'model' || sort === 'category' || sort === 'version') {
       list.sort((a, b) => {
-        const left = a[sort], right = b[sort]
+        const left = a[sort] || '', right = b[sort] || ''
         return Number(!left) - Number(!right) || compare(left, right) || compare(a.model, b.model)
       })
     }
     return list
-  }, [covers, maker, query, sort])
+  }, [covers, maker, category, query, sort])
   // Expand only after filtering and sorting, so a back always follows its cover.
   const pages = useMemo(() => visible.flatMap<Page>(cover => {
     const back = backs.get(cover.id)
@@ -122,24 +125,30 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
           <strong className="text-lg text-ink">{visible.length}</strong> / {covers.length} 件
         </p>
       </div>
-      <div className="mt-6 grid grid-cols-2 gap-3 border-y border-line py-4 md:grid-cols-[1fr_15rem_13rem]">
-        <label className="col-span-2 flex items-center gap-2 border border-line-strong px-3 md:col-span-1">
+      <div className="mt-6 grid grid-cols-2 gap-3 border-y border-line py-4 lg:grid-cols-[minmax(0,1fr)_14rem_15rem_12rem]">
+        <label className="col-span-2 flex items-center gap-2 border border-line-strong px-3 lg:col-span-1">
           <Search size={18} className="text-ink-3" />
           <input type="search" aria-label="カタログ検索" value={query} onChange={e => setQuery(e.target.value)}
-            placeholder="メーカー・型式・キーワードで検索" className="min-w-0 flex-1 bg-transparent py-2.5 text-sm" />
+            placeholder="メーカー・型式・種類で検索" className="min-w-0 flex-1 bg-transparent py-2.5 text-sm" />
         </label>
         <select aria-label="メーカーで絞り込み" value={maker} onChange={e => setMaker(e.target.value)}
           className="min-w-0 border border-line-strong bg-surface px-2 py-2.5 text-sm">
           <option value="">全メーカー</option>
           {makers.map(name => <option key={name}>{name}</option>)}
         </select>
-        <label className="flex items-center gap-1 border border-line-strong px-2">
+        <select aria-label="種類で絞り込み" value={category} onChange={e => setCategory(e.target.value)}
+          className="min-w-0 border border-line-strong bg-surface px-2 py-2.5 text-sm">
+          <option value="">すべての種類</option>
+          {categories.map(name => <option key={name}>{name}</option>)}
+        </select>
+        <label className="col-span-2 flex items-center gap-1 border border-line-strong px-2 lg:col-span-1">
           <ArrowUpDown size={16} className="text-brand-text" />
           <select aria-label="並び順" className="min-w-0 flex-1 bg-surface py-2.5 text-sm" value={sort} onChange={e => setSort(e.target.value)}>
             <option value="new">追加が新しい順</option>
             <option value="old">追加が古い順</option>
             <option value="maker">メーカー名順</option>
             <option value="model">型式順</option>
+            <option value="category">種類順</option>
             <option value="version">バージョン順</option>
           </select>
         </label>
@@ -155,7 +164,7 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
       </div>
       {!visible.length && <div className="py-16 text-center">
         <p>{items.length ? '条件に一致するカタログはありません。' : '現在、カタログはありません。'}</p>
-        {items.length > 0 && <button type="button" className="btn-primary mt-5" onClick={() => {setQuery(''); setMaker('')}}>条件をクリア</button>}
+        {items.length > 0 && <button type="button" className="btn-primary mt-5" onClick={() => {setQuery(''); setMaker(''); setCategory('')}}>条件をクリア</button>}
       </div>}
       {active !== null && <Viewer items={pages} start={active} onClose={() => setActive(null)} />}
     </section>
