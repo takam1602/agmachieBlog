@@ -3,7 +3,7 @@ const initial = [{
   id: '1'.repeat(32), maker: 'Test', model: 'JD', version: '', comment: '',
   url: 'https://assets.example.org/scan.jpg', thumb: 'https://assets.example.org/thumb.jpg'
 }]
-import { parseBatch, mergeCatalogs, saveCatalogs } from '../src/utils/catalogs'
+import { parseBatch, mergeCatalogs, saveCatalogs, saveDetails, editCatalog, details, parseDetails, CatalogConflict, CatalogMissing } from '../src/utils/catalogs'
 
 async function check() {
   const base = new URL(initial[0].url).origin
@@ -29,6 +29,15 @@ async function check() {
   assert.throws(() => mergeCatalogs([], [back]))
   assert.throws(() => mergeCatalogs([update, back], [{ ...other, frontId: back.id }]))
   assert.throws(() => mergeCatalogs([update, back], [{ ...other, frontId: update.id }]))
+  const before = details(update)
+  const after = { ...before, category: '穀物乾燥機', comment: '追記\n2行目' }
+  assert.deepEqual(parseDetails({ ...after, url: 'ignored', id: 'ignored' }), after)
+  assert.equal(parseDetails({ ...before, comment: 'x'.repeat(4001) }), null)
+  assert.equal(parseDetails({ ...before, category: [] }), null)
+  const edited = editCatalog([update, back, other], update.id, before, after)
+  assert.deepEqual(edited, [{ ...update, ...after }, { ...back, ...after }, other])
+  assert.throws(() => editCatalog(edited, update.id, before, { ...after, model: 'conflict' }), CatalogConflict)
+  assert.throws(() => editCatalog(edited, back.id, before, after), CatalogMissing)
   let current = items
   let writes = 0
   process.env.GITHUB_REPO_OWNER = 'example'
@@ -51,6 +60,11 @@ async function check() {
   await saveCatalogs([fresh])
   assert.deepEqual(current, [...items, other, fresh])
   assert.equal(writes, 2)
+  await saveDetails(fresh.id, before, after)
+  await saveDetails(fresh.id, before, after)
+  assert.equal(writes, 3)
+  await assert.rejects(saveCatalogs([fresh], new Map([[fresh.id, before]])), CatalogConflict)
+  assert.equal(writes, 3)
   console.log('Catalog validation, concurrent append, edit, and retry OK')
 }
 

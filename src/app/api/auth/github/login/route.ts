@@ -8,7 +8,7 @@ export async function GET(req: Request) {
     return NextResponse.redirect(new URL(`/notes?error=${encodeURIComponent(error)}`, req.url))
   }
 
-  const state = await createGithubNotesState()
+  const state = await createGithubNotesState(new URL(req.url).searchParams.get('from') === 'catalogs')
   const callbackUrl = new URL('/api/auth/github/callback', req.url)
   const url = new URL('https://github.com/login/oauth/authorize')
   url.searchParams.set('client_id', process.env.GITHUB_CLIENT_ID as string)

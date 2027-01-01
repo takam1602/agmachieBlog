@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { ArrowUpDown, ChevronLeft, ChevronRight, ExternalLink, Search, X } from 'lucide-react'
-import type { Catalog } from '@/utils/catalogs'
+import { ArrowUpDown, ChevronLeft, ChevronRight, ExternalLink, Pencil, Search, X } from 'lucide-react'
+import CatalogEditor from './CatalogEditor'
+import type { Catalog, Details } from '@/utils/catalogs'
 
 const compare = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' }).compare
 const normalize = (text: string) => text.normalize('NFKC').toLowerCase().trim()
@@ -11,12 +12,33 @@ const title = (item: Catalog) => [item.maker, item.model].filter(Boolean).join('
 
 type Page = Catalog & { side?: '表' | '裏' }
 
-function Viewer({ items, start, onClose }: { items: Page[], start: number, onClose: () => void }) {
+type ViewerProps = {
+  items: Page[]
+  start: number
+  categories: string[]
+  canEdit: boolean
+  onClose: () => void
+  onSave: (id: string, values: Details) => void
+}
+
+function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerProps) {
+  const [editing, setEditing] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const info = useRef<HTMLDivElement>(null)
+  const close = () => {
+    if (!saving && (!editing || window.confirm('編集を破棄して閉じますか？'))) onClose()
+  }
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(start)
   const [loaded, setLoaded] = useState('')
   const item = items[index]
-  const step = (delta: number) => setIndex(i => (i + items.length + delta) % items.length)
+  function step(delta: number) {
+    if (editing) return
+    setSaved(false)
+    setIndex(i => (i + items.length + delta) % items.length)
+    info.current?.scrollTo(0, 0)
+  }
   useEffect(() => {
     const element = dialog.current!
     const overflow = document.body.style.overflow
@@ -29,8 +51,8 @@ function Viewer({ items, start, onClose }: { items: Page[], start: number, onClo
   }, [])
 
   return (
-    <dialog ref={dialog} aria-labelledby="catalog-title" onCancel={onClose}
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
+    <dialog ref={dialog} aria-labelledby="catalog-title" onCancel={e => { e.preventDefault(); close() }}
+      onClick={e => { if (e.target === e.currentTarget) close() }}
       onKeyDown={e => {
         if (e.key === 'ArrowLeft') step(-1)
         if (e.key === 'ArrowRight') step(1)
@@ -39,13 +61,13 @@ function Viewer({ items, start, onClose }: { items: Page[], start: number, onClo
       <div className="flex max-h-[94dvh] flex-col">
         <div className="flex items-center justify-between border-b border-line px-3 py-2">
           <div className="flex items-center gap-3">
-            <button type="button" aria-label="前の画像" className="cursor-pointer p-2 hover:bg-band" onClick={() => step(-1)}><ChevronLeft /></button>
+            <button type="button" aria-label="前の画像" disabled={editing} className="cursor-pointer p-2 hover:bg-band disabled:opacity-40" onClick={() => step(-1)}><ChevronLeft /></button>
             <span className="text-sm font-bold tabular-nums" aria-live="polite">{item.side && <span className="mr-2 bg-band px-2 py-1 text-brand-text">{item.side}面</span>}{index+1} / {items.length}</span>
-            <button type="button" aria-label="次の画像" className="flex cursor-pointer items-center gap-1 p-2 text-sm font-bold hover:bg-band" onClick={() => step(1)}>
+            <button type="button" aria-label="次の画像" disabled={editing} className="flex cursor-pointer items-center gap-1 p-2 text-sm font-bold hover:bg-band disabled:opacity-40" onClick={() => step(1)}>
               {item.side === '表' ? '裏面へ' : '次へ'}<ChevronRight />
             </button>
           </div>
-          <button type="button" aria-label="閉じる" className="cursor-pointer p-2 hover:bg-band" onClick={onClose}><X /></button>
+          <button type="button" aria-label="閉じる" className="cursor-pointer p-2 hover:bg-band disabled:opacity-40" disabled={saving} onClick={close}><X /></button>
         </div>
         <div className="grid overflow-auto md:grid-cols-[minmax(0,1fr)_320px]">
           <a className="relative block h-[54dvh] cursor-zoom-in bg-band md:h-[78dvh]" href={item.url}
@@ -55,17 +77,34 @@ function Viewer({ items, start, onClose }: { items: Page[], start: number, onClo
               onLoad={() => setLoaded(item.id)}
               className={`object-contain transition-opacity ${loaded === item.id ? 'opacity-100' : 'opacity-0'}`} />
           </a>
-          <div className="p-5 md:overflow-auto md:p-7 [overflow-wrap:anywhere]">
+          <div ref={info} className="min-w-0 p-5 md:overflow-auto md:p-6 [overflow-wrap:anywhere]">
             <p className="text-xs font-bold tracking-widest text-brand-text">CATALOG</p>
             <h2 id="catalog-title" className="mt-2 text-2xl">{title(item)}</h2>
-            <dl className="my-5 divide-y divide-line border-y border-line">
-              {[['メーカー', item.maker], ['型式', item.model], ['種類', item.category], ['カタログバージョン', item.version], ['コメント', item.comment]].map(([key, value]) => (
-                <div className="py-3" key={key}>
-                  <dt className="text-xs font-bold text-ink-3">{key}</dt>
-                  <dd className="mt-1 whitespace-pre-wrap">{value || '—'}</dd>
-                </div>
-              ))}
-            </dl>
+            {editing ? (
+              <CatalogEditor item={item} categories={categories} saving={saving} setSaving={setSaving}
+                onCancel={() => setEditing(false)}
+                onSave={values => {
+                  onSave(item.frontId || item.id, values)
+                  setEditing(false)
+                  setSaved(true)
+                  info.current?.scrollTo(0, 0)
+                }} />
+            ) : <>
+              {canEdit && <button type="button"
+                className="mt-3 inline-flex cursor-pointer items-center gap-2 border border-brand px-3 py-2 text-sm font-bold text-brand-text hover:bg-band"
+                onClick={() => {setEditing(true); setSaved(false)}}>
+                <Pencil size={16} />情報を編集
+              </button>}
+              {saved && <p role="status" className="mt-2 text-sm text-brand-text">変更を公開しました。</p>}
+              <dl className="my-5 divide-y divide-line border-y border-line">
+                {[['メーカー', item.maker], ['型式', item.model], ['種類', item.category], ['カタログバージョン', item.version], ['コメント', item.comment]].map(([key, value]) => (
+                  <div className="py-3" key={key}>
+                    <dt className="text-xs font-bold text-ink-3">{key}</dt>
+                    <dd className="mt-1 whitespace-pre-wrap">{value || '—'}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>}
             <a href={item.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold hover:underline">
               原寸画像を開く <ExternalLink size={16} />
             </a>
@@ -76,12 +115,21 @@ function Viewer({ items, start, onClose }: { items: Page[], start: number, onClo
   )
 }
 
-export default function CatalogGallery({ items }: { items: Catalog[] }) {
+export default function CatalogGallery({ items: initial, canEdit }: { items: Catalog[], canEdit: boolean }) {
+  const [items, setItems] = useState(initial)
   const [query, setQuery] = useState('')
   const [maker, setMaker] = useState('')
   const [category, setCategory] = useState('')
   const [sort, setSort] = useState('old')
-  const [active, setActive] = useState<number | null>(null)
+  // Keep the viewer stable when saving an edit changes the order or the active filter.
+  const [active, setActive] = useState<{ pages: Page[], start: number } | null>(null)
+  function save(id: string, values: Details) {
+    const update = (p: Page) => p.id === id || p.frontId === id ? { ...p, ...values } : p
+    setItems(rows => rows.map(update))
+    setActive(view => view && { ...view, pages: view.pages.map(update) })
+    if (maker && values.maker !== maker) setMaker('')
+    if (category && values.category !== category) setCategory('')
+  }
   const covers = useMemo(() => items.filter(item => !item.frontId), [items])
   const backs = useMemo(() => new Map(items.filter(item => item.frontId).map(item => [item.frontId, item])), [items])
   const makers = useMemo(() => [...new Set(covers.map(item => item.maker).filter(Boolean))].sort(compare), [covers])
@@ -108,7 +156,7 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
     const back = backs.get(cover.id)
     return back ? [
       { ...cover, side: '表' },
-      { ...cover, side: '裏', id: back.id, url: back.url, thumb: back.thumb },
+      { ...cover, side: '裏', frontId: cover.id, id: back.id, url: back.url, thumb: back.thumb },
     ] : [cover]
   }), [visible, backs])
 
@@ -125,7 +173,11 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
           <strong className="text-lg text-ink">{visible.length}</strong> / {covers.length} 件
         </p>
       </div>
-      <div className="mt-6 grid grid-cols-2 gap-3 border-y border-line py-4 lg:grid-cols-[minmax(0,1fr)_14rem_15rem_12rem]">
+      <div className="mt-3 text-sm text-ink-2">
+        {canEdit ? '画像を開くと「情報を編集」から種類やコメントを変更できます。' :
+          <a href="/api/auth/github/login?from=catalogs" className="underline underline-offset-4 hover:text-brand-text">編集者ログイン（GitHub）</a>}
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 border-y border-line py-4 lg:grid-cols-[minmax(0,1fr)_14rem_15rem_12rem]">
         <label className="col-span-2 flex items-center gap-2 border border-line-strong px-3 lg:col-span-1">
           <Search size={18} className="text-ink-3" />
           <input type="search" aria-label="カタログ検索" value={query} onChange={e => setQuery(e.target.value)}
@@ -155,7 +207,7 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
       </div>
       <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
         {visible.map((item, index) => (
-          <button key={item.id} type="button" onClick={() => setActive(pages.findIndex(page => page.id === item.id))}
+          <button key={item.id} type="button" onClick={() => setActive({ pages, start: pages.findIndex(page => page.id === item.id) })}
             aria-label={title(item) + ' を拡大（' + (index + 1) + '件目）'}
             className="relative aspect-[.728] cursor-zoom-in bg-band shadow-sm ring-1 ring-line transition hover:shadow-lg hover:ring-2 hover:ring-brand motion-safe:hover:-translate-y-1">
             <Image unoptimized src={item.thumb} alt={title(item)} fill className="object-contain" />
@@ -166,7 +218,8 @@ export default function CatalogGallery({ items }: { items: Catalog[] }) {
         <p>{items.length ? '条件に一致するカタログはありません。' : '現在、カタログはありません。'}</p>
         {items.length > 0 && <button type="button" className="btn-primary mt-5" onClick={() => {setQuery(''); setMaker(''); setCategory('')}}>条件をクリア</button>}
       </div>}
-      {active !== null && <Viewer items={pages} start={active} onClose={() => setActive(null)} />}
+      {active && <Viewer items={active.pages} start={active.start} categories={categories}
+        canEdit={canEdit} onSave={save} onClose={() => setActive(null)} />}
     </section>
   )
 }

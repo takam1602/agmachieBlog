@@ -70,5 +70,5 @@ export async function GET(req: Request) {
     avatarUrl: githubUser.avatar_url,
   })
 
-  return NextResponse.redirect(new URL('/notes', req.url))
+  return NextResponse.redirect(new URL(state.startsWith('catalogs.') ? '/catalogs' : '/notes', req.url))
 }

@@ -88,8 +88,8 @@ export async function getGithubNotesUser() {
   return decodeSession(cookieStore.get(SESSION_COOKIE)?.value)
 }
 
-export async function createGithubNotesState() {
-  const state = crypto.randomBytes(24).toString('base64url')
+export async function createGithubNotesState(forCatalogs = false) {
+  const state = (forCatalogs ? 'catalogs.' : '') + crypto.randomBytes(24).toString('base64url')
   const cookieStore = await cookies()
   cookieStore.set(STATE_COOKIE, state, {
     httpOnly: true,

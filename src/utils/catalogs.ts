@@ -15,6 +15,40 @@ export type Catalog = {
 }
 
 export class InvalidPair extends Error {}
+export class CatalogConflict extends Error {}
+export class CatalogMissing extends Error {}
+
+export type Details = Pick<Catalog, 'maker' | 'model' | 'version' | 'comment'> & { category: string }
+
+export function details(item: Catalog): Details {
+  const { maker, model, category = '', version, comment } = item
+  return { maker, model, category, version, comment }
+}
+
+export function parseDetails(value: unknown): Details | null {
+  if (!value || typeof value !== 'object') return null
+  const fields = value as Record<string, unknown>
+  for (const [key, limit] of Object.entries({ ...limits, category: 200 })) {
+    const field = fields[key]
+    if (typeof field !== 'string' || field.length > limit) return null
+  }
+  return details(fields as Catalog)
+}
+
+function sameDetails(a: Catalog, b: Details) {
+  return JSON.stringify(details(a)) === JSON.stringify(b)
+}
+
+export function editCatalog(items: Catalog[], id: string, before: Details, after: Details) {
+  const cover = items.find(item => item.id === id && !item.frontId)
+  if (!cover) throw new CatalogMissing()
+  // Only metadata can change here. Keep both sides and all image links intact.
+  return items.map(item => {
+    if (item.id !== id && item.frontId !== id) return item
+    if (!sameDetails(item, before) && !sameDetails(item, after)) throw new CatalogConflict()
+    return { ...item, ...after }
+  })
+}
 
 const file = 'data/catalogs.json'
 const limits = { maker: 200, model: 300, version: 200, comment: 4000 }
@@ -111,17 +145,42 @@ export async function listCatalogs() {
   return initial
 }
 
-export async function saveCatalogs(updates: Catalog[]) {
+export async function saveCatalogs(updates: Catalog[], previous?: Map<string, Details>) {
+  return writeIndex(items => {
+    if (previous) {
+      const stored = new Map(items.map(item => [item.id, item]))
+      for (const item of updates) {
+        const old = stored.get(item.id)
+        const base = previous.get(item.id)
+        if (old && !sameDetails(old, details(item)) && (!base || !sameDetails(old, base))) {
+          throw new CatalogConflict()
+        }
+      }
+    }
+    return mergeCatalogs(items, updates)
+  }, 'Sync catalog library (' + updates.length + ')')
+}
+
+export async function saveDetails(id: string, before: Details, after: Details) {
+  return writeIndex(items => editCatalog(items, id, before, after), 'Update catalog details')
+}
+
+export async function latestDetails() {
+  const { items } = await readIndex()
+  return items.map(item => ({ id: item.id, ...details(item) }))
+}
+
+async function writeIndex(update: (items: Catalog[]) => Catalog[], message: string) {
   for (let attempt = 0; attempt < 3; attempt++) {
     // Never write from the bundled fallback. Merge against the latest GitHub revision.
     const { items, sha } = await readIndex()
-    const merged = mergeCatalogs(items, updates)
+    const merged = update(items)
     if (JSON.stringify(items) === JSON.stringify(merged)) return
     const response = await fetch(repoApiUrl('contents/' + file), {
       method: 'PUT',
       headers: { ...githubHeaders(), 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: 'Sync catalog library (' + updates.length + ')',
+        message,
         content: Buffer.from(JSON.stringify(merged, null, 2) + '\n').toString('base64'),
         sha,
         branch: process.env.GITHUB_REPO_BRANCH,
