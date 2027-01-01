@@ -73,7 +73,7 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
         const dy = e.changedTouches[0].clientY - start.y
         if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
           e.preventDefault()
-          step(dx > 0 ? 1 : -1)
+          step(dx < 0 ? 1 : -1)
         } else if (start.atTop && dy >= 80 && dy > Math.abs(dx) * 1.5) {
           e.preventDefault()
           close()
