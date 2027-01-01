@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowUpDown, ChevronLeft, ChevronRight, ExternalLink, Pencil, Search, X } from 'lucide-react'
 import CatalogEditor from './CatalogEditor'
+import CatalogFilter from './CatalogFilter'
 import type { Catalog, Details } from '@/utils/catalogs'
 
 const compare = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' }).compare
@@ -118,17 +119,24 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
 export default function CatalogGallery({ items: initial, canEdit }: { items: Catalog[], canEdit: boolean }) {
   const [items, setItems] = useState(initial)
   const [query, setQuery] = useState('')
-  const [maker, setMaker] = useState('')
-  const [category, setCategory] = useState('')
+  const [selectedMakers, setSelectedMakers] = useState<string[]>([])
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([])
+  function clearFilters() {
+    setQuery('')
+    setSelectedMakers([])
+    setSelectedCategories([])
+  }
   const [sort, setSort] = useState('old')
   // Keep the viewer stable when saving an edit changes the order or the active filter.
   const [active, setActive] = useState<{ pages: Page[], start: number } | null>(null)
   function save(id: string, values: Details) {
     const update = (p: Page) => p.id === id || p.frontId === id ? { ...p, ...values } : p
-    setItems(rows => rows.map(update))
+    const updated = items.map(update)
+    setItems(updated)
     setActive(view => view && { ...view, pages: view.pages.map(update) })
-    if (maker && values.maker !== maker) setMaker('')
-    if (category && values.category !== category) setCategory('')
+    // Only drop a checked option when its last cover was reclassified.
+    setSelectedMakers(names => names.filter(name => updated.some(row => !row.frontId && row.maker === name)))
+    setSelectedCategories(names => names.filter(name => updated.some(row => !row.frontId && row.category === name)))
   }
   const covers = useMemo(() => items.filter(item => !item.frontId), [items])
   const backs = useMemo(() => new Map(items.filter(item => item.frontId).map(item => [item.frontId, item])), [items])
@@ -137,8 +145,8 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
   const visible = useMemo(() => {
     const words = normalize(query).split(/\s+/)
     const list = covers.filter(item => {
-      if (maker && item.maker !== maker) return false
-      if (category && item.category !== category) return false
+      if (selectedMakers.length && !selectedMakers.includes(item.maker)) return false
+      if (selectedCategories.length && !selectedCategories.includes(item.category || '')) return false
       const text = normalize([item.maker, item.model, item.category, item.version, item.comment].join(' '))
       return words.every(word => text.includes(word))
     })
@@ -150,7 +158,7 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
       })
     }
     return list
-  }, [covers, maker, category, query, sort])
+  }, [covers, selectedMakers, selectedCategories, query, sort])
   // Expand only after filtering and sorting, so a back always follows its cover.
   const pages = useMemo(() => visible.flatMap<Page>(cover => {
     const back = backs.get(cover.id)
@@ -183,16 +191,8 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
           <input type="search" aria-label="カタログ検索" value={query} onChange={e => setQuery(e.target.value)}
             placeholder="メーカー・型式・種類で検索" className="min-w-0 flex-1 bg-transparent py-2.5 text-sm" />
         </label>
-        <select aria-label="メーカーで絞り込み" value={maker} onChange={e => setMaker(e.target.value)}
-          className="min-w-0 border border-line-strong bg-surface px-2 py-2.5 text-sm">
-          <option value="">全メーカー</option>
-          {makers.map(name => <option key={name}>{name}</option>)}
-        </select>
-        <select aria-label="種類で絞り込み" value={category} onChange={e => setCategory(e.target.value)}
-          className="min-w-0 border border-line-strong bg-surface px-2 py-2.5 text-sm">
-          <option value="">すべての種類</option>
-          {categories.map(name => <option key={name}>{name}</option>)}
-        </select>
+        <CatalogFilter label="メーカー" options={makers} selected={selectedMakers} onChange={setSelectedMakers} />
+        <CatalogFilter label="種類" options={categories} selected={selectedCategories} onChange={setSelectedCategories} alignRight />
         <label className="col-span-2 flex items-center gap-1 border border-line-strong px-2 lg:col-span-1">
           <ArrowUpDown size={16} className="text-brand-text" />
           <select aria-label="並び順" className="min-w-0 flex-1 bg-surface py-2.5 text-sm" value={sort} onChange={e => setSort(e.target.value)}>
@@ -205,6 +205,21 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
           </select>
         </label>
       </div>
+      {(selectedMakers.length > 0 || selectedCategories.length > 0) && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          {[
+            { label: 'メーカー', selected: selectedMakers, change: setSelectedMakers },
+            { label: '種類', selected: selectedCategories, change: setSelectedCategories },
+          ].map(({ label, selected, change }) => selected.map(name => (
+            <button type="button" key={label + name} aria-label={label + '「' + name + '」を解除'}
+              onClick={() => change(selected.filter(value => value !== name))}
+              className="flex max-w-full cursor-pointer items-center gap-2 bg-band px-3 py-1.5 text-brand-text hover:underline">
+              <span className="[overflow-wrap:anywhere]">{name}</span><X className="shrink-0" size={14} aria-hidden />
+            </button>
+          )))}
+          <button type="button" className="cursor-pointer px-2 py-1.5 underline underline-offset-4" onClick={clearFilters}>条件をクリア</button>
+        </div>
+      )}
       <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
         {visible.map((item, index) => (
           <button key={item.id} type="button" onClick={() => setActive({ pages, start: pages.findIndex(page => page.id === item.id) })}
@@ -216,7 +231,8 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
       </div>
       {!visible.length && <div className="py-16 text-center">
         <p>{items.length ? '条件に一致するカタログはありません。' : '現在、カタログはありません。'}</p>
-        {items.length > 0 && <button type="button" className="btn-primary mt-5" onClick={() => {setQuery(''); setMaker(''); setCategory('')}}>条件をクリア</button>}
+        {items.length > 0 && !selectedMakers.length && !selectedCategories.length &&
+          <button type="button" className="btn-primary mt-5" onClick={clearFilters}>条件をクリア</button>}
       </div>}
       {active && <Viewer items={active.pages} start={active.start} categories={categories}
         canEdit={canEdit} onSave={save} onClose={() => setActive(null)} />}
