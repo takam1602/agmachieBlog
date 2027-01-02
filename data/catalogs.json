@@ -4156,24 +4156,26 @@
   },
   {
     "id": "6190fa5c7b0a461283e2c076779dd297",
-    "maker": "AGCO ",
+    "maker": "AGCO",
     "model": "Challenger MT700 SERIES",
     "version": "2018",
     "comment": "",
     "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/358ab22f-401a-4167-8fc1-d9e33bc4c7b9-catalog-0610d1cc57dc481c9281c091663e43b2.jpg",
     "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/941b1d5b-7044-4a8b-8c67-dde8622bc79b-thumb-thumb-0610d1cc57dc481c9281c091663e43b2.jpg",
-    "category": "クローラトラクター"
+    "category": "クローラトラクター",
+    "visibility": "public"
   },
   {
     "id": "620ed87de61044698bf2be918a510375",
-    "maker": "AGCO ",
+    "maker": "AGCO",
     "model": "Challenger MT700 SERIES",
     "version": "2018",
     "comment": "",
     "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/42576961-1ef9-42d1-af5d-6249219a1648-catalog-d8ec69efd9734446b2d4b86df3ed67db.jpg",
     "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/e8c83017-c9c4-4dc2-9c9c-567e4ca25e5e-thumb-thumb-d8ec69efd9734446b2d4b86df3ed67db.jpg",
     "category": "クローラトラクター",
-    "frontId": "6190fa5c7b0a461283e2c076779dd297"
+    "frontId": "6190fa5c7b0a461283e2c076779dd297",
+    "visibility": "public"
   },
   {
     "id": "5dd1c75d613f4f0298f0716508400db0",
