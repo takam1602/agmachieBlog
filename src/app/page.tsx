@@ -1,5 +1,6 @@
 import { getAllContentPosts, getAllPosts, getRecentlyUpdatedPosts, getRepositorySections } from '@/utils/posts';
 import { getWeeklyNews } from '@/utils/weeklyNews';
+import { recentCatalogs } from '@/utils/catalogs';
 import HomeClient from '@/components/HomeClient';
 import FeaturedTopics from '@/components/FeaturedTopics';
 
@@ -30,6 +31,7 @@ export default async function Page() {
       repositorySections={repositorySections}
       weeklyNewsLatest={weeklyNews.latest}
       weeklyNewsRandom={weeklyNews.random}
+      catalogs={recentCatalogs(12)}
     >
       <div className="w-full">
          <FeaturedTopics posts={posts} />

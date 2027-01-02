@@ -2,14 +2,24 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { ArrowUpDown, ChevronLeft, ChevronRight, ExternalLink, Pencil, Search, X } from 'lucide-react'
+import { ArrowUpDown, ChevronLeft, ChevronRight, ExternalLink, Lock, Pencil, Search, X } from 'lucide-react'
 import CatalogEditor from './CatalogEditor'
 import CatalogFilter from './CatalogFilter'
-import type { Catalog, Details } from '@/utils/catalogs'
+import type { Catalog, Details, Visibility } from '@/utils/catalogs'
 
 const compare = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' }).compare
 const normalize = (text: string) => text.normalize('NFKC').toLowerCase().trim()
 const title = (item: Catalog) => [item.maker, item.model].filter(Boolean).join(' ') || 'カタログ'
+
+// Only rendered for signed-in editors.
+function VisibilityBadge({ item, className = '' }: { item: Catalog, className?: string }) {
+  const hidden = item.visibility === 'private'
+  return (
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold ${hidden ? 'bg-yellow text-on-yellow' : 'border border-line-strong bg-surface text-ink-2'} ${className}`}>
+      {hidden && <Lock size={12} aria-hidden />}{hidden ? 'private' : 'public'}
+    </span>
+  )
+}
 
 type Page = Catalog & { side?: '表' | '裏' }
 
@@ -20,9 +30,10 @@ type ViewerProps = {
   canEdit: boolean
   onClose: () => void
   onSave: (id: string, values: Details) => void
+  onDelete: (id: string) => void
 }
 
-function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerProps) {
+function Viewer({ items, start, categories, canEdit, onClose, onSave, onDelete }: ViewerProps) {
   const [editing, setEditing] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -106,9 +117,11 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
           <div ref={info} className="min-w-0 p-5 md:overflow-auto md:p-6 [overflow-wrap:anywhere]">
             <p className="text-xs font-bold tracking-widest text-brand-text">CATALOG</p>
             <h2 id="catalog-title" className="mt-2 text-2xl">{title(item)}</h2>
+            {canEdit && !editing && <VisibilityBadge item={item} className="mt-3 mr-3" />}
             {editing ? (
               <CatalogEditor item={item} categories={categories} saving={saving} setSaving={setSaving}
                 onCancel={() => setEditing(false)}
+                onDelete={() => onDelete(item.frontId || item.id)}
                 onSave={values => {
                   onSave(item.frontId || item.id, values)
                   setEditing(false)
@@ -121,7 +134,7 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
                 onClick={() => {setEditing(true); setSaved(false)}}>
                 <Pencil size={16} />情報を編集
               </button>}
-              {saved && <p role="status" className="mt-2 text-sm text-brand-text">変更を公開しました。</p>}
+              {saved && <p role="status" className="mt-2 text-sm text-brand-text">{item.visibility === 'private' ? '非公開で保存しました。' : '変更を公開しました。'}</p>}
               <dl className="my-5 divide-y divide-line border-y border-line">
                 {[['メーカー', item.maker], ['型式', item.model], ['種類', item.category], ['カタログバージョン', item.version], ['コメント', item.comment]].map(([key, value]) => (
                   <div className="py-3" key={key}>
@@ -141,25 +154,31 @@ function Viewer({ items, start, categories, canEdit, onClose, onSave }: ViewerPr
   )
 }
 
-export default function CatalogGallery({ items: initial, canEdit }: { items: Catalog[], canEdit: boolean }) {
+export default function CatalogGallery({ items: initial, canEdit, openId }: { items: Catalog[], canEdit: boolean, openId?: string }) {
   const [items, setItems] = useState(initial)
   const [query, setQuery] = useState('')
   const [selectedMakers, setSelectedMakers] = useState<string[]>([])
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
+  const [label, setLabel] = useState<Visibility | ''>('')
   function clearFilters() {
     setQuery('')
+    setLabel('')
     setSelectedMakers([])
     setSelectedCategories([])
   }
   const [sort, setSort] = useState('old')
   const [columns, setColumns] = useState(0)
-  // Keep the viewer stable when saving an edit changes the order or the active filter.
-  const [active, setActive] = useState<{ pages: Page[], start: number } | null>(null)
   function save(id: string, values: Details) {
     const update = (p: Page) => p.id === id || p.frontId === id ? { ...p, ...values } : p
-    const updated = items.map(update)
-    setItems(updated)
+    replaceItems(items.map(update))
     setActive(view => view && { ...view, pages: view.pages.map(update) })
+  }
+  function remove(id: string) {
+    replaceItems(items.filter(item => item.id !== id && item.frontId !== id))
+    setActive(null)
+  }
+  function replaceItems(updated: Catalog[]) {
+    setItems(updated)
     // Only drop a checked option when its last cover was reclassified.
     setSelectedMakers(names => names.filter(name => updated.some(row => !row.frontId && row.maker === name)))
     setSelectedCategories(names => names.filter(name => updated.some(row => !row.frontId && row.category === name)))
@@ -171,6 +190,7 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
   const visible = useMemo(() => {
     const words = normalize(query).split(/\s+/)
     const list = covers.filter(item => {
+      if (label && (item.visibility ?? 'public') !== label) return false
       if (selectedMakers.length && !selectedMakers.includes(item.maker)) return false
       if (selectedCategories.length && !selectedCategories.includes(item.category || '')) return false
       const text = normalize([item.maker, item.model, item.category, item.version, item.comment].join(' '))
@@ -184,7 +204,7 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
       })
     }
     return list
-  }, [covers, selectedMakers, selectedCategories, query, sort])
+  }, [covers, selectedMakers, selectedCategories, label, query, sort])
   // Expand only after filtering and sorting, so a back always follows its cover.
   const pages = useMemo(() => visible.flatMap<Page>(cover => {
     const back = backs.get(cover.id)
@@ -193,6 +213,11 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
       { ...cover, side: '裏', frontId: cover.id, id: back.id, url: back.url, thumb: back.thumb },
     ] : [cover]
   }), [visible, backs])
+  // Keep the viewer stable when saving an edit changes the order or the active filter.
+  const [active, setActive] = useState<{ pages: Page[], start: number } | null>(() => {
+    const start = pages.findIndex(page => page.id === openId)
+    return start < 0 ? null : { pages, start }
+  })
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12">
@@ -207,8 +232,18 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
           <strong className="text-lg text-ink">{visible.length}</strong> / {covers.length} 件
         </p>
       </div>
-      <div className="mt-3 text-sm text-ink-2">
-        {canEdit ? '画像を開くと「情報を編集」から種類やコメントを変更できます。' :
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-2">
+        {canEdit ? <>
+          <span>画像を開くと「情報を編集」から種類・コメント・公開ラベルを変更できます。</span>
+          <label className="flex items-center gap-2">公開ラベル
+            <select className="border border-line-strong bg-surface px-2 py-1.5 text-ink" value={label}
+              onChange={e => setLabel(e.target.value as Visibility | '')}>
+              <option value="">すべて</option>
+              <option value="public">public</option>
+              <option value="private">private</option>
+            </select>
+          </label>
+        </> :
           <a href="/api/auth/github/login?from=catalogs" className="underline underline-offset-4 hover:text-brand-text">編集者ログイン（GitHub）</a>}
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 border-y border-line py-4 lg:grid-cols-[minmax(0,1fr)_11rem_11rem_12rem_8rem]">
@@ -263,6 +298,7 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
             aria-label={title(item) + ' を拡大（' + (index + 1) + '件目）'}
             className="relative aspect-[.728] cursor-zoom-in bg-band shadow-sm ring-1 ring-line transition hover:shadow-lg hover:ring-2 hover:ring-brand motion-safe:hover:-translate-y-1">
             <Image unoptimized src={item.thumb} alt={title(item)} fill className="object-contain" />
+            {canEdit && <VisibilityBadge item={item} className="absolute left-1 top-1" />}
           </button>
         ))}
       </div>
@@ -272,7 +308,7 @@ export default function CatalogGallery({ items: initial, canEdit }: { items: Cat
           <button type="button" className="btn-primary mt-5" onClick={clearFilters}>条件をクリア</button>}
       </div>}
       {active && <Viewer items={active.pages} start={active.start} categories={categories}
-        canEdit={canEdit} onSave={save} onClose={() => setActive(null)} />}
+        canEdit={canEdit} onSave={save} onDelete={remove} onClose={() => setActive(null)} />}
     </section>
   )
 }

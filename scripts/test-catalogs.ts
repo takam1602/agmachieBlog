@@ -3,7 +3,8 @@ const initial = [{
   id: '1'.repeat(32), maker: 'Test', model: 'JD', version: '', comment: '',
   url: 'https://assets.example.org/scan.jpg', thumb: 'https://assets.example.org/thumb.jpg'
 }]
-import { parseBatch, mergeCatalogs, saveCatalogs, saveDetails, editCatalog, details, parseDetails, CatalogConflict, CatalogMissing } from '../src/utils/catalogs'
+import { keyFromPublicUrl } from '../src/utils/r2'
+import { parseBatch, mergeCatalogs, saveCatalogs, saveDetails, editCatalog, details, parseDetails, publicCatalogs, latestDetails, removeCatalog, deleteCatalog, CatalogConflict, CatalogMissing } from '../src/utils/catalogs'
 
 async function check() {
   const base = new URL(initial[0].url).origin
@@ -38,6 +39,22 @@ async function check() {
   assert.deepEqual(edited, [{ ...update, ...after }, { ...back, ...after }, other])
   assert.throws(() => editCatalog(edited, update.id, before, { ...after, model: 'conflict' }), CatalogConflict)
   assert.throws(() => editCatalog(edited, back.id, before, after), CatalogMissing)
+  // Visibility: public by default, both sides together, and kept by scanners that do not know it.
+  const hide = { ...before, visibility: 'private' as const }
+  assert.deepEqual(parseDetails(hide), hide)
+  assert.equal(parseDetails({ ...before, visibility: 'secret' }), null)
+  assert.equal(parseBatch([{ ...update, visibility: 'secret' }], new URL(base)), null)
+  const hidden = editCatalog([update, back, other], update.id, { ...before, visibility: 'public' }, hide)
+  assert.deepEqual(hidden.map(item => item.visibility), ['private', 'private', undefined])
+  assert.deepEqual(publicCatalogs(hidden), [other])
+  assert.deepEqual(publicCatalogs([hidden[0], back, other]), [other])
+  assert.deepEqual(mergeCatalogs(hidden, [update, back]).map(item => item.visibility), ['private', 'private', undefined])
+  assert.equal(mergeCatalogs([hidden[0]], [back])[1].visibility, 'private')
+  assert.throws(() => editCatalog(hidden, update.id, { ...before, visibility: 'public' }, { ...after, visibility: 'public' }), CatalogConflict)
+  assert.deepEqual(publicCatalogs(editCatalog(hidden, update.id, hide, { ...before, visibility: 'public' })).length, 3)
+  assert.deepEqual(removeCatalog([update, back, other], update.id, before), [other])
+  assert.throws(() => removeCatalog([update, back], update.id, after), CatalogConflict)
+  assert.throws(() => removeCatalog([update, back], back.id, before), CatalogMissing)
   let current = items
   let writes = 0
   process.env.GITHUB_REPO_OWNER = 'example'
@@ -65,7 +82,43 @@ async function check() {
   assert.equal(writes, 3)
   await assert.rejects(saveCatalogs([fresh], new Map([[fresh.id, before]])), CatalogConflict)
   assert.equal(writes, 3)
-  console.log('Catalog validation, concurrent append, edit, and retry OK')
+  await saveDetails(fresh.id, { ...after, visibility: 'public' }, { ...after, visibility: 'private' })
+  assert.equal(writes, 4)
+  await saveCatalogs([{ ...fresh, ...after }], new Map())
+  assert.equal(writes, 4)
+  assert.equal((await latestDetails(false)).some(item => item.id === fresh.id), false)
+  assert.equal((await latestDetails(true)).find(item => item.id === fresh.id)?.visibility, 'private')
+
+  // Deletion: images first, index last, shared images kept, and retryable after an R2 failure.
+  Object.assign(process.env, {
+    CLOUDFLARE_ACCOUNT_ID: 'acct', CLOUDFLARE_R2_ACCESS_KEY_ID: 'id', CLOUDFLARE_R2_SECRET_ACCESS_KEY: 'secret',
+    CLOUDFLARE_R2_BUCKET: 'bucket', CLOUDFLARE_R2_PUBLIC_BASE_URL: base,
+  })
+  assert.equal(keyFromPublicUrl(base + '/notes/a%20b.jpg'), 'notes/a b.jpg')
+  for (const bad of ['https://example.org/a.jpg', base + '/', base + '/a/%2e%2e/b.jpg', base + '/a.jpg?x']) {
+    assert.throws(() => keyFromPublicUrl(bad))
+  }
+  const github = globalThis.fetch
+  const removed: string[] = []
+  let broken = true
+  globalThis.fetch = async (url, options) => {
+    if (!String(url).startsWith('https://acct.r2.cloudflarestorage.com/')) return github(url, options)
+    assert.equal(options?.method, 'DELETE')
+    if (broken) return new Response(null, { status: 500 })
+    removed.push(new URL(String(url)).pathname)
+    return new Response(null, { status: 204 })
+  }
+  const front = { ...update, url: base + '/notes/front.jpg' } // thumb is shared with other
+  current = [front, { ...back, url: base + '/notes/back.jpg', thumb: base + '/notes/back-thumb.jpg' }, other]
+  await assert.rejects(deleteCatalog(front.id, after), CatalogConflict)
+  await assert.rejects(deleteCatalog(front.id, before), /R2 delete failed/)
+  assert.equal(current.length, 3)
+  broken = false
+  await deleteCatalog(front.id, before)
+  assert.deepEqual(removed.sort(), ['/bucket/notes/back-thumb.jpg', '/bucket/notes/back.jpg', '/bucket/notes/front.jpg'])
+  assert.deepEqual(current, [other])
+  await assert.rejects(deleteCatalog(front.id, before), CatalogMissing)
+  console.log('Catalog validation, concurrent append, edit, delete, and retry OK')
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1 })

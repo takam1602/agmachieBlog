@@ -3,29 +3,9 @@ import crypto from 'node:crypto'
 import { NextResponse } from 'next/server'
 
 import { getGithubNotesUser } from '@/utils/githubNotesAuth'
+import { getR2ConfigError, publicUrl, putR2Object } from '@/utils/r2'
 
 export const runtime = 'nodejs'
-
-function getConfigError() {
-  if (!process.env.CLOUDFLARE_ACCOUNT_ID) return 'CLOUDFLARE_ACCOUNT_ID is required.'
-  if (!process.env.CLOUDFLARE_R2_ACCESS_KEY_ID) return 'CLOUDFLARE_R2_ACCESS_KEY_ID is required.'
-  if (!process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY) return 'CLOUDFLARE_R2_SECRET_ACCESS_KEY is required.'
-  if (!process.env.CLOUDFLARE_R2_BUCKET) return 'CLOUDFLARE_R2_BUCKET is required.'
-  if (!process.env.CLOUDFLARE_R2_PUBLIC_BASE_URL) return 'CLOUDFLARE_R2_PUBLIC_BASE_URL is required.'
-  return null
-}
-
-function hash(value: crypto.BinaryLike) {
-  return crypto.createHash('sha256').update(value).digest('hex')
-}
-
-function hmac(key: crypto.BinaryLike | crypto.KeyObject, value: string) {
-  return crypto.createHmac('sha256', key).update(value).digest()
-}
-
-function encodePathPart(value: string) {
-  return encodeURIComponent(value).replace(/[!'()*]/g, (char) => '%' + char.charCodeAt(0).toString(16).toUpperCase())
-}
 
 function sanitizeFilename(filename: string) {
   const cleaned = filename
@@ -44,80 +24,11 @@ function createObjectKey(filename: string) {
   return prefix + '/' + year + '/' + month + '/' + crypto.randomUUID() + '-' + sanitizeFilename(filename)
 }
 
-function publicUrl(key: string) {
-  const baseUrl = (process.env.CLOUDFLARE_R2_PUBLIC_BASE_URL as string).replace(/\/+$/g, '')
-  return baseUrl + '/' + key.split('/').map(encodePathPart).join('/')
-}
-
-async function putR2Object(input: {
-  key: string
-  body: Buffer
-  contentType: string
-}) {
-  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID as string
-  const accessKeyId = process.env.CLOUDFLARE_R2_ACCESS_KEY_ID as string
-  const secretAccessKey = process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY as string
-  const bucket = process.env.CLOUDFLARE_R2_BUCKET as string
-  const region = 'auto'
-  const service = 's3'
-  const host = accountId + '.r2.cloudflarestorage.com'
-  const canonicalUri = '/' + encodePathPart(bucket) + '/' + input.key.split('/').map(encodePathPart).join('/')
-  const url = 'https://' + host + canonicalUri
-  const now = new Date()
-  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '')
-  const dateStamp = amzDate.slice(0, 8)
-  const payloadHash = hash(input.body)
-  const credentialScope = dateStamp + '/' + region + '/' + service + '/aws4_request'
-  const signedHeaders = 'host;x-amz-content-sha256;x-amz-date'
-  const canonicalHeaders = [
-    'host:' + host,
-    'x-amz-content-sha256:' + payloadHash,
-    'x-amz-date:' + amzDate,
-    '',
-  ].join('\n')
-  const canonicalRequest = [
-    'PUT',
-    canonicalUri,
-    '',
-    canonicalHeaders,
-    signedHeaders,
-    payloadHash,
-  ].join('\n')
-  const stringToSign = [
-    'AWS4-HMAC-SHA256',
-    amzDate,
-    credentialScope,
-    hash(canonicalRequest),
-  ].join('\n')
-  const signingKey = hmac(
-    hmac(hmac(hmac('AWS4' + secretAccessKey, dateStamp), region), service),
-    'aws4_request',
-  )
-  const signature = crypto.createHmac('sha256', signingKey).update(stringToSign).digest('hex')
-  const authorization = [
-    'AWS4-HMAC-SHA256 Credential=' + accessKeyId + '/' + credentialScope,
-    'SignedHeaders=' + signedHeaders,
-    'Signature=' + signature,
-  ].join(', ')
-
-  return fetch(url, {
-    method: 'PUT',
-    headers: {
-      Authorization: authorization,
-      'Content-Type': input.contentType,
-      'Content-Length': String(input.body.length),
-      'x-amz-content-sha256': payloadHash,
-      'x-amz-date': amzDate,
-    },
-    body: input.body,
-  })
-}
-
 export async function POST(req: Request) {
   const user = await getGithubNotesUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const configError = getConfigError()
+  const configError = getR2ConfigError()
   if (configError) return NextResponse.json({ error: configError }, { status: 500 })
 
   const form = await req.formData().catch(() => null)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, ChevronDown, ChevronRight, Compass, Database, Search } from 'lucide-react'
@@ -10,6 +10,16 @@ import WhatsNew from '@/components/WhatsNew'
 import { BlogPost, RepositorySection } from '@/utils/posts'
 import WeeklyNews from '@/components/WeeklyNews'
 import { WeeklyNewsItem } from '@/utils/weeklyNews'
+import HomeSection, { OpenSections } from '@/components/HomeSection'
+import CatalogPreview, { type CatalogTile } from '@/components/CatalogPreview'
+
+const OPEN_SECTIONS_KEY = 'agmachie:openSections'
+
+/** ハッシュが指すコンテンツ（またはその親）の ID。 */
+function sectionFromHash(hash: string) {
+  if (!hash) return undefined
+  return document.getElementById(hash.slice(1))?.closest('[data-home-section]')?.id
+}
 
 const heroImages = [
   { src: '/img/front/1.jpg',  alt: '915', width: 640, height: 480 },
@@ -40,6 +50,7 @@ interface HomeClientProps {
   repositorySections: RepositorySection[]
   weeklyNewsLatest: WeeklyNewsItem[]
   weeklyNewsRandom: WeeklyNewsItem[]
+  catalogs: CatalogTile[]
   children?: React.ReactNode
 }
 
@@ -50,8 +61,84 @@ export default function HomeClient({
   repositorySections,
   weeklyNewsLatest,
   weeklyNewsRandom,
+  catalogs,
   children,
 }: HomeClientProps) {
+  const [openSections, setOpenSections] = useState<string[]>([])
+  const setOpen = useCallback((id: string, open: boolean) => {
+    setOpenSections(current => current.includes(id) === open
+      ? current
+      : open ? [...current, id] : current.filter(value => value !== id))
+  }, [])
+  const sections = useMemo(() => ({
+    open: openSections,
+    setOpen: (id: string, open: boolean) => {
+      setOpen(id, open)
+      const ids = [...document.querySelectorAll<HTMLDetailsElement>('details[data-home-section]')]
+        .filter(element => element.open).map(element => element.id)
+      sessionStorage.setItem(OPEN_SECTIONS_KEY, JSON.stringify(ids))
+    },
+  }), [openSections, setOpen])
+
+  // 記事から戻ったときは開いていたコンテンツを復元し、/#blog などのリンクでは該当箇所を開く。
+  // スクロール位置の復元より先に高さを確定させるため、描画前に行う。
+  useLayoutEffect(() => {
+    let saved: string[] = []
+    try {
+      const value = JSON.parse(sessionStorage.getItem(OPEN_SECTIONS_KEY) ?? '[]')
+      if (Array.isArray(value)) saved = value
+    } catch {}
+    const restore = sessionStorage.getItem('agmachie:restoreSection')
+    const linked = sectionFromHash(window.location.hash)
+    const extra = [
+      linked,
+      restore === 'blog' ? 'blog' : restore === 'topic' ? 'discover' : undefined,
+    ].filter((id): id is string => Boolean(id))
+    setOpenSections([...new Set([...saved, ...extra])])
+
+    // 閉じた短いページのままスクロールされると途中で止まるため、開いた後に合わせ直す。
+    // homeScrollY は「戻る」で同じ履歴に戻ったときだけ残っている。
+    const savedY = window.history.state?.homeScrollY
+    if (restore || (!linked && typeof savedY !== 'number')) return
+    const timer = window.setTimeout(() => {
+      if (typeof savedY === 'number') {
+        window.scrollTo({ top: savedY, behavior: 'instant' })
+        window.history.replaceState({ ...window.history.state, homeScrollY: undefined }, '')
+      } else if (linked) {
+        document.getElementById(linked)?.scrollIntoView({ behavior: 'instant' })
+      }
+    }, 50)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    // 同じページ内の Link は hashchange を発火しないため、クリックも見る。
+    const openFromClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return
+      const link = event.target.closest('a')
+      if (link?.closest('[data-home-section]')) {
+        window.history.replaceState({ ...window.history.state, homeScrollY: window.scrollY }, '')
+      }
+      if (!link?.hash || link.origin !== location.origin || link.pathname !== location.pathname) return
+      const id = sectionFromHash(link.hash)
+      if (!id) return
+      setOpen(id, true)
+      if (id === 'search') {
+        window.setTimeout(() => document.querySelector<HTMLInputElement>('#search input')?.focus({ preventScroll: true }), 50)
+      }
+    }
+    const openFromHash = () => {
+      const id = sectionFromHash(window.location.hash)
+      if (id) setOpen(id, true)
+    }
+    document.addEventListener('click', openFromClick, true)
+    window.addEventListener('hashchange', openFromHash)
+    return () => {
+      document.removeEventListener('click', openFromClick, true)
+      window.removeEventListener('hashchange', openFromHash)
+    }
+  }, [setOpen])
+
   useEffect(() => {
     const restoreSavedPosition = (clearFlag = false) => {
       const restoreTarget = sessionStorage.getItem('agmachie:restoreSection')
@@ -149,77 +236,46 @@ export default function HomeClient({
         </div>
       </section>
 
-      <Band id="search" tone="band">
-        <SectionIntro
-          eyebrow="EXPLORE"
-          title="検索"
-          description="ゆれはそこそこ吸収してくれる、はず。"
-          align="center"
-        />
-        <SearchableList entries={searchEntries} />
-      </Band>
+      <OpenSections.Provider value={sections}>
+        <HomeSection id="search" title="検索" description="ゆれはそこそこ吸収してくれる、はず。">
+          <SearchableList entries={searchEntries} />
+        </HomeSection>
 
-      <Band id="latest">
-        <SectionIntro
-          eyebrow=""
-          title="NEW"
-          description="最新5件を表示"
-        />
-        <WhatsNew posts={latestPosts} />
-      </Band>
+        <HomeSection id="latest" title="NEW" description="最新5件を表示">
+          <WhatsNew posts={latestPosts} />
+        </HomeSection>
 
-      <Band id="discover" tone="band">
-        <SectionIntro
-          eyebrow=""
-          title="ランダムピック"
-          description="ブログ記事を無作為抽出"
-        />
-        {children && (
-          <div id="topic-picks" className="max-w-3xl scroll-mt-24">
-            {children}
-          </div>
+        <HomeSection id="discover" title="ランダムピック" description="ブログ記事を無作為抽出">
+          {children && (
+            <div id="topic-picks" className="max-w-3xl scroll-mt-24">
+              {children}
+            </div>
+          )}
+        </HomeSection>
+
+        {(weeklyNewsLatest.length > 0 || weeklyNewsRandom.length > 0) && (
+          <HomeSection id="news" title="Weekly News" description="海外の農業機械ニュースを毎週月曜日に更新">
+            <WeeklyNews latest={weeklyNewsLatest} random={weeklyNewsRandom} />
+          </HomeSection>
         )}
-      </Band>
 
-      <div id="news" className="scroll-mt-24">
-        <WeeklyNews latest={weeklyNewsLatest} random={weeklyNewsRandom} />
-      </div>
+        <HomeSection id="repository" title="記事" description="地域やメーカー，機械の用途などで整理した記事です。" count={repositoryCount + '件'}>
+          <div className="space-y-12">
+            {repositorySections.map((section) => (
+              <RepositoryGroup key={section.title} title={section.title}>
+                {section.items.map((item) => <RepositoryCard key={item.href} {...item} />)}
+              </RepositoryGroup>
+            ))}
+          </div>
+        </HomeSection>
 
-      <Band id="repository" tone="band">
-        <SectionIntro
-          eyebrow=""
-          title="記事"
-          description="地域やメーカー，機械の用途などで整理した記事です。"
-        />
-        <div className="space-y-12">
-          {repositorySections.map((section) => (
-            <RepositoryGroup key={section.title} title={section.title}>
-              {section.items.map((item) => <RepositoryCard key={item.href} {...item} />)}
-            </RepositoryGroup>
-          ))}
-        </div>
-      </Band>
+        <BlogSection posts={blogPosts} />
 
-      <BlogSection posts={blogPosts} />
+        <HomeSection id="catalogs" title="カタログライブラリー" description="農業機械のカタログの表紙・裏表紙">
+          <CatalogPreview items={catalogs} />
+        </HomeSection>
+      </OpenSections.Provider>
     </div>
-  )
-}
-
-function Band({
-  id,
-  tone = 'page',
-  className = '',
-  children,
-}: {
-  id?: string
-  tone?: 'page' | 'band'
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <section id={id} className={'scroll-mt-20 py-12 sm:py-16 ' + (tone === 'band' ? 'bg-band ' : 'bg-page ') + className}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">{children}</div>
-    </section>
   )
 }
 
@@ -275,28 +331,6 @@ function HeroBackgroundCarousel({
         <span className="tabular-nums">{activeIndex + 1} / {images.length}</span>
       </figcaption>
     </figure>
-  )
-}
-
-function SectionIntro({
-  eyebrow,
-  title,
-  description,
-  align = 'left',
-}: {
-  eyebrow: string
-  title: string
-  description: string
-  align?: 'left' | 'center'
-}) {
-  const alignment = align === 'left' ? 'items-start text-left' : 'items-center text-center'
-  return (
-    <div className={'mb-8 flex flex-col ' + alignment}>
-      <p className="mb-2 text-xs font-bold tracking-[0.08em] text-brand-text">{eyebrow}</p>
-      <h2 className="text-2xl font-bold text-ink sm:text-[2rem]">{title}</h2>
-      <span className="mt-3 block h-1 w-12 bg-yellow" aria-hidden="true" />
-      <p className="mt-4 max-w-2xl text-base leading-7 text-ink-2">{description}</p>
-    </div>
   )
 }
 
@@ -361,12 +395,7 @@ function BlogSection({ posts }: { posts: BlogPost[] }) {
   }
 
   return (
-    <Band id="blog">
-      <SectionIntro
-        eyebrow=""
-        title="ブログ"
-        description="徒然なるまま"
-      />
+    <HomeSection id="blog" title="ブログ" description="徒然なるまま" count={posts.length + '件'}>
       <div className="home-tile-grid">
         {visiblePosts.map((post) => (
           <Link
@@ -402,6 +431,6 @@ function BlogSection({ posts }: { posts: BlogPost[] }) {
           </button>
         </div>
       )}
-    </Band>
+    </HomeSection>
   )
 }

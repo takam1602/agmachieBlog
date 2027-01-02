@@ -8,26 +8,16 @@ export default function WeeklyNews({
   latest: WeeklyNewsItem[]
   random: WeeklyNewsItem[]
 }) {
-  if (!latest.length && !random.length) return null
-
   return (
-    <section className="scroll-mt-20 bg-page py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-      <div className="mb-8">
-        <p className="mb-2 text-xs font-bold tracking-[0.08em] text-brand-text">AROUND THE WORLD</p>
-        <h2 className="text-2xl font-bold text-ink sm:text-[2rem]">Weekly News</h2>
-        <span className="mt-3 block h-1 w-12 bg-yellow" aria-hidden="true" />
-        <p className="mt-4 max-w-2xl text-base leading-7 text-ink-2">
-          海外4媒体の農業機械ニュースを記事単位で収集し、農機用語を補正した日本語要約で紹介。毎週月曜日に更新します。
-        </p>
-      </div>
-
+    <>
+      <p className="mb-6 max-w-2xl text-base leading-7 text-ink-2">
+        海外4媒体の農業機械ニュースを記事単位で収集し、農機用語を補正した日本語要約で紹介。毎週月曜日に更新します。
+      </p>
       <div className="grid gap-6 xl:grid-cols-2">
         <NewsGroup title="今週の新着" subtitle="公開日順・媒体ごとに最大2件" items={latest} />
         <NewsGroup title="注目トピック" subtitle="技術・製品・現場の話題を厳選" items={random} />
       </div>
-      </div>
-    </section>
+    </>
   )
 }
 

@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { Trash2 } from 'lucide-react'
 import groups from '../../data/machine_categories.json'
-import type { Catalog, Details } from '@/utils/catalogs'
+import type { Catalog, Details, Visibility } from '@/utils/catalogs'
 
 const controls = 'mt-1 block w-full min-w-0 border border-line-strong bg-surface px-2 py-2 text-base font-normal text-ink focus:ring-2 focus:ring-brand'
 const standard = new Set(Object.values(groups).flat())
@@ -12,13 +13,14 @@ type Props = {
   categories: string[]
   onCancel: () => void
   onSave: (values: Details) => void
+  onDelete: () => void
   saving: boolean
   setSaving: (saving: boolean) => void
 }
 
-export default function CatalogEditor({ item, categories, onCancel, onSave, saving, setSaving }: Props) {
-  const { maker, model, category = '', version, comment } = item
-  const before = { maker, model, category, version, comment }
+export default function CatalogEditor({ item, categories, onCancel, onSave, onDelete, saving, setSaving }: Props) {
+  const { maker, model, category = '', version, comment, visibility = 'public' } = item
+  const before: Details = { maker, model, category, version, comment, visibility }
   const [values, setValues] = useState(before)
   const [error, setError] = useState('')
   const extras = categories.filter(name => !standard.has(name))
@@ -50,6 +52,34 @@ export default function CatalogEditor({ item, categories, onCancel, onSave, savi
       onSave(result.details)
     } catch {
       setError('保存結果を確認できません。通信状態を確認し、再試行してください。')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function remove() {
+    if (saving) return
+    const name = [maker, model].filter(Boolean).join(' ') || 'このカタログ'
+    if (!window.confirm(`「${name}」を削除しますか？\n\n表・裏の掲載データと、R2の画像を削除します。画像は元に戻せません。`)) return
+    setSaving(true)
+    setError('')
+    try {
+      const response = await fetch('/api/catalogs', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: item.frontId || item.id, before }),
+      })
+      if (response.ok) return onDelete()
+      const messages: Record<number, string> = {
+        401: 'ログインの期限が切れました。再度ログインしてください。',
+        403: 'このアカウントでは削除できません。',
+        404: '既に削除されています。ページを再読み込みしてください。',
+        409: '別の変更が保存されたため、削除しませんでした。ページを再読み込みしてください。',
+        503: 'GitHubまたはR2の設定がないため、削除できません。',
+      }
+      setError(messages[response.status] || '削除が完了しませんでした。画像の一部だけ消えている場合があります。もう一度削除してください。')
+    } catch {
+      setError('削除結果を確認できません。ページを再読み込みして確認してください。')
     } finally {
       setSaving(false)
     }
@@ -88,11 +118,33 @@ export default function CatalogEditor({ item, categories, onCancel, onSave, savi
         <label className="block">コメント
           <textarea className={controls} rows={4} maxLength={4000} value={values.comment} onChange={e => set('comment', e.target.value)} />
         </label>
-        <p className="text-xs font-normal text-ink-2">保存するとコメントを含む変更が公開されます。表と裏は共通です。</p>
+        <fieldset>
+          <legend>公開ラベル</legend>
+          <div className="mt-1 grid grid-cols-2 gap-2">
+            {(['public', 'private'] as Visibility[]).map(name => (
+              <label key={name} className="flex min-h-11 cursor-pointer items-center gap-2 border border-line-strong px-3 has-checked:border-brand has-checked:bg-band">
+                <input type="radio" name="visibility" value={name} checked={values.visibility === name}
+                  onChange={() => set('visibility', name)} className="size-4 accent-brand" />
+                {name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p className="text-xs font-normal text-ink-2">
+          {values.visibility === 'private'
+            ? 'GitHubログイン中の編集者にだけ、サイト上で表示されます。表と裏は共通です。'
+            : '保存するとコメントを含む変更が公開されます。表と裏は共通です。'}
+        </p>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         <div className="flex flex-wrap items-center gap-3">
-          <button className="btn-primary text-sm disabled:opacity-50" type="submit">{saving ? '保存中…' : '保存して公開'}</button>
+          <button className="btn-primary text-sm disabled:opacity-50" type="submit">{saving ? '処理中…' : values.visibility === 'private' ? '非公開で保存' : '保存して公開'}</button>
           <button className="cursor-pointer py-2 text-ink-2 hover:underline" type="button" onClick={onCancel}>キャンセル</button>
+        </div>
+        <div className="border-t border-line pt-4">
+          <button type="button" onClick={remove}
+            className="inline-flex cursor-pointer items-center gap-2 border border-danger px-3 py-2 text-danger hover:bg-band disabled:opacity-50">
+            <Trash2 size={16} aria-hidden />カタログを削除
+          </button>
         </div>
       </fieldset>
     </form>

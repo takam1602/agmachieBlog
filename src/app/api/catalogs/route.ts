@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server'
-import { CatalogConflict, CatalogMissing, InvalidPair, latestDetails, parseBatch, parseDetails, saveCatalogs, saveDetails, type Details } from '@/utils/catalogs'
-import { getGithubNotesUser, getGithubWriteConfigError, isAllowedGithubLogin } from '@/utils/githubNotesAuth'
+import { CatalogConflict, CatalogMissing, InvalidPair, deleteCatalog, latestDetails, parseBatch, parseDetails, saveCatalogs, saveDetails, type Details } from '@/utils/catalogs'
+import { getR2ConfigError } from '@/utils/r2'
+import { getGithubNotesUser, getGithubWriteConfigError, isAllowedGithubLogin, isGithubEditor } from '@/utils/githubNotesAuth'
 
 export const runtime = 'nodejs'
 
 export async function GET() {
   try {
-    // Only the five public text fields and IDs are needed for desktop synchronization.
-    return NextResponse.json({ items: await latestDetails() }, { headers: { 'Cache-Control': 'no-store' } })
+    // Desktop synchronization needs only text fields and IDs. Private entries require an editor session.
+    return NextResponse.json({ items: await latestDetails(await isGithubEditor()) }, { headers: { 'Cache-Control': 'no-store' } })
   } catch {
     return NextResponse.json({ error: 'Catalog unavailable' }, { status: 503 })
   }
@@ -43,6 +44,26 @@ export async function PATCH(req: Request) {
     if (error instanceof CatalogMissing) return NextResponse.json({ error: 'Not found' }, { status: 404 })
     if (error instanceof CatalogConflict) return NextResponse.json({ error: 'Conflict' }, { status: 409 })
     return NextResponse.json({ error: 'Save failed' }, { status: 502 })
+  }
+}
+
+export async function DELETE(req: Request) {
+  const denied = await authorize(req)
+  if (denied) return denied
+  if (getR2ConfigError()) return NextResponse.json({ error: 'R2 unavailable' }, { status: 503 })
+  const body = await req.json().catch(() => null)
+  const before = parseDetails(body?.before)
+  if (typeof body?.id !== 'string' || !/^[0-9a-f]{32}$/.test(body.id) || !before) {
+    return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+  }
+  try {
+    await deleteCatalog(body.id, before)
+    return NextResponse.json({ deleted: body.id })
+  } catch (error) {
+    if (error instanceof CatalogMissing) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    if (error instanceof CatalogConflict) return NextResponse.json({ error: 'Conflict' }, { status: 409 })
+    console.error('Catalog deletion failed', error instanceof Error ? error.message : '')
+    return NextResponse.json({ error: 'Delete failed' }, { status: 502 })
   }
 }
 

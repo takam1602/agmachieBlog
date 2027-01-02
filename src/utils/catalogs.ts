@@ -1,6 +1,9 @@
 import initial from '../../data/catalogs.json'
 import { githubHeaders, repoApiUrl } from './githubNotes'
 import { getGithubWriteConfigError } from './githubNotesAuth'
+import { deleteR2Object, keyFromPublicUrl } from './r2'
+
+export type Visibility = 'public' | 'private'
 
 export type Catalog = {
   id: string
@@ -12,17 +15,29 @@ export type Catalog = {
   url: string
   thumb: string
   frontId?: string
+  // Omitted means public.
+  visibility?: Visibility
 }
 
 export class InvalidPair extends Error {}
 export class CatalogConflict extends Error {}
 export class CatalogMissing extends Error {}
 
-export type Details = Pick<Catalog, 'maker' | 'model' | 'version' | 'comment'> & { category: string }
+export type Details = Pick<Catalog, 'maker' | 'model' | 'version' | 'comment' | 'visibility'> & { category: string }
 
 export function details(item: Catalog): Details {
-  const { maker, model, category = '', version, comment } = item
-  return { maker, model, category, version, comment }
+  const { maker, model, category = '', version, comment, visibility } = item
+  return { maker, model, category, version, comment, ...(visibility && { visibility }) }
+}
+
+function isVisibility(value: unknown): value is Visibility {
+  return value === 'public' || value === 'private'
+}
+
+// A back is hidden with its cover even if only the cover carries the label.
+export function publicCatalogs(items: Catalog[]) {
+  const hidden = new Set(items.filter(item => item.visibility === 'private').map(item => item.id))
+  return items.filter(item => !hidden.has(item.id) && !(item.frontId && hidden.has(item.frontId)))
 }
 
 export function parseDetails(value: unknown): Details | null {
@@ -32,11 +47,14 @@ export function parseDetails(value: unknown): Details | null {
     const field = fields[key]
     if (typeof field !== 'string' || field.length > limit) return null
   }
+  if (fields.visibility !== undefined && !isVisibility(fields.visibility)) return null
   return details(fields as Catalog)
 }
 
 function sameDetails(a: Catalog, b: Details) {
-  return JSON.stringify(details(a)) === JSON.stringify(b)
+  // Desktop scanners do not send visibility. Only compare it when the caller knows it.
+  if (b.visibility && b.visibility !== (a.visibility ?? 'public')) return false
+  return JSON.stringify({ ...details(a), visibility: undefined }) === JSON.stringify({ ...b, visibility: undefined })
 }
 
 export function editCatalog(items: Catalog[], id: string, before: Details, after: Details) {
@@ -48,6 +66,14 @@ export function editCatalog(items: Catalog[], id: string, before: Details, after
     if (!sameDetails(item, before) && !sameDetails(item, after)) throw new CatalogConflict()
     return { ...item, ...after }
   })
+}
+
+// Removes the cover and its back together.
+export function removeCatalog(items: Catalog[], id: string, before: Details) {
+  const cover = items.find(item => item.id === id && !item.frontId)
+  if (!cover) throw new CatalogMissing()
+  if (!sameDetails(cover, before)) throw new CatalogConflict()
+  return items.filter(item => item.id !== id && item.frontId !== id)
 }
 
 const file = 'data/catalogs.json'
@@ -82,6 +108,10 @@ export function parseBatch(value: unknown, base: URL): Catalog[] | null {
       if (typeof row.category !== 'string' || row.category.length > 200) return null
       item.category = row.category.trim()
     }
+    if (row.visibility !== undefined) {
+      if (!isVisibility(row.visibility)) return null
+      item.visibility = row.visibility
+    }
     if (row.frontId !== undefined) {
       if (typeof row.frontId !== 'string' || !/^[0-9a-f]{32}$/.test(row.frontId) || row.frontId === id) return null
       item.frontId = row.frontId
@@ -98,15 +128,26 @@ export function mergeCatalogs(current: Catalog[], updates: Catalog[]) {
   for (const item of updates) {
     // Older scanners omit category. An explicit empty string clears it.
     const category = item.category ?? entries.get(item.id)?.category
-    entries.set(item.id, category === undefined ? item : { ...item, category })
+    // Likewise, a re-sync without visibility must never republish a private catalog.
+    const visibility = item.visibility ?? entries.get(item.id)?.visibility
+    entries.set(item.id, {
+      ...item,
+      ...(category !== undefined && { category }),
+      ...(visibility && { visibility }),
+    })
   }
   // A front may already exist from an earlier upload or a previous batch.
   const paired = new Set<string>()
-  for (const { frontId } of entries.values()) {
+  for (const item of entries.values()) {
+    const { frontId } = item
     if (!frontId) continue
     const front = entries.get(frontId)
     if (!front || front.frontId || paired.has(frontId)) throw new InvalidPair('Invalid catalog pairing')
     paired.add(frontId)
+    // The cover decides the label for both sides.
+    if ((front.visibility ?? 'public') !== (item.visibility ?? 'public')) {
+      entries.set(item.id, { ...item, visibility: front.visibility ?? 'public' })
+    }
   }
   return Array.from(entries.values())
 }
@@ -134,7 +175,18 @@ async function readIndex() {
   return { items, sha: meta.sha }
 }
 
-export async function listCatalogs() {
+export async function listCatalogs(includePrivate: boolean) {
+  const items = await loadCatalogs()
+  return includePrivate ? items : publicCatalogs(items)
+}
+
+// The home page is static, so it uses the index bundled with each deployment.
+export function recentCatalogs(limit: number) {
+  return publicCatalogs(initial as Catalog[]).filter(item => !item.frontId).slice(-limit).reverse()
+    .map(({ id, maker, model, thumb }) => ({ id, maker, model, thumb }))
+}
+
+async function loadCatalogs(): Promise<Catalog[]> {
   if (!getGithubWriteConfigError()) {
     try {
       return (await readIndex()).items
@@ -142,7 +194,7 @@ export async function listCatalogs() {
       console.warn('Showing bundled catalog snapshot', error instanceof Error ? error.message : '')
     }
   }
-  return initial
+  return initial as Catalog[]
 }
 
 export async function saveCatalogs(updates: Catalog[], previous?: Map<string, Details>) {
@@ -165,9 +217,20 @@ export async function saveDetails(id: string, before: Details, after: Details) {
   return writeIndex(items => editCatalog(items, id, before, after), 'Update catalog details')
 }
 
-export async function latestDetails() {
+export async function deleteCatalog(id: string, before: Details) {
   const { items } = await readIndex()
-  return items.map(item => ({ id: item.id, ...details(item) }))
+  const kept = removeCatalog(items, id, before)
+  const inUse = new Set(kept.flatMap(item => [item.url, item.thumb]))
+  const keys = items.filter(item => !kept.includes(item)).flatMap(item => [item.url, item.thumb])
+    .filter(url => !inUse.has(url)).map(keyFromPublicUrl)
+  // Images go first. If anything fails, the entry is still listed and deletion can be retried.
+  await Promise.all(keys.map(deleteR2Object))
+  await writeIndex(current => removeCatalog(current, id, before), 'Delete catalog')
+}
+
+export async function latestDetails(includePrivate: boolean) {
+  const { items } = await readIndex()
+  return (includePrivate ? items : publicCatalogs(items)).map(item => ({ id: item.id, ...details(item) }))
 }
 
 async function writeIndex(update: (items: Catalog[]) => Catalog[], message: string) {

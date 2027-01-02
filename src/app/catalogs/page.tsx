@@ -1,5 +1,5 @@
 import CatalogGallery from '@/components/CatalogGallery'
-import { getGithubNotesUser, isAllowedGithubLogin } from '@/utils/githubNotesAuth'
+import { isGithubEditor } from '@/utils/githubNotesAuth'
 import { listCatalogs } from '@/utils/catalogs'
 
 export const dynamic = 'force-dynamic'
@@ -8,7 +8,11 @@ export const metadata = {
   description: '表紙・裏表紙だけですが、農業機械のカタログを並べました。検索やソートができます。',
 }
 
-export default async function CatalogPage() {
-  const [items, user] = await Promise.all([listCatalogs(), getGithubNotesUser()])
-  return <CatalogGallery items={items} canEdit={!!user && isAllowedGithubLogin(user.login)} />
+type Props = { searchParams: Promise<{ item?: string | string[] }> }
+
+export default async function CatalogPage({ searchParams }: Props) {
+  const [canEdit, { item }] = await Promise.all([isGithubEditor(), searchParams])
+  // Filter on the server so private entries never reach a signed-out browser.
+  const items = await listCatalogs(canEdit)
+  return <CatalogGallery items={items} canEdit={canEdit} openId={typeof item === 'string' ? item : undefined} />
 }
