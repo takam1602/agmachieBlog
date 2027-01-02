@@ -420,7 +420,8 @@
     "comment": "",
     "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2026/12/e19adf17-bd65-4e73-8c74-2f9cebe02011-catalog-7dc96607a7204339974c62f7d9936870.jpg",
     "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2026/12/b176a2e0-50ea-4d16-9046-b5e267df46a2-thumb-thumb-7dc96607a7204339974c62f7d9936870.jpg",
-    "category": "トラクター"
+    "category": "トラクター",
+    "visibility": "private"
   },
   {
     "id": "16c53ecc94d749b7b5f14bb623a68691",
@@ -431,7 +432,8 @@
     "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2026/12/4218a7bd-a633-4c35-b7b1-cc7202605241-catalog-16c53ecc94d749b7b5f14bb623a68691.jpg",
     "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2026/12/2ab4de1d-e54a-420d-bbcd-335437a6d711-thumb-thumb-16c53ecc94d749b7b5f14bb623a68691.jpg",
     "frontId": "7dc96607a7204339974c62f7d9936870",
-    "category": "トラクター"
+    "category": "トラクター",
+    "visibility": "private"
   },
   {
     "id": "c76f075dffc24f09840874c8f11a069a",
