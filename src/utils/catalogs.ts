@@ -182,7 +182,16 @@ export async function listCatalogs(includePrivate: boolean) {
 
 // The home page is static, so it uses the index bundled with each deployment.
 export function recentCatalogs(limit: number) {
-  return publicCatalogs(initial as Catalog[]).filter(item => !item.frontId).slice(-limit).reverse()
+  return bundledTiles().slice(-limit).reverse()
+}
+
+export function catalogTiles(ids: string[]) {
+  const wanted = new Set(ids)
+  return bundledTiles().filter(item => wanted.has(item.id))
+}
+
+function bundledTiles() {
+  return publicCatalogs(initial as Catalog[]).filter(item => !item.frontId)
     .map(({ id, maker, model, thumb }) => ({ id, maker, model, thumb }))
 }
 

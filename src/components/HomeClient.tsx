@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { ArrowRight, BookOpen, ChevronDown, ChevronRight, Compass, Database, Search } from 'lucide-react'
 
 import SearchableList from '@/components/SearchableList'
@@ -12,6 +13,9 @@ import WeeklyNews from '@/components/WeeklyNews'
 import { WeeklyNewsItem } from '@/utils/weeklyNews'
 import HomeSection, { OpenSections } from '@/components/HomeSection'
 import CatalogPreview, { type CatalogTile } from '@/components/CatalogPreview'
+
+// 3Dライブラリは大きいため、項目を開いたときだけ読み込む。
+const WorldPreview = dynamic(() => import('@/components/world/WorldPreview'), { ssr: false })
 
 const OPEN_SECTIONS_KEY = 'agmachie:openSections'
 
@@ -282,6 +286,15 @@ export default function HomeClient({
 
         <HomeSection id="catalogs" title="カタログライブラリー" description="農業機械のカタログの表紙・裏表紙">
           <CatalogPreview items={catalogs} />
+        </HomeSection>
+
+        <HomeSection id="world" title="Ag Machine World" description="機械・企業・技術のつながりを3Dで探索">
+          <div className="min-h-[24rem]">{openSections.includes('world') && <WorldPreview />}</div>
+          <div className="mt-8 flex justify-center">
+            <Link href="/world/cat" className="btn-primary">
+              大きな画面で探索する <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </HomeSection>
       </OpenSections.Provider>
     </div>
