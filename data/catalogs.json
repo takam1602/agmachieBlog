@@ -4090,5 +4090,194 @@
     "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/02d2eed6-db39-441c-b796-0658da59fa64-thumb-thumb-b63e8abfdbd54b07ba0fb8410ae78497.jpg",
     "category": "クローラトラクター",
     "frontId": "fd5575ea03024013b31904f5c7ea372c"
+  },
+  {
+    "id": "77c12e9c38f2432086a2dc2808a07a58",
+    "maker": "AGCO",
+    "model": "Challenger MT735, MT745, MT755, MT765",
+    "version": "CH02263 (04) 15",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/9c7a0617-e6f9-4f0e-b37c-e26ef4fcdd1d-catalog-77c12e9c38f2432086a2dc2808a07a58.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/63d28eb1-b7f0-493f-aef5-3ed62e5e9809-thumb-thumb-77c12e9c38f2432086a2dc2808a07a58.jpg",
+    "category": "クローラトラクター"
+  },
+  {
+    "id": "9d2c5cafab294f468e69c205f573daa8",
+    "maker": "AGCO",
+    "model": "Challenger MT735, MT745, MT755, MT765",
+    "version": "CH02263 (04) 15",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/95e968d8-404f-4660-a036-1678250fcf3c-catalog-9d2c5cafab294f468e69c205f573daa8.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/7c0daa1d-a2b2-4df1-a208-4486d39cbf66-thumb-thumb-9d2c5cafab294f468e69c205f573daa8.jpg",
+    "category": "クローラトラクター",
+    "frontId": "77c12e9c38f2432086a2dc2808a07a58"
+  },
+  {
+    "id": "4481f686ca8045f3af80fd7cf67cce53",
+    "maker": "AGCO",
+    "model": "Challenger TERRA-GATOR 9205",
+    "version": "A-A-14073/0207",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/9a7acc2d-db21-44e8-913b-73b26c091860-catalog-12382a13976a4b11993e1ad34003a6f1.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/5f332241-d12f-49aa-9c01-e8df5565a29f-thumb-thumb-12382a13976a4b11993e1ad34003a6f1.jpg",
+    "category": "スラリータンカー"
+  },
+  {
+    "id": "b59a5c0fbc8a483cbdc38bd40de91394",
+    "maker": "AGCO",
+    "model": "Challenger TERRA-GATOR 9205",
+    "version": "A-A-14073/0207",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/7a88a958-0a80-4836-97de-9696c71b9c07-catalog-2384ebd1c67144d39aa7f605c97fc909.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/122fddb1-f6e2-4b70-bcfc-400243db5cd1-thumb-thumb-2384ebd1c67144d39aa7f605c97fc909.jpg",
+    "category": "スラリータンカー",
+    "frontId": "4481f686ca8045f3af80fd7cf67cce53"
+  },
+  {
+    "id": "34558110bd904547bca419d25ddfffc6",
+    "maker": "AGCO",
+    "model": "Challenger MT900E SERIES",
+    "version": "CH15B007DS (08) 2 PD",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/5001411b-be25-418a-b58c-5597fb6f81fc-catalog-e8060761c8ba43038b9061e60fbc466d.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/8643cd6a-b42e-4153-81a3-1f7481ca477b-thumb-thumb-e8060761c8ba43038b9061e60fbc466d.jpg",
+    "category": "トラクター"
+  },
+  {
+    "id": "98036d7bce894cf0ae85a5d878e7508a",
+    "maker": "AGCO",
+    "model": "Challenger MT900E SERIES",
+    "version": "CH15B007DS (08) 2 PD",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/7e435f68-8741-4d94-a719-6bef5dc432a9-catalog-0f8427beae1e4777876f2b9020b1d46b.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/ab4a7850-5e47-4fe1-a40f-e48f631586ea-thumb-thumb-0f8427beae1e4777876f2b9020b1d46b.jpg",
+    "category": "トラクター",
+    "frontId": "34558110bd904547bca419d25ddfffc6"
+  },
+  {
+    "id": "6190fa5c7b0a461283e2c076779dd297",
+    "maker": "AGCO ",
+    "model": "Challenger MT700 SERIES",
+    "version": "2018",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/358ab22f-401a-4167-8fc1-d9e33bc4c7b9-catalog-0610d1cc57dc481c9281c091663e43b2.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/941b1d5b-7044-4a8b-8c67-dde8622bc79b-thumb-thumb-0610d1cc57dc481c9281c091663e43b2.jpg",
+    "category": "クローラトラクター"
+  },
+  {
+    "id": "620ed87de61044698bf2be918a510375",
+    "maker": "AGCO ",
+    "model": "Challenger MT700 SERIES",
+    "version": "2018",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/42576961-1ef9-42d1-af5d-6249219a1648-catalog-d8ec69efd9734446b2d4b86df3ed67db.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/e8c83017-c9c4-4dc2-9c9c-567e4ca25e5e-thumb-thumb-d8ec69efd9734446b2d4b86df3ed67db.jpg",
+    "category": "クローラトラクター",
+    "frontId": "6190fa5c7b0a461283e2c076779dd297"
+  },
+  {
+    "id": "5dd1c75d613f4f0298f0716508400db0",
+    "maker": "AGCO",
+    "model": "Challenger MT800C",
+    "version": "14746/0309/5K",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/a492a929-a695-4cbb-a632-6e18b7a7db56-catalog-5dd1c75d613f4f0298f0716508400db0.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/fc86544f-6067-4a43-8bef-6a43e403b9f5-thumb-thumb-5dd1c75d613f4f0298f0716508400db0.jpg",
+    "category": "クローラトラクター"
+  },
+  {
+    "id": "15e11b75d8f74062a02b2ec00e29f4e6",
+    "maker": "AGCO",
+    "model": "Challenger MT800C",
+    "version": "14746/0309/5K",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/a824ef30-0095-4be4-8730-0d397911bfcb-catalog-15e11b75d8f74062a02b2ec00e29f4e6.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/c57749a8-77e7-4408-8f50-2c44b8f02d53-thumb-thumb-15e11b75d8f74062a02b2ec00e29f4e6.jpg",
+    "category": "クローラトラクター",
+    "frontId": "5dd1c75d613f4f0298f0716508400db0"
+  },
+  {
+    "id": "d4de1e7794e24b04bc25cb35882e88ab",
+    "maker": "AGCO",
+    "model": "Challenger MT700C",
+    "version": "14745/0209/5K",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/0d9931a7-ec03-487f-aff6-1a58db36f041-catalog-d4de1e7794e24b04bc25cb35882e88ab.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/8df2153a-bac9-48b7-9612-9df9b10555dc-thumb-thumb-d4de1e7794e24b04bc25cb35882e88ab.jpg",
+    "category": "クローラトラクター"
+  },
+  {
+    "id": "a1683fa05a544124b2c3162f8a1167f4",
+    "maker": "AGCO",
+    "model": "Challenger MT700C",
+    "version": "14745/0209/5K",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/924121d6-a312-4e2f-ab6a-5a583e481ede-catalog-a1683fa05a544124b2c3162f8a1167f4.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/a95d0165-51c8-4182-bde0-9ab030dedc61-thumb-thumb-a1683fa05a544124b2c3162f8a1167f4.jpg",
+    "category": "クローラトラクター",
+    "frontId": "d4de1e7794e24b04bc25cb35882e88ab"
+  },
+  {
+    "id": "2d560cd846ef4a75a0c8f00e8b2114f3",
+    "maker": "AGCO",
+    "model": "Challenger MT700B",
+    "version": "1005/10m",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/520781d8-cb40-4800-8e33-f8a963625cd4-catalog-2d560cd846ef4a75a0c8f00e8b2114f3.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/bd694f84-3261-4244-90f7-ab9be5cfc8f1-thumb-thumb-2d560cd846ef4a75a0c8f00e8b2114f3.jpg",
+    "category": "クローラトラクター"
+  },
+  {
+    "id": "fc6017d53c8f427dbb7c1f433753a439",
+    "maker": "AGCO",
+    "model": "Challenger MT700B",
+    "version": "1005/10m",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/c799fd7d-00f1-47e4-804e-a19dc369abbe-catalog-fc6017d53c8f427dbb7c1f433753a439.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/331eac63-bcb7-4569-9325-f9600c736e0d-thumb-thumb-fc6017d53c8f427dbb7c1f433753a439.jpg",
+    "category": "クローラトラクター",
+    "frontId": "2d560cd846ef4a75a0c8f00e8b2114f3"
+  },
+  {
+    "id": "66a38353e6314b668bc2499d47c41b1d",
+    "maker": "AGCO",
+    "model": "Challenger MT800 SERIES",
+    "version": "",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/884b7075-e0f0-4cae-8a4c-99fa910298c1-catalog-5b1a701a01274eceae1a1cbd28a8741d.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/28e6301d-f106-422a-9cce-4a1bad8f2ca5-thumb-thumb-5b1a701a01274eceae1a1cbd28a8741d.jpg",
+    "category": "クローラトラクター"
+  },
+  {
+    "id": "4193624620a240a0af04c3a348502ceb",
+    "maker": "AGCO",
+    "model": "Challenger MT800 SERIES",
+    "version": "",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/af58e23c-efed-44ce-99c6-041d344add5d-catalog-845cb00fd8d444af815f845db76a020e.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/d68550ef-0247-46b9-9b2f-e8773f3f5b35-thumb-thumb-845cb00fd8d444af815f845db76a020e.jpg",
+    "category": "クローラトラクター",
+    "frontId": "66a38353e6314b668bc2499d47c41b1d"
+  },
+  {
+    "id": "c0e18ca496044bf2af74e85d91f78f86",
+    "maker": "AGCO",
+    "model": "Challenger MT700 SERIES",
+    "version": "1102/10m",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/b1b27ca4-ff4b-4575-b99a-274b3bfa5fd2-catalog-c0e18ca496044bf2af74e85d91f78f86.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/aa3dc4d4-aa4d-465e-a911-70d90c994a80-thumb-thumb-c0e18ca496044bf2af74e85d91f78f86.jpg",
+    "category": "クローラトラクター"
+  },
+  {
+    "id": "a69631e041ad449296f4bb9e65b0a08d",
+    "maker": "AGCO",
+    "model": "Challenger MT700 SERIES",
+    "version": "1102/10m",
+    "comment": "",
+    "url": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/5fa76bb8-d815-4a78-bacd-c16e8ab36f72-catalog-a69631e041ad449296f4bb9e65b0a08d.jpg",
+    "thumb": "https://pub-906e51e4bcd34953a92347dad61b514c.r2.dev/notes/2027/01/33d9a131-b8bf-47b8-9e08-9fc5e3cc59f2-thumb-thumb-a69631e041ad449296f4bb9e65b0a08d.jpg",
+    "category": "クローラトラクター",
+    "frontId": "c0e18ca496044bf2af74e85d91f78f86"
   }
 ]
