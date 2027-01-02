@@ -363,7 +363,7 @@ function BlogSection({ posts }: { posts: BlogPost[] }) {
   return (
     <Band id="blog">
       <SectionIntro
-        eyebrow="FIELD NOTES"
+        eyebrow=""
         title="ブログ"
         description="徒然なるまま"
       />
