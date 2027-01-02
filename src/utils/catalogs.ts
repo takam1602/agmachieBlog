@@ -137,11 +137,15 @@ export function mergeCatalogs(current: Catalog[], updates: Catalog[]) {
     })
   }
   // A front may already exist from an earlier upload or a previous batch.
+  const updatedIds = new Set(updates.map(item => item.id))
   const paired = new Set<string>()
   for (const item of entries.values()) {
     const { frontId } = item
     if (!frontId) continue
     const front = entries.get(frontId)
+    // Some older backs lost their covers. Preserve them without blocking unrelated uploads.
+    // A submitted back still requires a cover, even when its ID already exists.
+    if (!front && !updatedIds.has(item.id)) continue
     if (!front || front.frontId || paired.has(frontId)) throw new InvalidPair('Invalid catalog pairing')
     paired.add(frontId)
     // The cover decides the label for both sides.
