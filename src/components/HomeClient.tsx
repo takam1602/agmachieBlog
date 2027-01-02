@@ -99,9 +99,9 @@ export default function HomeClient({
 
   const repositoryCount = repositorySections.reduce((total, section) => total + section.items.length, 0)
   const stats = [
-    { value: searchEntries.length, label: '公開記事', icon: BookOpen },
-    { value: repositoryCount, label: 'コレクション', icon: Database },
-    { value: blogPosts.length, label: 'ブログ', icon: Compass },
+    { value: searchEntries.length, label: '記事', icon: BookOpen },
+    { value: repositoryCount, label: '国・メーカー', icon: Database },
+    { value: blogPosts.length, label: '雑記', icon: Compass },
   ]
 
   return (
@@ -113,14 +113,14 @@ export default function HomeClient({
           </div>
           <div className="border-t-[6px] border-yellow pt-7 lg:order-1">
             <p className="mb-3 text-xs font-bold tracking-[0.08em] text-brand-text">
-              AGRICULTURAL MACHINERY REPOSITORY
+              AG Machine
             </p>
             <h1 id="hero-title" className="text-balance text-3xl font-bold leading-[1.25] text-ink sm:text-5xl">
               旧きを温めて
               <span className="text-brand-text">新しきを知る</span>
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-base leading-8 text-ink-2">
-              かなり偏った，「農業機械専門」リポジトリです．
+              為の、農業機械リポジトリ。
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -153,7 +153,7 @@ export default function HomeClient({
         <SectionIntro
           eyebrow="EXPLORE"
           title="検索"
-          description="気になる機械やメーカーなどの単語を入力してください．"
+          description="ゆれはそこそこ吸収してくれる、はず。"
           align="center"
         />
         <SearchableList entries={searchEntries} />
@@ -161,18 +161,18 @@ export default function HomeClient({
 
       <Band id="latest">
         <SectionIntro
-          eyebrow="NEW"
-          title="新しい更新"
-          description="最近更新したものたち"
+          eyebrow=""
+          title="NEW"
+          description="最新5件を表示"
         />
         <WhatsNew posts={latestPosts} />
       </Band>
 
       <Band id="discover" tone="band">
         <SectionIntro
-          eyebrow="RAMDON NEWS"
-          title="ランダム"
-          description="ブログを無作為に表示します"
+          eyebrow=""
+          title="ランダムピック"
+          description="ブログ記事を無作為抽出"
         />
         {children && (
           <div id="topic-picks" className="max-w-3xl scroll-mt-24">
@@ -187,8 +187,8 @@ export default function HomeClient({
 
       <Band id="repository" tone="band">
         <SectionIntro
-          eyebrow="ARTICLE"
-          title="記事一覧"
+          eyebrow=""
+          title="記事"
           description="地域やメーカー，機械の用途などで整理した記事です。"
         />
         <div className="space-y-12">
@@ -365,7 +365,7 @@ function BlogSection({ posts }: { posts: BlogPost[] }) {
       <SectionIntro
         eyebrow="FIELD NOTES"
         title="ブログ"
-        description="記事までは行かない，短編メモです．"
+        description="徒然なるまま"
       />
       <div className="home-tile-grid">
         {visiblePosts.map((post) => (

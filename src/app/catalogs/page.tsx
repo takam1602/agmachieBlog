@@ -4,8 +4,8 @@ import { listCatalogs } from '@/utils/catalogs'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'カタログライブラリー',
-  description: '農業機械のカタログを画像で閲覧し、メーカーや型式から探せます。',
+  title: 'カタログ図書館',
+  description: '表紙・裏表紙だけですが、農業機械のカタログを並べました。検索やソートができます。',
 }
 
 export default async function CatalogPage() {
