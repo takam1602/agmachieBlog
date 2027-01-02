@@ -121,9 +121,8 @@ export default function HomeClient({
       }
       if (!link?.hash || link.origin !== location.origin || link.pathname !== location.pathname) return
       const id = sectionFromHash(link.hash)
-      if (!id) return
-      setOpen(id, true)
-      if (id === 'search') {
+      if (id) setOpen(id, true)
+      if (link.hash === '#search') {
         window.setTimeout(() => document.querySelector<HTMLInputElement>('#search input')?.focus({ preventScroll: true }), 50)
       }
     }
@@ -237,9 +236,19 @@ export default function HomeClient({
       </section>
 
       <OpenSections.Provider value={sections}>
-        <HomeSection id="search" title="検索" description="ゆれはそこそこ吸収してくれる、はず。">
-          <SearchableList entries={searchEntries} />
-        </HomeSection>
+        {/* 検索は折りたたまず、常に表示する。 */}
+        <section id="search" aria-labelledby="search-title" className="-scroll-mt-7 border-b border-line bg-band">
+          <div className="mx-auto max-w-7xl px-4 pb-8 pt-5 sm:px-6 sm:pb-10">
+            <div className="mb-5 flex items-center gap-4">
+              <span className="h-9 w-1 shrink-0 bg-yellow" aria-hidden="true" />
+              <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-5">
+                <h2 id="search-title" className="shrink-0 text-lg font-bold text-ink sm:text-2xl">検索</h2>
+                <p className="truncate text-sm text-ink-3">ゆれはそこそこ吸収してくれる、はず。</p>
+              </div>
+            </div>
+            <SearchableList entries={searchEntries} />
+          </div>
+        </section>
 
         <HomeSection id="latest" title="NEW" description="最新5件を表示">
           <WhatsNew posts={latestPosts} />

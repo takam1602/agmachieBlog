@@ -241,9 +241,6 @@ export default function SearchableList({ entries }: { entries: Entry[] }) {
       const isTyping = target?.matches('input, textarea, select, [contenteditable="true"]')
       if (event.key === '/' && !isTyping) {
         event.preventDefault()
-        // 折りたたまれたままだとフォーカスできないため、先に開く。
-        const section = inputRef.current?.closest('details')
-        if (section) section.open = true
         inputRef.current?.focus()
       }
     }
